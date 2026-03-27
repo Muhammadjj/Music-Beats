@@ -18,17 +18,25 @@ dependencies:
   cupertino_icons: ^1.0.8
 # ! Using all screen Size Responsive.
   flutter_screenutil: ^5.9.3
+# ! Using firebase core for initialize firebase in app.
+  firebase_core: ^4.6.0
 # ! Using handle this functional programming
   dartz: ^0.10.1
   dio: ^5.9.2
+# ! Using riverpod for state management and dependency injection.
   flutter_riverpod: ^3.3.0
+# ! Using Shared Preferences for storing simple data on the device.
   shared_preferences: ^2.5.4
+# ! Using Google Fonts for custom typography.
+  google_fonts: ^8.0.2
+# ! Using Lucide Icons for a wide range of customizable icons.
+  lucide_icons: ^0.257.0
  
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
-  
+  # ! Using Good Analysis for linting and code analysis
+  very_good_analysis: ^10.2.0
 
   # rules and activating additional ones.
   flutter_lints: ^6.0.0

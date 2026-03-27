@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "460598426585",
+    "project_id": "music-beats-6a943",
+    "storage_bucket": "music-beats-6a943.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:460598426585:android:5723a976c74b9e14ea37c8",
+        "android_client_info": {
+          "package_name": "com.example.music_beats"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "460598426585-imhvii8ao0bfibmbhmnid4evcbaurtdo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.music_beats",
+            "certificate_hash": "1052e39017e1973c96892745b22c584789c1c66a"
+          }
+        },
+        {
+          "client_id": "460598426585-qiqd5i9vn8eq06uae19rumnulvq22rjc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAuXzxfOw0Hmh4c4j_4s67BvfKpKNWdpzc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "460598426585-qiqd5i9vn8eq06uae19rumnulvq22rjc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "460598426585-b2c0p4milh8ig1nh1q31s9ohvptlfj4m.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.musicBeats"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
