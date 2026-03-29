@@ -1,21 +1,44 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:music_beats/core/theme/export.dart';
 import 'package:music_beats/export/export.dart';
-import 'package:music_beats/feature/skelton/bottom_bar_music_app.dart';
 
-class MusicBeats extends StatelessWidget {
+class MusicBeats extends ConsumerStatefulWidget {
   const MusicBeats({super.key});
 
   @override
+  ConsumerState<ConsumerStatefulWidget> createState() => _MusicBeatsState();
+}
+
+class _MusicBeatsState extends ConsumerState<MusicBeats> {
+  @override
   Widget build(BuildContext context) {
-    return ProviderScope(
-      child: MaterialApp(
+    final themeData = ref.watch(themeProvider);
+    return ScreenUtilInit(
+      designSize: Size(context.width, context.height),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) => child!,
+      child: MaterialApp.router(
+        routerConfig: appRouter,
         title: 'Music Beats',
         debugShowCheckedModeBanner: false,
-        themeMode: ThemeMode.dark,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        theme: themeData,
+        themeAnimationCurve: Curves.fastLinearToSlowEaseIn,
+        themeAnimationDuration: const Duration(milliseconds: 300),
+        themeAnimationStyle: const AnimationStyle(
+          reverseCurve: Curves.easeInBack,
         ),
-        home: const BottomBarMusicApp(),
+        // builder: (context, child) {
+        //   return ScreenUtilInit(
+        //     designSize: Size(context.width, context.height),
+        //     minTextAdapt: true,
+        //     splitScreenMode: true,
+        //     builder: (context, child) => child!,
+        //     child: child,
+        //   );
+        // },
+        // home: const BottomBarMusicApp(),
       ),
     );
   }

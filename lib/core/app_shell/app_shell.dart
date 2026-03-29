@@ -6,7 +6,7 @@ class AppShell extends ConsumerStatefulWidget {
     required this.providerKey,
     required this.actions,
     this.userRole = 'user', // Add user role for dynamic settings
-    
+
     super.key,
   });
 
@@ -72,7 +72,7 @@ class _AppShellState extends ConsumerState<AppShell> {
           ),
         ],
       ),
-     
+
       body: ScreenWithScrollController(
         scrollController: _scrollController,
         child: widget.navItems[selectedIndex]['screen'] as Widget,

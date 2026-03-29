@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:go_router/go_router.dart';
 import 'package:music_beats/core/app_shell/export.dart';
 
 /// Main Music App with Bottom Navigation Bar
@@ -34,7 +35,18 @@ class BottomBarMusicApp extends StatelessWidget {
     return AppShell(
       providerKey: shellKey,
       navItems: navigationItems,
-      actions: [],
+      actions: [
+        GestureDetector(
+          onTap: () async {
+            // Navigate to settings screen
+            await context.push('/settings');
+          },
+          child: const Icon(
+            Icons.settings,
+            color: Colors.black,
+          ),
+        ),
+      ],
       userRole: 'user',
     );
   }
@@ -66,6 +78,16 @@ class HomeScreen extends StatelessWidget {
               'Discover and play your favorite songs',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
+            GestureDetector(
+              onTap: () async {
+                // Navigate to settings screen
+                await context.push('/settings');
+              },
+              child: const Icon(
+                Icons.settings,
+                color: Colors.black,
+              ),
+            ),
           ],
         ),
       ),
@@ -81,7 +103,7 @@ class SearchScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             TextField(
