@@ -1,7 +1,3 @@
-/// Google Fonts Helper Utilities
-/// This file provides easy access to Google Fonts throughout the application
-/// Import this file to use pre-configured Google Fonts with your theme
-
 part of '../export.dart';
 
 class GoogleFontsHelper {

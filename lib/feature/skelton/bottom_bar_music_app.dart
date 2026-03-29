@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/core/app_shell/export.dart';
+import 'package:music_beats/export/export.dart';
 
 /// Main Music App with Bottom Navigation Bar
 class BottomBarMusicApp extends StatelessWidget {

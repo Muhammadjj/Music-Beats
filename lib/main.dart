@@ -11,3 +11,25 @@ void main() async {
   );
   runApp(const ProviderScope(child: MusicBeats()));
 }
+
+
+
+ // Phone Field
+                      // CustomTextField(
+                      //   controller: _phoneController,
+                      //   label: 'Phone Number',
+                      //   hint: 'Enter your phone number',
+                      //   icon: LucideIcons.phone,
+                      //   keyboardType: TextInputType.phone,
+                      //   validator: (value) {
+                      //     if (value?.isEmpty ?? true) {
+                      //       return 'Please enter your phone number';
+                      //     }
+                      //     if (!_isValidPhone(
+                      //       value!.replaceAll(RegExp(r'[^\d]'), ''),
+                      //     )) {
+                      //       return 'Please enter a valid phone number';
+                      //     }
+                      //     return null;
+                      //   },
+                      // ),

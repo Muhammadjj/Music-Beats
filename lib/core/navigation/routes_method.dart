@@ -5,15 +5,16 @@ part of 'navigation.dart';
 /// ============================================================================
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: '/home',
+  initialLocation: '/onboarding',
+  debugLogDiagnostics: true,
+  navigatorKey: NavigationHelper.navigatorKey,
   routes: <RouteBase>[
     // ! Login Route
     GoRoute(
       path: '/',
       name: AppRoute.login,
       builder: (context, state) {
-        return const Placeholder(color: AppColors.rain, strokeWidth: 1);
-        // return const LoginScreen();
+        return const LoginMusicBeatsScreen();
       },
     ),
 
@@ -31,8 +32,16 @@ final GoRouter appRouter = GoRouter(
       path: '/onboarding',
       name: AppRoute.onBoarding,
       builder: (context, state) {
-        return const Placeholder(color: AppColors.rain, strokeWidth: 1);
-        // return const OnBoardingScreen();
+        return const OnBoardingMusicScreen();
+      },
+    ),
+
+    // ! Bottom Navigation Bar Route
+    GoRoute(
+      path: '/bottomBar',
+      name: AppRoute.bottomBar,
+      builder: (context, state) {
+        return const BottomBarMusicApp();
       },
     ),
 

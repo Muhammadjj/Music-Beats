@@ -18,8 +18,18 @@ dependencies:
   cupertino_icons: ^1.0.8
 # ! Using all screen Size Responsive.
   flutter_screenutil: ^5.9.3
+# ! Using AutoSizeText for automatically resizing text to fit within its bounds.
+  auto_size_text: ^3.0.0
+# ! Using Flutter Color Picker for color selection and customization.
+  flutter_colorpicker: ^1.1.0
 # ! Using firebase core for initialize firebase in app.
   firebase_core: ^4.6.0
+# ! Using Firebase Auth for user authentication.
+  firebase_auth: ^6.3.0
+# ! Using Cloud Firestore for database.
+  cloud_firestore: ^6.2.0
+
+
 # ! Using handle this functional programming
   dartz: ^0.10.1
 # ! Using Dio for making HTTP requests and handling API interactions.
@@ -34,8 +44,6 @@ dependencies:
   lucide_icons: ^0.257.0
 # ! Using Go Router for declarative routing and navigation
   go_router: ^17.1.0
-  auto_size_text: ^3.0.0
-  flutter_colorpicker: ^1.1.0
  
 
 
@@ -43,11 +51,11 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  # ! Using Good Analysis for linting and code analysis
+  flutter_lints: ^6.0.0
+  # ! Using Better code 
   very_good_analysis: ^10.2.0
 
   # rules and activating additional ones.
-  flutter_lints: ^6.0.0
 
 
 

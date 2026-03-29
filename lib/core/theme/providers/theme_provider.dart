@@ -1,6 +1,3 @@
-/// Simple Theme Manager
-/// This file provides an easy-to-use interface for theme management
-
 part of '../export.dart';
 
 enum AppThemeMode { light, dark, system }
@@ -11,50 +8,52 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
   }
 
   AppThemeMode _currentMode = AppThemeMode.system;
-  String _currentPalette =
-      'Ocean Breeze'; // Changed from 'default' to 'Ocean Breeze'
-  bool _useDynamicTheme =
-      false; // Changed to false so it uses the prebuilt Ocean Breeze theme by default
+  String _currentPalette = 'Ocean Breeze';
+  bool _useDynamicTheme = false;
 
   // Dynamic colors storage
   Color? _customPrimaryColor;
   Color? _customSecondaryColor;
   Color? _customAccentColor;
 
-  // ============ PUBLIC METHODS ============
+  //! ============ PUBLIC METHODS ============
 
   /// Switch between light and dark theme
-  void toggleTheme() {
+  Future<void> toggleTheme() async {
     switch (_currentMode) {
       case AppThemeMode.light:
-        setThemeMode(AppThemeMode.dark);
+        await setThemeMode(AppThemeMode.dark);
         break;
       case AppThemeMode.dark:
-        setThemeMode(AppThemeMode.light);
+        await setThemeMode(AppThemeMode.light);
         break;
       case AppThemeMode.system:
-        setThemeMode(AppThemeMode.light);
+        await setThemeMode(AppThemeMode.light);
         break;
     }
   }
 
   /// Set specific theme mode
-  void setThemeMode(AppThemeMode mode) {
+  Future<void> setThemeMode(AppThemeMode mode) async {
     _currentMode = mode;
     _updateTheme();
-    _saveTheme();
+    await _saveTheme();
   }
 
   /// Apply a prebuilt palette
-  void applyPalette(String paletteName) {
+  Future<void> applyPalette(String paletteName) async {
     _currentPalette = paletteName;
     _useDynamicTheme = false;
     _updateTheme();
-    _saveTheme();
+    await _saveTheme();
   }
 
   /// Use dynamic theme with custom colors
-  void useDynamicColors({Color? primary, Color? secondary, Color? accent}) {
+  Future<void> useDynamicColors({
+    Color? primary,
+    Color? secondary,
+    Color? accent,
+  }) async {
     _useDynamicTheme = true;
 
     // Store custom colors if provided
@@ -63,11 +62,11 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
     if (accent != null) _customAccentColor = accent;
 
     _updateTheme();
-    _saveTheme();
+    await _saveTheme();
   }
 
   /// Reset to default theme
-  void resetToDefault() {
+  Future<void> resetToDefault() async {
     _currentMode = AppThemeMode.system;
     _currentPalette =
         'Ocean Breeze'; // Changed from 'default' to 'Ocean Breeze'
@@ -80,7 +79,7 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
     _customAccentColor = null;
 
     _updateTheme();
-    _saveTheme();
+    await _saveTheme();
   }
 
   // ============ GETTERS ============
@@ -121,15 +120,15 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
 
   static ThemeData _getInitialTheme() {
     // Start with Ocean Breeze theme as default
-    final oceanBreezepalette = PrebuiltThemePalettes.findByName('Ocean Breeze');
-    if (oceanBreezepalette != null) {
+    final oceanBreezePalette = PrebuiltThemePalettes.findByName('Ocean Breeze');
+    if (oceanBreezePalette != null) {
       return DynamicThemeConfig.generateTheme(
-        primaryColor: oceanBreezepalette.primary,
+        primaryColor: oceanBreezePalette.primary,
         brightness: Brightness.light,
-        secondaryColor: oceanBreezepalette.secondary,
-        accentColor: oceanBreezepalette.accent,
-        backgroundColor: oceanBreezepalette.background,
-        surfaceColor: oceanBreezepalette.surface,
+        secondaryColor: oceanBreezePalette.secondary,
+        accentColor: oceanBreezePalette.accent,
+        backgroundColor: oceanBreezePalette.background,
+        surfaceColor: oceanBreezePalette.surface,
       );
     }
 
@@ -199,7 +198,7 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
     await AppSharedPreferences.saveThemeMode(_currentMode.name);
 
     // Save palette name
-    AppSharedPreferences.saveThemePalette(_currentPalette);
+    await AppSharedPreferences.saveThemePalette(_currentPalette);
 
     // Save dynamic theme preference
     await AppSharedPreferences.saveUseDynamicTheme(_useDynamicTheme);

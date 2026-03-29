@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/export/export.dart';
+import 'package:music_beats/feature/auth/music_sign_up/presentation/notifier/sign_up_provider.dart';
+import 'package:music_beats/feature/auth/music_sign_up/presentation/notifier/sign_up_state.dart';
 
 class SignUpScreenMusicBeats extends ConsumerStatefulWidget {
   const SignUpScreenMusicBeats({super.key});
@@ -60,21 +63,47 @@ class _SignUpScreenMusicBeatsState
     return phoneRegex.hasMatch(phone);
   }
 
-  void _handleSignUp() {
+  Future<void> _handleSignUp(WidgetRef ref) async {
     if (_formKey.currentState!.validate()) {
-      // Handle sign up logic
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Sign Up Successful!'),
-          backgroundColor: Color(0xFF037EF3),
-          duration: Duration(seconds: 2),
-        ),
+      // Call the sign up use case
+      final notifier = ref.read(signUpNotifierProvider.notifier);
+      await notifier.signUp(
+        name: _nameController.text,
+        email: _emailController.text,
+        password: _passwordController.text,
+        phone: _phoneController.text.isEmpty ? null : _phoneController.text,
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    // Watch the sign up state
+    ref.listen(signUpNotifierProvider, (previous, next) {
+      if (next is SignUpSuccess) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Sign Up Successful!'),
+            backgroundColor: Color(0xFF037EF3),
+            duration: Duration(seconds: 2),
+          ),
+        );
+        // Navigate to home screen on successful sign up
+        context.pushReplacementNamed(AppRoute.bottomBar);
+      } else if (next is SignUpError) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(next.message),
+            backgroundColor: Colors.red,
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      }
+    });
+
+    final signUpState = ref.watch(signUpNotifierProvider);
+    final isLoading = signUpState is SignUpLoading;
+
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -82,8 +111,8 @@ class _SignUpScreenMusicBeatsState
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppColors.primary,
-              AppColors.basic.withOpacity(0.8),
+              Theme.of(context).scaffoldBackgroundColor,
+              Theme.of(context).scaffoldBackgroundColor.withOpacity(0.8),
             ],
           ),
         ),
@@ -97,13 +126,17 @@ class _SignUpScreenMusicBeatsState
                 // SizedBox(height: 5.h),
                 Text(
                   'Create Account',
-                  style: AppTypography.bold48(color: AppColors.white),
+                  style: AppTypography.bold48(
+                    color: Theme.of(context).textTheme.bodyMedium?.color,
+                  ),
                 ),
                 // SizedBox(height: 8.h),
                 Text(
                   'Join Music Beats and discover amazing music',
                   style: AppTypography.medium14(
-                    color: AppColors.secondary,
+                    color: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.color?.withOpacity(0.7),
                   ),
                 ),
                 SizedBox(height: 40.h),
@@ -119,6 +152,7 @@ class _SignUpScreenMusicBeatsState
                         label: 'Full Name',
                         hint: 'Enter your full name',
                         icon: LucideIcons.user,
+                        enabled: !isLoading,
                         validator: (value) {
                           if (value?.isEmpty ?? true) {
                             return 'Please enter your name';
@@ -138,6 +172,7 @@ class _SignUpScreenMusicBeatsState
                         hint: 'Enter your email',
                         icon: LucideIcons.mail,
                         keyboardType: TextInputType.emailAddress,
+                        enabled: !isLoading,
                         validator: (value) {
                           if (value?.isEmpty ?? true) {
                             return 'Please enter your email';
@@ -148,23 +183,22 @@ class _SignUpScreenMusicBeatsState
                           return null;
                         },
                       ),
+
                       SizedBox(height: 20.h),
 
-                      // Phone Field
+                      // Phone Field (Optional)
                       CustomTextField(
                         controller: _phoneController,
-                        label: 'Phone Number',
+                        label: 'Phone Number (Optional)',
                         hint: 'Enter your phone number',
                         icon: LucideIcons.phone,
                         keyboardType: TextInputType.phone,
+                        enabled: !isLoading,
                         validator: (value) {
-                          if (value?.isEmpty ?? true) {
-                            return 'Please enter your phone number';
-                          }
-                          if (!_isValidPhone(
-                            value!.replaceAll(RegExp(r'[^\d]'), ''),
-                          )) {
-                            return 'Please enter a valid phone number';
+                          if (value != null && value.isNotEmpty) {
+                            if (!_isValidPhone(value)) {
+                              return 'Please enter a valid phone number';
+                            }
                           }
                           return null;
                         },
@@ -179,6 +213,7 @@ class _SignUpScreenMusicBeatsState
                         icon: LucideIcons.lock,
                         isPasswordField: true,
                         visibilityNotifier: _passwordVisibility,
+                        enabled: !isLoading,
                         validator: (value) {
                           if (value?.isEmpty ?? true) {
                             return 'Please enter a password';
@@ -199,6 +234,7 @@ class _SignUpScreenMusicBeatsState
                         icon: LucideIcons.lock,
                         isPasswordField: true,
                         visibilityNotifier: _confirmPasswordVisibility,
+                        enabled: !isLoading,
                         validator: (value) {
                           if (value?.isEmpty ?? true) {
                             return 'Please confirm your password';
@@ -212,7 +248,7 @@ class _SignUpScreenMusicBeatsState
                       SizedBox(height: 40.h),
 
                       // Sign Up Button
-                      _buildSignUpButton(),
+                      _buildSignUpButton(isLoading, ref),
                       SizedBox(height: 24.h),
 
                       // Login Link
@@ -222,17 +258,23 @@ class _SignUpScreenMusicBeatsState
                           Text(
                             'Already have an account? ',
                             style: AppTypography.medium14(
-                              color: AppColors.secondary,
+                              color: Theme.of(
+                                context,
+                              ).textTheme.bodyMedium?.color?.withOpacity(0.7),
                             ),
                           ),
                           GestureDetector(
-                            onTap: () {
-                              GoRouterHelper.goToLogin(context);
-                            },
+                            onTap: isLoading
+                                ? null
+                                : () async {
+                                    context.pushReplacementNamed(
+                                      AppRoute.login,
+                                    );
+                                  },
                             child: Text(
                               'Login',
                               style: AppTypography.bold14(
-                                color: AppColors.kPrimaryColor,
+                                color: Theme.of(context).primaryColor,
                               ),
                             ),
                           ),
@@ -250,7 +292,7 @@ class _SignUpScreenMusicBeatsState
     );
   }
 
-  Widget _buildSignUpButton() {
+  Widget _buildSignUpButton(bool isLoading, WidgetRef ref) {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -274,25 +316,34 @@ class _SignUpScreenMusicBeatsState
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: _handleSignUp,
+          onTap: isLoading ? null : () => _handleSignUp(ref),
           borderRadius: BorderRadius.circular(12.r),
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: 16.h),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  LucideIcons.userPlus,
-                  color: AppColors.white,
-                  size: 20.sp,
-                ),
-                SizedBox(width: 8.w),
-                Text(
-                  'Create Account',
-                  style: AppTypography.bold14(color: AppColors.white),
-                ),
-              ],
-            ),
+            child: isLoading
+                ? SizedBox(
+                    height: 24.h,
+                    child: const CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        AppColors.white,
+                      ),
+                    ),
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        LucideIcons.userPlus,
+                        color: AppColors.white,
+                        size: 20.sp,
+                      ),
+                      SizedBox(width: 8.w),
+                      Text(
+                        'Create Account',
+                        style: AppTypography.bold14(color: AppColors.white),
+                      ),
+                    ],
+                  ),
           ),
         ),
       ),

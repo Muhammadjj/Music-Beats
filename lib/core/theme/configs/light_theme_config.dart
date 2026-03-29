@@ -1,6 +1,3 @@
-/// Light Theme Configuration
-/// This file defines the complete light theme for the app
-
 part of '../export.dart';
 
 class LightThemeConfig {

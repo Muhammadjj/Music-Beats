@@ -1,9 +1,4 @@
-/// Dynamic Theme Configuration
-/// This file provides dynamic theme generation based on user preferences
-
-
 part of '../export.dart';
-
 
 class DynamicThemeConfig {
   /// Generate a custom theme based on primary color and brightness
@@ -15,27 +10,27 @@ class DynamicThemeConfig {
     Color? backgroundColor,
     Color? surfaceColor,
   }) {
-    final bool isDark = brightness == Brightness.dark;
+    final isDark = brightness == Brightness.dark;
 
     // Auto-generate complementary colors if not provided
-    final Color finalSecondary =
+    final finalSecondary =
         secondaryColor ?? _generateSecondaryColor(primaryColor);
-    final Color finalAccent = accentColor ?? _generateAccentColor(primaryColor);
-    final Color finalBackground =
+    final finalAccent = accentColor ?? _generateAccentColor(primaryColor);
+    final finalBackground =
         backgroundColor ??
         (isDark
             ? ThemeConstants.darkBackground
             : ThemeConstants.lightBackground);
-    final Color finalSurface =
+    final finalSurface =
         surfaceColor ??
         (isDark ? ThemeConstants.darkSurface : ThemeConstants.lightSurface);
 
     // Generate text colors based on background
-    final Color onPrimary = _getContrastColor(primaryColor);
-    final Color onSecondary = _getContrastColor(finalSecondary);
-    final Color onBackground = _getContrastColor(finalBackground);
-    final Color onSurface = _getContrastColor(finalSurface);
-    final Color onError = _getContrastColor(ThemeConstants.errorColor);
+    final onPrimary = _getContrastColor(primaryColor);
+    final onSecondary = _getContrastColor(finalSecondary);
+    final onBackground = _getContrastColor(finalBackground);
+    final onSurface = _getContrastColor(finalSurface);
+    final onError = _getContrastColor(ThemeConstants.errorColor);
 
     return ThemeData(
       brightness: brightness,
@@ -71,10 +66,9 @@ class DynamicThemeConfig {
         elevation: ThemeConstants.elevation4,
         centerTitle: true,
         iconTheme: IconThemeData(
-          
           color: primaryColor,
           // color: onPrimary
-          ),
+        ),
         titleTextStyle: TextStyle(
           color: onPrimary,
           fontSize: 20,
@@ -174,14 +168,14 @@ class DynamicThemeConfig {
       ),
 
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return primaryColor;
           }
           return isDark ? ThemeConstants.grey600 : ThemeConstants.grey400;
         }),
-        trackColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return primaryColor.withOpacity(0.5);
           }
           return isDark ? ThemeConstants.grey700 : ThemeConstants.grey300;
@@ -189,17 +183,17 @@ class DynamicThemeConfig {
       ),
 
       checkboxTheme: CheckboxThemeData(
-        fillColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return primaryColor;
           }
           return ThemeConstants.transparent;
         }),
-        checkColor: MaterialStateProperty.all(onPrimary),
+        checkColor: WidgetStateProperty.all(onPrimary),
       ),
 
       radioTheme: RadioThemeData(
-        fillColor: MaterialStateProperty.resolveWith((states) {
+        fillColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(MaterialState.selected)) {
             return primaryColor;
           }
@@ -225,19 +219,19 @@ class DynamicThemeConfig {
 
   /// Generate secondary color from primary
   static Color _generateSecondaryColor(Color primary) {
-    final HSLColor hsl = HSLColor.fromColor(primary);
+    final hsl = HSLColor.fromColor(primary);
     return hsl.withHue((hsl.hue + 180) % 360).toColor();
   }
 
   /// Generate accent color from primary
   static Color _generateAccentColor(Color primary) {
-    final HSLColor hsl = HSLColor.fromColor(primary);
+    final hsl = HSLColor.fromColor(primary);
     return hsl.withHue((hsl.hue + 60) % 360).withSaturation(0.8).toColor();
   }
 
   /// Get contrast color (black or white) based on luminance
   static Color _getContrastColor(Color background) {
-    final double luminance = background.computeLuminance();
+    final luminance = background.computeLuminance();
     return luminance > 0.5 ? ThemeConstants.black : ThemeConstants.white;
   }
 
@@ -324,15 +318,15 @@ class DynamicThemeConfig {
 
   /// Helper method to create MaterialColor from Color
   static MaterialColor _createMaterialColor(Color color) {
-    List<double> strengths = <double>[.05];
-    final Map<int, Color> swatch = <int, Color>{};
-    final int r = color.red, g = color.green, b = color.blue;
+    final strengths = <double>[.05];
+    final swatch = <int, Color>{};
+    final r = color.red, g = color.green, b = color.blue;
 
-    for (int i = 1; i < 10; i++) {
+    for (var i = 1; i < 10; i++) {
       strengths.add(0.1 * i);
     }
-    for (double strength in strengths) {
-      final double ds = 0.5 - strength;
+    for (final strength in strengths) {
+      final ds = 0.5 - strength;
       swatch[(strength * 1000).round()] = Color.fromRGBO(
         r + ((ds < 0 ? r : (255 - r)) * ds).round(),
         g + ((ds < 0 ? g : (255 - g)) * ds).round(),

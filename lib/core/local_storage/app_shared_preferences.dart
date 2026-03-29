@@ -46,6 +46,9 @@ class AppSharedPreferences {
   static const String _customSecondaryColorKey = 'custom_secondary_color';
   static const String _customAccentColorKey = 'custom_accent_color';
 
+  // OnBoarding Keys
+  static const String onBoardingCompletedKey = 'on_boarding_completed';
+
   // User authentication methods
   static Future<void> saveUserData(Map<String, dynamic> userData) async {
     if (hasPrefs) {
@@ -262,7 +265,7 @@ class AppSharedPreferences {
     }
     return 'http://192.168.7.9:499';
   }
-//! http://192.168.7.7:86
+  //! http://192.168.7.7:86
 
   /// Save online server URL
   static Future<void> saveOnlineServerUrl(String url) async {
@@ -609,6 +612,30 @@ class AppSharedPreferences {
   static Future<void> clearCachedProductCategories() async {
     if (hasPrefs) {
       await prefs.remove(_cachedProductCategoriesKey);
+    }
+  }
+
+  // ============ ON-BOARDING METHODS ============
+
+  /// Mark on-boarding as completed
+  static Future<void> setOnBoardingCompleted() async {
+    if (hasPrefs) {
+      await prefs.setBool(onBoardingCompletedKey, true);
+    }
+  }
+
+  /// Check if on-boarding is completed
+  static bool isOnBoardingCompleted() {
+    if (hasPrefs) {
+      return prefs.getBool(onBoardingCompletedKey) ?? false;
+    }
+    return false;
+  }
+
+  /// Reset on-boarding (for testing)
+  static Future<void> resetOnBoarding() async {
+    if (hasPrefs) {
+      await prefs.remove(onBoardingCompletedKey);
     }
   }
 }

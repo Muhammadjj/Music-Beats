@@ -70,15 +70,15 @@ class _CustomTextFieldState extends State<CustomTextField> {
     super.dispose();
   }
 
-  InputDecoration _buildInputDecoration(bool isVisible) {
+  InputDecoration _buildInputDecoration(bool isVisible, BuildContext context) {
     return InputDecoration(
       hintText: widget.hint,
       hintStyle: AppTypography.medium14(
-        color: AppColors.secondary.withOpacity(0.7),
+        color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6),
       ),
       prefixIcon: Icon(
         widget.icon,
-        color: AppColors.kPrimaryColor,
+        color: Theme.of(context).primaryColor,
         size: 20.sp,
       ),
       suffixIcon: widget.isPasswordField
@@ -89,41 +89,43 @@ class _CustomTextFieldState extends State<CustomTextField> {
               },
               child: Icon(
                 isVisible ? LucideIcons.eye : LucideIcons.eyeOff,
-                color: AppColors.secondary,
+                color: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.color?.withOpacity(0.6),
                 size: 20.sp,
               ),
             )
           : widget.suffixIcon,
       filled: true,
-      fillColor: AppColors.nightBorderPrimary.withOpacity(0.5),
+      fillColor: Theme.of(context).cardColor.withOpacity(0.3),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12.r),
         borderSide: BorderSide(
-          color: AppColors.nightBorderPrimary.withOpacity(0.3),
+          color: Theme.of(context).colorScheme.outline.withOpacity(0.2),
         ),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12.r),
         borderSide: BorderSide(
-          color: AppColors.nightBorderPrimary.withOpacity(0.3),
+          color: Theme.of(context).colorScheme.outline.withOpacity(0.2),
         ),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12.r),
-        borderSide: const BorderSide(
-          color: AppColors.kPrimaryColor,
+        borderSide: BorderSide(
+          color: Theme.of(context).primaryColor,
         ),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12.r),
         borderSide: BorderSide(
-          color: AppColors.kErrorRedColors,
+          color: Theme.of(context).colorScheme.error,
         ),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12.r),
         borderSide: BorderSide(
-          color: AppColors.kErrorRedColors,
+          color: Theme.of(context).colorScheme.error,
         ),
       ),
       contentPadding: EdgeInsets.symmetric(
@@ -141,7 +143,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
         //! Label
         Text(
           widget.label,
-          style: AppTypography.medium14(color: AppColors.white),
+          style: AppTypography.medium14(
+            color: Theme.of(context).textTheme.bodyMedium?.color,
+          ),
         ),
         SizedBox(height: 8.h),
         //! Text Form Field
@@ -162,8 +166,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
               onEditingComplete: widget.onEditingComplete,
               onTap: widget.onTap,
               validator: widget.validator,
-              style: AppTypography.medium14(color: AppColors.white),
-              decoration: _buildInputDecoration(isVisible),
+              style: AppTypography.medium14(
+                color: Theme.of(context).textTheme.bodyMedium?.color,
+              ),
+              decoration: _buildInputDecoration(isVisible, context),
             );
           },
         ),

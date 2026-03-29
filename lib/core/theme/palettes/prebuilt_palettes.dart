@@ -1,6 +1,3 @@
-/// Pre-built Theme Palettes
-/// This file contains popular theme color palettes that users can apply instantly
-
 part of '../export.dart';
 
 class ThemePalette {
@@ -63,7 +60,7 @@ class ThemePalette {
 }
 
 class PrebuiltThemePalettes {
-  // ============ LIGHT THEMES ============
+  //! ============ LIGHT THEMES ============
 
   /// Default Material Design Light Theme
   static const ThemePalette materialLight = ThemePalette(
@@ -140,7 +137,7 @@ class PrebuiltThemePalettes {
     info: Color(0xFF1976D2),
   );
 
-  // ============ DARK THEMES ============
+  //! ============ DARK THEMES ============
 
   /// Default Material Design Dark Theme
   static const ThemePalette materialDark = ThemePalette(
@@ -270,7 +267,7 @@ class PrebuiltThemePalettes {
     isDark: true,
   );
 
-  // ============ UTILITY METHODS ============
+  //! ============ UTILITY METHODS ============
 
   /// Get all available light themes
   static List<ThemePalette> get lightThemes => [

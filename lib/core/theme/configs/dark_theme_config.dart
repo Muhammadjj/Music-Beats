@@ -1,6 +1,3 @@
-/// Dark Theme Configuration
-/// This file defines the complete dark theme for the app
-
 part of '../export.dart';
 
 class DarkThemeConfig {

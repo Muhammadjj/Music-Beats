@@ -1,13 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:music_beats/core/common/common.dart';
 import 'package:music_beats/core/local_storage/app_shared_preferences.dart';
 import 'package:music_beats/core/theme/app_theme_config.dart';
-
-// Import theme constants
+import 'package:music_beats/export/export.dart';
 
 part './providers/theme_provider.dart';
 part 'configs/dark_theme_config.dart';
