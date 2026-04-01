@@ -1,7 +1,3 @@
-/// Theme Constants
-/// This file contains all the base color constants used throughout the app
-/// Change colors here to customize the entire app theme
-
 part of '../export.dart';
 
 class ThemeConstants {

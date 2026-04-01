@@ -64,8 +64,10 @@ class DefaultFirebaseOptions {
     messagingSenderId: '460598426585',
     projectId: 'music-beats-6a943',
     storageBucket: 'music-beats-6a943.firebasestorage.app',
-    androidClientId: '460598426585-imhvii8ao0bfibmbhmnid4evcbaurtdo.apps.googleusercontent.com',
-    iosClientId: '460598426585-b2c0p4milh8ig1nh1q31s9ohvptlfj4m.apps.googleusercontent.com',
+    androidClientId:
+        '460598426585-imhvii8ao0bfibmbhmnid4evcbaurtdo.apps.googleusercontent.com',
+    iosClientId:
+        '460598426585-b2c0p4milh8ig1nh1q31s9ohvptlfj4m.apps.googleusercontent.com',
     iosBundleId: 'com.example.musicBeats',
   );
 
@@ -75,8 +77,10 @@ class DefaultFirebaseOptions {
     messagingSenderId: '460598426585',
     projectId: 'music-beats-6a943',
     storageBucket: 'music-beats-6a943.firebasestorage.app',
-    androidClientId: '460598426585-imhvii8ao0bfibmbhmnid4evcbaurtdo.apps.googleusercontent.com',
-    iosClientId: '460598426585-b2c0p4milh8ig1nh1q31s9ohvptlfj4m.apps.googleusercontent.com',
+    androidClientId:
+        '460598426585-imhvii8ao0bfibmbhmnid4evcbaurtdo.apps.googleusercontent.com',
+    iosClientId:
+        '460598426585-b2c0p4milh8ig1nh1q31s9ohvptlfj4m.apps.googleusercontent.com',
     iosBundleId: 'com.example.musicBeats',
   );
 
@@ -89,5 +93,4 @@ class DefaultFirebaseOptions {
     storageBucket: 'music-beats-6a943.firebasestorage.app',
     measurementId: 'G-XKPTP6HD0B',
   );
-
 }

@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/core/app_shell/export.dart';
+import 'package:music_beats/export/export.dart';
+import 'package:music_beats/feature/home/presentation/view/music_home_screen.dart';
 
 /// Main Music App with Bottom Navigation Bar
 class BottomBarMusicApp extends StatelessWidget {
@@ -48,49 +49,6 @@ class BottomBarMusicApp extends StatelessWidget {
         ),
       ],
       userRole: 'user',
-    );
-  }
-}
-
-/// Home Screen
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              LucideIcons.music,
-              size: 80,
-              color: Theme.of(context).primaryColor,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Welcome to Music Beats',
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Discover and play your favorite songs',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            GestureDetector(
-              onTap: () async {
-                // Navigate to settings screen
-                await context.push('/settings');
-              },
-              child: const Icon(
-                Icons.settings,
-                color: Colors.black,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

@@ -299,7 +299,9 @@ class _SettingMusicBeatsScreenState
                 children: [
                   Text(
                     'Dark Mode',
-                    style: AppTypography.bold14(color: AppColors.white),
+                    style: AppTypography.bold14(
+                      color: Theme.of(context).textTheme.bodyMedium?.color,
+                    ),
                   ),
                   SizedBox(height: 4.h),
                   Text(
