@@ -24,10 +24,8 @@ class GoogleSignInMethod {
       // clientId: Android/iOS specific client ID (Firebase Console se milta hai)
       // serverClientId: Web Client ID (Firebase Console → Web OAuth 2.0)
       await googleSignIn.initialize(
-        clientId:
-            '460598426585-imhvii8ao0bfibmbhmnid4evcbaurtdo.apps.googleusercontent.com',
-        serverClientId:
-            'firebase-adminsdk-fbsvc@music-beats-6a943.iam.gserviceaccount.com',
+        clientId: '',
+        serverClientId: '',
       );
 
       // ✅ User ko Google ka account picker dialog show hoga
