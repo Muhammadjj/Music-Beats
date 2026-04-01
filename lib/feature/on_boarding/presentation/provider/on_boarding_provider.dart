@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:music_beats/core/network/export.dart';
 import 'package:music_beats/feature/on_boarding/domain/entities/model/on_boarding_entity.dart';
@@ -57,6 +59,7 @@ class OnBoardingNotifier extends Notifier<OnBoardingState> {
         isLoading: false,
       );
     } on Failure catch (e) {
+      log('Error initializing onboarding: $e');
       state = state.copyWith(isLoading: false);
     }
   }
@@ -66,6 +69,7 @@ class OnBoardingNotifier extends Notifier<OnBoardingState> {
       await _completeUseCase();
       state = state.copyWith(isCompleted: true);
     } on Failure catch (e) {
+      log('Error completing onboarding: $e');
       state = state.copyWith(isCompleted: false);
     }
   }

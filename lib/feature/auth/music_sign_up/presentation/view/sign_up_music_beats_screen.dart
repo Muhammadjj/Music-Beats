@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/export/export.dart';
-import 'package:music_beats/feature/auth/music_sign_up/presentation/notifier/sign_up_provider.dart';
-import 'package:music_beats/feature/auth/music_sign_up/presentation/notifier/sign_up_state.dart';
+import 'package:music_beats/feature/auth/music_sign_up/domain/sign_up_provider_injection.dart';
+import 'package:music_beats/feature/auth/music_sign_up/presentation/notifier/sign_up_notifier.dart';
 
 class SignUpScreenMusicBeats extends ConsumerStatefulWidget {
   const SignUpScreenMusicBeats({super.key});
@@ -78,31 +78,32 @@ class _SignUpScreenMusicBeatsState
 
   @override
   Widget build(BuildContext context) {
-    // Watch the sign up state
+    final theme = Theme.of(context);
+    final signUpState = ref.watch(signUpNotifierProvider);
+    final isLoading = signUpState is SignUpLoading;
+
+    //! Watch the sign up state
     ref.listen(signUpNotifierProvider, (previous, next) {
       if (next is SignUpSuccess) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Sign Up Successful!'),
-            backgroundColor: Color(0xFF037EF3),
-            duration: Duration(seconds: 2),
+          SnackBar(
+            content: const Text('Sign Up Successful!'),
+            backgroundColor: theme.primaryColor,
+            duration: const Duration(seconds: 2),
           ),
         );
-        // Navigate to home screen on successful sign up
+        //* Navigate to home screen on successful sign up
         context.pushReplacementNamed(AppRoute.bottomBar);
       } else if (next is SignUpError) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(next.message),
-            backgroundColor: Colors.red,
+            backgroundColor: theme.colorScheme.error,
             duration: const Duration(seconds: 2),
           ),
         );
       }
     });
-
-    final signUpState = ref.watch(signUpNotifierProvider);
-    final isLoading = signUpState is SignUpLoading;
 
     return Scaffold(
       body: Container(
@@ -112,7 +113,7 @@ class _SignUpScreenMusicBeatsState
             end: Alignment.bottomRight,
             colors: [
               Theme.of(context).scaffoldBackgroundColor,
-              Theme.of(context).scaffoldBackgroundColor.withOpacity(0.8),
+              Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.8),
             ],
           ),
         ),
@@ -136,7 +137,7 @@ class _SignUpScreenMusicBeatsState
                   style: AppTypography.medium14(
                     color: Theme.of(
                       context,
-                    ).textTheme.bodyMedium?.color?.withOpacity(0.7),
+                    ).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
                   ),
                 ),
                 SizedBox(height: 40.h),
@@ -248,7 +249,7 @@ class _SignUpScreenMusicBeatsState
                       SizedBox(height: 40.h),
 
                       // Sign Up Button
-                      _buildSignUpButton(isLoading, ref),
+                      _buildSignUpButton(isLoading, ref, theme),
                       SizedBox(height: 24.h),
 
                       // Login Link
@@ -258,9 +259,12 @@ class _SignUpScreenMusicBeatsState
                           Text(
                             'Already have an account? ',
                             style: AppTypography.medium14(
-                              color: Theme.of(
-                                context,
-                              ).textTheme.bodyMedium?.color?.withOpacity(0.7),
+                              color:
+                                  Theme.of(
+                                    context,
+                                  ).textTheme.bodyMedium?.color?.withValues(
+                                    alpha: 0.7,
+                                  ),
                             ),
                           ),
                           GestureDetector(
@@ -292,60 +296,51 @@ class _SignUpScreenMusicBeatsState
     );
   }
 
-  Widget _buildSignUpButton(bool isLoading, WidgetRef ref) {
-    return Container(
+  Widget _buildSignUpButton(
+    bool isLoading,
+    WidgetRef ref,
+    ThemeData themeData,
+  ) {
+    return CustomButton(
+      height: 50.h,
+      borderRadius: 10,
+      allPadding: 0,
       width: double.infinity,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [
-            AppColors.kPrimaryColor,
-            Color(0xFF0366D6),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(12.r),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.kPrimaryColor.withOpacity(0.3),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Material(
+      padding: EdgeInsets.zero,
+      onPressed: isLoading ? null : () => _handleSignUp(ref),
+      backgroundColor: themeData.colorScheme.primary,
+      widget: Material(
         color: Colors.transparent,
-        child: InkWell(
-          onTap: isLoading ? null : () => _handleSignUp(ref),
-          borderRadius: BorderRadius.circular(12.r),
-          child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 16.h),
-            child: isLoading
-                ? SizedBox(
-                    height: 24.h,
-                    child: const CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        AppColors.white,
-                      ),
-                    ),
-                  )
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        LucideIcons.userPlus,
-                        color: AppColors.white,
-                        size: 20.sp,
-                      ),
-                      SizedBox(width: 8.w),
-                      Text(
-                        'Create Account',
-                        style: AppTypography.bold14(color: AppColors.white),
-                      ),
-                    ],
-                  ),
-          ),
+        type: MaterialType.card,
+        textStyle: AppTypography.bold14(
+          color: themeData.colorScheme.onPrimary,
         ),
+        child: isLoading
+            ? SizedBox(
+                height: 24.h,
+                child: CircularProgressIndicator.adaptive(
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    themeData.colorScheme.primary,
+                  ),
+                ),
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    LucideIcons.userPlus,
+                    color: themeData.colorScheme.onPrimary,
+                    size: 20.sp,
+                  ),
+                  SizedBox(width: 8.w),
+                  Text(
+                    'Create Account',
+                    style: AppTypography.bold14(
+                      color: themeData.colorScheme.onPrimary,
+                    ),
+                  ),
+                ],
+              ),
       ),
     );
   }

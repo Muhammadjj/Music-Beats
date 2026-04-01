@@ -3,9 +3,11 @@ class SignUpRequestModel {
     required this.name,
     required this.email,
     required this.password,
+    this.uid,
     this.phone,
     this.imageUrl,
   });
+  final String? uid;
   final String name;
   final String email;
   final String password;
@@ -15,6 +17,7 @@ class SignUpRequestModel {
   // Convert to JSON for Firestore
   Map<String, dynamic> toJson() {
     return {
+      'uid': uid,
       'name': name,
       'email': email,
       'phone': phone,

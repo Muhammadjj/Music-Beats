@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_request_model.dart';
@@ -36,15 +38,16 @@ class SignUpRemoteDataSourceImpl extends SignUpRemoteDataSource {
           'email': signUpRequest.email,
           'name': signUpRequest.name,
           'phone': signUpRequest.phone ?? '',
+          'password': signUpRequest.password,
           'imageUrl': signUpRequest.imageUrl ?? '',
           'createdAt': DateTime.now().toIso8601String(),
           'updatedAt': DateTime.now().toIso8601String(),
         },
       );
-
+      log('User signed up successfully: ${user.uid}');
       return user;
     } on FirebaseAuthException catch (e) {
-      throw _handleAuthException(e);
+      throw Exception(_handleAuthException(e));
     } catch (e) {
       throw Exception('Sign up failed: $e');
     }

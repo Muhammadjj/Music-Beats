@@ -1,9 +1,26 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:music_beats/core/network/export.dart';
+import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_request_model.dart';
+import 'package:music_beats/feature/auth/music_sign_up/domain/sign_up_provider_injection.dart';
 import 'package:riverpod/riverpod.dart';
 
-import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_request_model.dart';
-import 'package:music_beats/feature/auth/music_sign_up/domain/usecases/sign_up_usecase.dart';
-import 'package:music_beats/feature/auth/music_sign_up/presentation/notifier/sign_up_state.dart';
+abstract class SignUpState {}
 
+class SignUpInitial extends SignUpState {}
+
+class SignUpLoading extends SignUpState {}
+
+class SignUpSuccess extends SignUpState {
+  SignUpSuccess({required this.user});
+  final User user;
+}
+
+class SignUpError extends SignUpState {
+  SignUpError({required this.message});
+  final String message;
+}
+
+//! Sign Up Notifier
 class SignUpNotifier extends Notifier<SignUpState> {
   @override
   SignUpState build() {
@@ -20,9 +37,8 @@ class SignUpNotifier extends Notifier<SignUpState> {
     state = SignUpLoading();
 
     try {
-      // Access the use case through ref
-      // The signUpUseCaseProvider is defined in sign_up_provider.dart
-      final useCase = ref.watch(_getUseCase);
+      // Access the use case through ref using signUpUseCaseProvider
+      final useCase = ref.watch(signUpUseCaseProvider);
 
       final signUpRequest = SignUpRequestModel(
         name: name,
@@ -34,18 +50,17 @@ class SignUpNotifier extends Notifier<SignUpState> {
 
       final result = await useCase.call(signUpRequest);
 
-      // Fold the result to handle Left (failure) and Right (success)
       result.fold(
-        // Left (Error case)
+        //Error case
         (failure) {
           state = SignUpError(message: failure.message);
         },
-        // Right (Success case)
+        //Success case
         (user) {
           state = SignUpSuccess(user: user);
         },
       );
-    } catch (e) {
+    } on Failure catch (e) {
       state = SignUpError(message: e.toString());
     }
   }
@@ -54,12 +69,3 @@ class SignUpNotifier extends Notifier<SignUpState> {
     state = SignUpInitial();
   }
 }
-
-// Helper provider to access SignUpUseCase without circular imports
-final _getUseCase = Provider<SignUpUseCase>((ref) {
-  // This will access the real signUpUseCaseProvider from sign_up_provider.dart
-  // via the provider registry at runtime
-  throw UnimplementedError(
-    '_getUseCase must be overridden in sign_up_provider.dart',
-  );
-});

@@ -15,6 +15,10 @@ class SignUpRepositoryImpl extends SignUpRepository {
     try {
       final user = await remoteDataSource.signUp(signUpRequest);
       return right(user);
+    } on Failure catch (e) {
+      return left(
+        ErrorHandler.handle(e).failure!,
+      );
     } catch (e) {
       return left(
         ErrorHandler.handle(e).failure!,
