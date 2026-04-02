@@ -10,7 +10,10 @@ abstract class LoginState {}
 
 class LoginInitial extends LoginState {}
 
-class LoginLoading extends LoginState {}
+class LoginLoading extends LoginState {
+  LoginLoading({this.actionType = 'email'});
+  final String actionType; // 'email' or 'google'
+}
 
 class LoginSuccess extends LoginState {
   LoginSuccess({this.googleAuthData});
@@ -33,7 +36,7 @@ class LoginNotifier extends Notifier<LoginState> {
     required String email,
     required String password,
   }) async {
-    state = LoginLoading();
+    state = LoginLoading(actionType: 'email');
 
     try {
       final useCase = ref.watch(loginUseCaseProvider);
@@ -61,7 +64,7 @@ class LoginNotifier extends Notifier<LoginState> {
 
   // ! Google Sign-In method
   Future<void> googleSignIn() async {
-    state = LoginLoading();
+    state = LoginLoading(actionType: 'google');
 
     try {
       final useCase = ref.watch(googleAuthUseCaseProvider);

@@ -85,22 +85,17 @@ class _SignUpScreenMusicBeatsState
     //! Watch the sign up state
     ref.listen(signUpNotifierProvider, (previous, next) {
       if (next is SignUpSuccess) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: const Text('Sign Up Successful!'),
-            backgroundColor: theme.primaryColor,
-            duration: const Duration(seconds: 2),
-          ),
+        CustomSnackbarWidget.showSuccessSnackbar(
+          context: context,
+          message: 'Sign Up Successful!',
+          title: 'Success',
         );
         //* Navigate to home screen on successful sign up
         context.pushReplacementNamed(AppRoute.bottomBar);
       } else if (next is SignUpError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(next.message),
-            backgroundColor: theme.colorScheme.error,
-            duration: const Duration(seconds: 2),
-          ),
+        CustomSnackbarWidget.showErrorSnackbar(
+          context: context,
+          message: next.message,
         );
       }
     });

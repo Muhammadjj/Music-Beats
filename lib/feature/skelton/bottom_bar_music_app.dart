@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/core/app_shell/export.dart';
 import 'package:music_beats/export/export.dart';
-import 'package:music_beats/feature/home/presentation/view/music_home_screen.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home/presentation/view/music_home_screen.dart';
 
 /// Main Music App with Bottom Navigation Bar
 class BottomBarMusicApp extends StatelessWidget {
