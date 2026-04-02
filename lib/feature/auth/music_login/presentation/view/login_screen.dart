@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/export/export.dart';
@@ -68,28 +69,27 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
     // Watch the login state
     ref.listen(loginNotifierProvider, (previous, next) {
       if (next is LoginSuccess) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: const Text('Login Successful!'),
-            backgroundColor: theme.colorScheme.primary,
-            duration: const Duration(seconds: 2),
-          ),
+        CustomSnackbarWidget.showSuccessSnackbar(
+          context: context,
+          message: 'Login Successful!',
+          title: 'Welcome',
         );
         // Navigate to home screen on successful login
         context.pushReplacementNamed(AppRoute.bottomBar);
       } else if (next is LoginError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(next.message),
-            backgroundColor: theme.colorScheme.error,
-            duration: const Duration(seconds: 2),
-          ),
+        CustomSnackbarWidget.showErrorSnackbar(
+          context: context,
+          message: next.message,
         );
       }
     });
 
     final loginState = ref.watch(loginNotifierProvider);
     final isLoading = loginState is LoginLoading;
+    final isEmailLoading =
+        loginState is LoginLoading && loginState.actionType == 'email';
+    final isGoogleLoading =
+        loginState is LoginLoading && loginState.actionType == 'google';
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -98,7 +98,7 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
             end: Alignment.bottomRight,
             colors: [
               Theme.of(context).scaffoldBackgroundColor,
-              Theme.of(context).scaffoldBackgroundColor.withOpacity(0.8),
+              Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.8),
             ],
           ),
         ),
@@ -121,7 +121,7 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
                   style: AppTypography.medium14(
                     color: Theme.of(
                       context,
-                    ).textTheme.bodyMedium?.color?.withOpacity(0.7),
+                    ).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
                   ),
                 ),
                 SizedBox(height: 60.h),
@@ -175,11 +175,7 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
                       Align(
                         alignment: Alignment.centerRight,
                         child: GestureDetector(
-                          onTap: isLoading
-                              ? null
-                              : () {
-                                  // TODO: Implement forgot password
-                                },
+                          onTap: isLoading ? null : () {},
                           child: Text(
                             'Forgot Password?',
                             style: AppTypography.medium12(
@@ -191,7 +187,7 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
                       SizedBox(height: 40.h),
 
                       // Login Button
-                      _buildLoginButton(isLoading, ref, theme),
+                      _buildLoginButton(isEmailLoading, ref, theme),
                       SizedBox(height: 24.h),
 
                       // Sign Up Link
@@ -201,9 +197,12 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
                           Text(
                             "Don't have an account? ",
                             style: AppTypography.medium14(
-                              color: Theme.of(
-                                context,
-                              ).textTheme.bodyMedium?.color?.withOpacity(0.7),
+                              color:
+                                  Theme.of(
+                                    context,
+                                  ).textTheme.bodyMedium?.color?.withValues(
+                                    alpha: 0.7,
+                                  ),
                             ),
                           ),
                           GestureDetector(
@@ -228,9 +227,12 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
                         children: [
                           Expanded(
                             child: Divider(
-                              color: Theme.of(
-                                context,
-                              ).textTheme.bodyMedium?.color?.withOpacity(0.3),
+                              color:
+                                  Theme.of(
+                                    context,
+                                  ).textTheme.bodyMedium?.color?.withValues(
+                                    alpha: 0.3,
+                                  ),
                             ),
                           ),
                           Padding(
@@ -238,17 +240,23 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
                             child: Text(
                               'Or continue with',
                               style: AppTypography.medium12(
-                                color: Theme.of(
-                                  context,
-                                ).textTheme.bodyMedium?.color?.withOpacity(0.7),
+                                color:
+                                    Theme.of(
+                                      context,
+                                    ).textTheme.bodyMedium?.color?.withValues(
+                                      alpha: 0.7,
+                                    ),
                               ),
                             ),
                           ),
                           Expanded(
                             child: Divider(
-                              color: Theme.of(
-                                context,
-                              ).textTheme.bodyMedium?.color?.withOpacity(0.3),
+                              color:
+                                  Theme.of(
+                                    context,
+                                  ).textTheme.bodyMedium?.color?.withValues(
+                                    alpha: 0.3,
+                                  ),
                             ),
                           ),
                         ],
@@ -256,7 +264,7 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
                       SizedBox(height: 24.h),
 
                       // Google Sign-In Button
-                      _buildGoogleSignInButton(isLoading, ref, theme),
+                      _buildGoogleSignInButton(isGoogleLoading, ref, theme),
                       SizedBox(height: 20.h),
                     ],
                   ),
@@ -269,10 +277,14 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
     );
   }
 
-  Widget _buildLoginButton(bool isLoading, WidgetRef ref, ThemeData theme) {
+  Widget _buildLoginButton(
+    bool isEmailLoading,
+    WidgetRef ref,
+    ThemeData theme,
+  ) {
     return CustomButton(
       width: double.infinity,
-      onPressed: isLoading ? null : () => _handleLogin(ref),
+      onPressed: isEmailLoading ? null : () => _handleLogin(ref),
       height: 50.h,
       borderRadius: 10.r,
       allPadding: 0,
@@ -280,7 +292,7 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
       backgroundColor: theme.colorScheme.primary,
       widget: Material(
         color: Colors.transparent,
-        child: isLoading
+        child: isEmailLoading
             ? SizedBox(
                 height: 24.h,
                 child: CircularProgressIndicator(
@@ -311,13 +323,13 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
   }
 
   Widget _buildGoogleSignInButton(
-    bool isLoading,
+    bool isGoogleLoading,
     WidgetRef ref,
     ThemeData theme,
   ) {
     return CustomButton(
       width: double.infinity,
-      onPressed: isLoading ? null : () => _handleGoogleSignIn(ref),
+      onPressed: isGoogleLoading ? null : () => _handleGoogleSignIn(ref),
       height: 50.h,
       borderRadius: 10.r,
       allPadding: 0,
@@ -325,7 +337,7 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
       backgroundColor: theme.colorScheme.surface,
       widget: Material(
         color: Colors.transparent,
-        child: isLoading
+        child: isGoogleLoading
             ? SizedBox(
                 height: 24.h,
                 child: CircularProgressIndicator(
@@ -340,9 +352,12 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
                   SizedBox(
                     width: 20.sp,
                     height: 20.sp,
-                    child: Image.asset(
-                      'assets/images/google_logo.png',
-                      fit: BoxFit.contain,
+                    child: SvgPicture.asset(
+                      AppImages.googleLogo,
+                      colorFilter: ColorFilter.mode(
+                        theme.colorScheme.primary,
+                        BlendMode.srcIn,
+                      ),
                     ),
                   ),
                   SizedBox(width: 12.w),

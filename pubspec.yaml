@@ -48,6 +48,7 @@ dependencies:
   go_router: ^17.1.0
 # ! Using Flutter Dotenv for loading environment variables from a .env file.
   flutter_dotenv: ^6.0.0
+  flutter_svg: ^2.2.4
  
 
 
@@ -74,6 +75,7 @@ flutter:
   assets:
     - .env
     - assets/images/
+    - assets/svg_images/
     - assets/fonts/
 
   # To add custom fonts to your application, add a fonts section here,
