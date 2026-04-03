@@ -1,170 +1,224 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:music_beats/export/export.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home/presentation/widget/widget.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class HomeScreenMusicBeats extends StatefulWidget {
+  const HomeScreenMusicBeats({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<HomeScreenMusicBeats> createState() => _HomeScreenMusicBeatsState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenMusicBeatsState extends State<HomeScreenMusicBeats> {
+  late final List<HomeMusicItemModel> items;
   final CarouselController _carouselController = CarouselController();
 
-  List<Map<String, String>> _getRecentItems() {
-    return [
-      {
-        'title': 'Business Update',
-        'subtitle': 'Meta AI',
-        'image': 'https://picsum.photos/id/1015/600/800',
-      },
-      {
-        'title': 'Video Clip',
-        'subtitle': 'Instagram Reel',
-        'image': 'https://picsum.photos/id/201/600/800',
-      },
-      {
-        'title': 'Code Snippet',
-        'subtitle': 'Matrix Example',
-        'image': 'https://picsum.photos/id/237/600/800',
-      },
-      {
-        'title': 'Midnight Dreams',
-        'subtitle': 'Luna Echo',
-        'image': 'https://picsum.photos/id/870/600/800',
-      },
-      {
-        'title': 'Ocean Breeze',
-        'subtitle': 'Aqua Vibes',
-        'image': 'https://picsum.photos/id/133/600/800',
-      },
-      {
-        'title': 'Forest Walk',
-        'subtitle': 'Green Soul',
-        'image': 'https://picsum.photos/id/201/600/800',
-      },
-    ];
+  @override
+  void initState() {
+    super.initState();
+    items = MusicDataProvider.getRecentItems();
+  }
+
+  void _onCarouselTap(int index) {
+    CustomSnackbarWidget.showSuccessSnackbar(
+      context: context,
+      message: 'Playing: ${items[index].title}',
+    );
+  }
+
+  void _onPlayTap(int index) {
+    CustomSnackbarWidget.showInfoSnackbar(
+      context: context,
+      message: 'Playing: ${items[index].title}',
+    );
+  }
+
+  Future<void> _navigateToSettings() async {
+    await context.push('/settings');
   }
 
   @override
   Widget build(BuildContext context) {
-    final items = _getRecentItems();
-
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: EdgeInsets.only(left: 20.w, top: 30.h, bottom: 16.h),
-              child: const Text(
-                'Recent',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+    return CustomScrollView(
+      slivers: [
+        CustomAppBar(
+          title: 'Discovery',
+          automaticallyImplyLeading: false,
+          actions: [
+            GestureDetector(
+              onTap: () {},
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: Icon(LucideIcons.search),
               ),
             ),
-            SizedBox(
-              height: 400.h,
-              child: CarouselView.weighted(
-                controller: _carouselController,
-                itemSnapping: true,
-                scrollDirection: Axis.vertical,
-                flexWeights: const [
-                  1,
-                  5,
-                  1,
-                ],
-                // elevation: 4,
-                children: items.map(_buildM3Card).toList(),
+            GestureDetector(
+              onTap: _navigateToSettings,
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: Icon(LucideIcons.settings),
               ),
             ),
           ],
         ),
-      ),
+        SliverList(
+          delegate: SliverChildListDelegate([
+            //! Trending Section
+            Padding(
+              padding: EdgeInsets.only(left: 20.w, top: 16.h, bottom: 16.h),
+              child: const Text(
+                'Trending Now',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+            ),
+            SizedBox(
+              height: 250.h,
+              child: CarouselView.weighted(
+                controller: _carouselController,
+                itemSnapping: true,
+                shrinkExtent: 200.h,
+                flexWeights: const [1, 5, 1],
+                itemClipBehavior: Clip.none,
+                onTap: _onCarouselTap,
+                children: [
+                  for (final item in items)
+                    CarouselCard(
+                      item: item,
+                      onTap: () => _onCarouselTap(items.indexOf(item)),
+                    ),
+                ],
+              ),
+            ),
+
+            //! All Tracks Section
+            Padding(
+              padding: EdgeInsets.only(left: 20.w, top: 24.h, bottom: 12.h),
+              child: const Text(
+                'All Tracks',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+            ),
+            ...items.map(
+              (item) => HomeTrackListItemWidget(
+                item: item,
+                onPlay: () => _onPlayTap(items.indexOf(item)),
+              ),
+            ),
+          ]),
+        ),
+      ],
     );
   }
+}
 
-  Widget _buildM3Card(Map<String, String> item) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 8.w), // Spacing between cards
-      child: GestureDetector(
-        onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Opened: ${item['title']}')),
-          );
-        },
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(28.r),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.3),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(28.r),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                // Background Image
-                Image.network(
-                  item['image']!,
-                  fit: BoxFit.cover,
-                ),
+//! Data Model
+class HomeMusicItemModel {
+  HomeMusicItemModel({
+    required this.title,
+    required this.subtitle,
+    required this.image,
+  });
+  final String title;
+  final String subtitle;
+  final String image;
+}
 
-                Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.transparent,
-                        Colors.black.withOpacity(0.4),
-                        Colors.black.withOpacity(0.9),
-                      ],
-                      stops: const [0.0, 0.65, 1.0],
-                    ),
-                  ),
-                ),
-
-                // Text Content at bottom
-                // Padding(
-                //   padding: EdgeInsets.all(20.w),
-                //   child: Column(
-                //     crossAxisAlignment: CrossAxisAlignment.start,
-                //     mainAxisAlignment: MainAxisAlignment.end,
-                //     children: [
-                //       Text(
-                //         item['title']!,
-                //         style: TextStyle(
-                //           color: Colors.white,
-                //           fontSize: 19.sp,
-                //           fontWeight: FontWeight.bold,
-                //           height: 1.1,
-                //         ),
-                //         maxLines: 1,
-                //         overflow: TextOverflow.ellipsis,
-                //       ),
-                //       SizedBox(height: 6.h),
-                //       Text(
-                //         item['subtitle']!,
-                //         style: TextStyle(
-                //           color: Colors.white.withOpacity(0.85),
-                //           fontSize: 14.sp,
-                //         ),
-                //         maxLines: 1,
-                //         overflow: TextOverflow.ellipsis,
-                //       ),
-                //     ],
-                //   ),
-                // ),
-              ],
-            ),
-          ),
-        ),
+// Data Provider/Service
+class MusicDataProvider {
+  static List<HomeMusicItemModel> getRecentItems() {
+    return [
+      HomeMusicItemModel(
+        title: 'Die With A Smile',
+        subtitle: 'Lady Gaga & Bruno Mars',
+        image:
+            'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&h=800&fit=crop',
       ),
-    );
+      HomeMusicItemModel(
+        title: 'A Bar Song (Tipsy)',
+        subtitle: 'Shaboozey',
+        image:
+            'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'Birds Of A Feather',
+        subtitle: 'Billie Eilish',
+        image:
+            'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'Lose Control',
+        subtitle: 'Teddy Swims',
+        image:
+            'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'Midnight Dreams',
+        subtitle: 'Luna Echo',
+        image:
+            'https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'Ocean Breeze',
+        subtitle: 'Aqua Vibes',
+        image:
+            'https://images.unsplash.com/photo-1499454163b27b112eb83becc5e26900c6ceceefb?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'Forest Walk',
+        subtitle: 'Green Soul',
+        image:
+            'https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'The Art Of Loving',
+        subtitle: 'Olivia Dean',
+        image:
+            'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'Mayhem',
+        subtitle: 'Lady Gaga',
+        image:
+            'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'Debí Tirar Más Fotos',
+        subtitle: 'Bad Bunny',
+        image:
+            'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'Luther',
+        subtitle: 'Kendrick Lamar & SZA',
+        image:
+            'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'Midnight Drive',
+        subtitle: 'Neon Nights',
+        image:
+            'https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'Summer Rain',
+        subtitle: 'Echo Collective',
+        image:
+            'https://images.unsplash.com/photo-1499454163b27b112eb83becc5e26900c6ceceefb?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'Heartbreak Hotel',
+        subtitle: 'Vintage Vibes',
+        image:
+            'https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=600&h=800&fit=crop',
+      ),
+      HomeMusicItemModel(
+        title: 'Electric Soul',
+        subtitle: 'Cyber Pulse',
+        image:
+            'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=800&fit=crop',
+      ),
+    ];
   }
 }

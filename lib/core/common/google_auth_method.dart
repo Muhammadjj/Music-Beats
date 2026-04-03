@@ -79,8 +79,9 @@ class GoogleSignInMethod {
       //   // ✅ User ko Home/Dashboard screen pe navigate karaya
       //   await NavigatorService.pushReplacementsNamed(RoutesName.bottomBarScreen);
 
-      //   return userCred; // 🔹 UserCredential object return kiya
-    } catch (error, stack) {
+      log('✅ Successfully Google SignUp');
+      return userCred; // 🔹 UserCredential object return kiya
+    } catch (error) {
       // ❌ Agar koi error aata hai to log aur toast show hoga
       log('❌ signInWithGoogle error: $error');
       // await CustomDialog.toastMessage(

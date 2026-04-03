@@ -79,20 +79,66 @@ flutter:
     - assets/fonts/
 
   # To add custom fonts to your application, add a fonts section here,
+  fonts:
+    - family: Unageo
+      fonts:
+        - asset: assets/fonts/Unageo/Unageo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Unageo/Unageo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Unageo/Unageo-Semibold.ttf
+          weight: 600
+        - asset: assets/fonts/Unageo/Unageo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Unageo/Unageo-Extrabold.ttf
+          weight: 800
+        - asset: assets/fonts/Unageo/Unageo-Black.ttf
+          weight: 900
 
+    - family: Gilroy
+      fonts:
+        - asset: assets/fonts/Gilroy/Gilroy-Regular.ttf
+        - asset: assets/fonts/Gilroy/Gilroy-Medium.ttf
+          weight: 700
+        - asset: assets/fonts/Gilroy/Gilroy-Bold.ttf
+          weight: 900
 
-  # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
-  #
-  # For details regarding fonts from package dependencies,
-  # see https://flutter.dev/to/font-from-package
+    - family: CodePro
+      fonts:
+        - asset: assets/fonts/CodePro/Code Pro LC.otf
+          weight: 400
+        - asset: assets/fonts/CodePro/Code Pro Bold LC.otf
+          weight: 700
+
+    - family: ReThink-Sans
+      fonts:
+        - asset: assets/fonts/ReThinkSans/RethinkSans-Regular.otf
+          weight: 400
+        - asset: assets/fonts/ReThinkSans/RethinkSans-Medium.otf
+          weight: 500
+        - asset: assets/fonts/ReThinkSans/RethinkSans-SemiBold.otf
+          weight: 600
+        - asset: assets/fonts/ReThinkSans/RethinkSans-Bold.otf
+          weight: 700
+        - asset: assets/fonts/ReThinkSans/RethinkSans-ExtraBold.otf
+          weight: 800
+
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/Noto/NotoSans-VariableFont_wdth,wght.ttf
+
+    - family: Fjalla
+      fonts:
+        - asset: assets/fonts/Fjalla/FjallaOne-Regular.ttf
+
+    - family: FontAwesome-Brands
+      fonts:
+        - asset: assets/fonts/fontawesome-free-6.4.0-desktop/otfs/Font Awesome 6 Brands-Regular-400.otf
+
+    - family: FontAwesome-Regular
+      fonts:
+        - asset: assets/fonts/fontawesome-free-6.4.0-desktop/otfs/Font Awesome 6 Free-Regular-400.otf
+
+    - family: FontAwesome-Solids
+      fonts:
+        - asset: assets/fonts/fontawesome-free-6.4.0-desktop/otfs/Font Awesome 6 Free-Solid-900.otf

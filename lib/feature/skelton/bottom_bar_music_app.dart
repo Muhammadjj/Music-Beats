@@ -1,90 +1,84 @@
-import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:music_beats/core/app_shell/export.dart';
 import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home/presentation/view/music_home_screen.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/search_music/presentation/view/search_music_screen.dart';
 
 /// Main Music App with Bottom Navigation Bar
-class BottomBarMusicApp extends StatelessWidget {
+class BottomBarMusicApp extends StatefulWidget {
   const BottomBarMusicApp({super.key});
 
-  // Define navigation items for the bottom bar
-  static const String shellKey = 'music_app_shell';
-
   @override
-  Widget build(BuildContext context) {
-    // Navigation items with screens and labels
-    final navigationItems = <Map<String, dynamic>>[
-      {'label': 'Home', 'icon': LucideIcons.home, 'screen': const HomeScreen()},
-      {
-        'label': 'Search',
-        'icon': LucideIcons.search,
-        'screen': const SearchScreen(),
-      },
-      {
-        'label': 'Library',
-        'icon': LucideIcons.library,
-        'screen': const LibraryScreen(),
-      },
-      {
-        'label': 'Favorites',
-        'icon': LucideIcons.heart,
-        'screen': const FavoritesScreen(),
-      },
-    ];
-
-    return AppShell(
-      providerKey: shellKey,
-      navItems: navigationItems,
-      actions: [
-        GestureDetector(
-          onTap: () async {
-            // Navigate to settings screen
-            await context.push('/settings');
-          },
-          child: const Icon(
-            Icons.settings,
-            color: Colors.black,
-          ),
-        ),
-      ],
-      userRole: 'user',
-    );
-  }
+  State<BottomBarMusicApp> createState() => _BottomBarMusicAppState();
 }
 
-/// Search Screen
-class SearchScreen extends StatelessWidget {
-  const SearchScreen({super.key});
+class _BottomBarMusicAppState extends State<BottomBarMusicApp> {
+  late int _selectedIndex;
+  late PageController _pageController;
+
+  final List<Map<String, dynamic>> navigationItems = [
+    {
+      'label': 'Home',
+      'icon': LucideIcons.home,
+      'screen': const HomeScreenMusicBeats(),
+    },
+    {
+      'label': 'Search',
+      'icon': LucideIcons.search,
+      'screen': const SearchScreen(),
+    },
+    {
+      'label': 'Library',
+      'icon': LucideIcons.library,
+      'screen': const LibraryScreen(),
+    },
+    {
+      'label': 'Favorites',
+      'icon': LucideIcons.heart,
+      'screen': const FavoritesScreen(),
+    },
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedIndex = 0;
+    _pageController = PageController(initialPage: _selectedIndex);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _onNavItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+    _pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOutCubic,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            TextField(
-              decoration: InputDecoration(
-                hintText: 'Search songs, artists, playlists...',
-                prefixIcon: const Icon(LucideIcons.search),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        onTap: _onNavItemTapped,
+        type: BottomNavigationBarType.fixed,
+        items: navigationItems
+            .map(
+              (item) => BottomNavigationBarItem(
+                icon: Icon(item['icon'] as IconData),
+                label: item['label'] as String,
               ),
-            ),
-            const SizedBox(height: 24),
-            Expanded(
-              child: Center(
-                child: Text(
-                  'Start typing to search',
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-              ),
-            ),
-          ],
-        ),
+            )
+            .toList(),
       ),
+      body: navigationItems[_selectedIndex]['screen'] as Widget,
     );
   }
 }
@@ -96,9 +90,9 @@ class LibraryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
+      body: Padding(
+        padding: const EdgeInsets.all(16),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
               LucideIcons.library,
@@ -116,6 +110,23 @@ class LibraryScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
+            const SizedBox(height: 32),
+            // Add some placeholder items
+            SizedBox(
+              height: 250,
+              child: ListView.builder(
+                itemCount: 5,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return ListTile(
+                    leading: const Icon(LucideIcons.music),
+                    title: Text('Playlist ${index + 1}'),
+                    subtitle: Text('${5 - index} songs'),
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),
@@ -130,9 +141,9 @@ class FavoritesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
+      body: Padding(
+        padding: const EdgeInsets.all(16),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
               LucideIcons.heart,
@@ -149,6 +160,24 @@ class FavoritesScreen extends StatelessWidget {
               'Your favorite songs will appear here',
               style: Theme.of(context).textTheme.bodyMedium,
               textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 32),
+            // Add some placeholder favorite items
+            SizedBox(
+              height: 300,
+              child: ListView.builder(
+                itemCount: 8,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return ListTile(
+                    leading: const Icon(LucideIcons.heart),
+                    title: Text('Favorite Song ${index + 1}'),
+                    subtitle: const Text('Artist Name'),
+                    trailing: const Icon(Icons.play_circle_fill),
+                  );
+                },
+              ),
             ),
           ],
         ),
