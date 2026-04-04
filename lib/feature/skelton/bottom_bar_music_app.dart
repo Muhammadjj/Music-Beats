@@ -1,6 +1,9 @@
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home/presentation/view/music_home_screen.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/library_music/presentation/view/library_music_screen.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/presentation/view/offline_music_screen.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/presentation/view/profile_music_screen.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/search_music/presentation/view/search_music_screen.dart';
 
 /// Main Music App with Bottom Navigation Bar
@@ -13,7 +16,7 @@ class BottomBarMusicApp extends StatefulWidget {
 
 class _BottomBarMusicAppState extends State<BottomBarMusicApp> {
   late int _selectedIndex;
-  late PageController _pageController;
+  // late PageController _pageController;
 
   final List<Map<String, dynamic>> navigationItems = [
     {
@@ -29,12 +32,17 @@ class _BottomBarMusicAppState extends State<BottomBarMusicApp> {
     {
       'label': 'Library',
       'icon': LucideIcons.library,
-      'screen': const LibraryScreen(),
+      'screen': const LibraryMusicBeatsScreen(),
     },
     {
-      'label': 'Favorites',
-      'icon': LucideIcons.heart,
-      'screen': const FavoritesScreen(),
+      'label': 'Offline',
+      'icon': LucideIcons.download,
+      'screen': const OfflineMusicScreen(),
+    },
+    {
+      'label': 'Profile',
+      'icon': LucideIcons.user,
+      'screen': const ProfileMusicScreen(),
     },
   ];
 
@@ -42,12 +50,12 @@ class _BottomBarMusicAppState extends State<BottomBarMusicApp> {
   void initState() {
     super.initState();
     _selectedIndex = 0;
-    _pageController = PageController(initialPage: _selectedIndex);
+    // _pageController = PageController(initialPage: _selectedIndex);
   }
 
   @override
   void dispose() {
-    _pageController.dispose();
+    // _pageController.dispose();
     super.dispose();
   }
 
@@ -55,11 +63,11 @@ class _BottomBarMusicAppState extends State<BottomBarMusicApp> {
     setState(() {
       _selectedIndex = index;
     });
-    _pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOutCubic,
-    );
+    // _pageController.animateToPage(
+    //   index,
+    //   duration: const Duration(milliseconds: 300),
+    //   curve: Curves.easeInOutCubic,
+    // );
   }
 
   @override
@@ -79,109 +87,6 @@ class _BottomBarMusicAppState extends State<BottomBarMusicApp> {
             .toList(),
       ),
       body: navigationItems[_selectedIndex]['screen'] as Widget,
-    );
-  }
-}
-
-/// Library Screen
-class LibraryScreen extends StatelessWidget {
-  const LibraryScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Icon(
-              LucideIcons.library,
-              size: 80,
-              color: Theme.of(context).primaryColor,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Your Library',
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Your saved playlists and songs will appear here',
-              style: Theme.of(context).textTheme.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 32),
-            // Add some placeholder items
-            SizedBox(
-              height: 250,
-              child: ListView.builder(
-                itemCount: 5,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    leading: const Icon(LucideIcons.music),
-                    title: Text('Playlist ${index + 1}'),
-                    subtitle: Text('${5 - index} songs'),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Favorites Screen
-class FavoritesScreen extends StatelessWidget {
-  const FavoritesScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Icon(
-              LucideIcons.heart,
-              size: 80,
-              color: Theme.of(context).primaryColor,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Your Favorites',
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Your favorite songs will appear here',
-              style: Theme.of(context).textTheme.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 32),
-            // Add some placeholder favorite items
-            SizedBox(
-              height: 300,
-              child: ListView.builder(
-                itemCount: 8,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    leading: const Icon(LucideIcons.heart),
-                    title: Text('Favorite Song ${index + 1}'),
-                    subtitle: const Text('Artist Name'),
-                    trailing: const Icon(Icons.play_circle_fill),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

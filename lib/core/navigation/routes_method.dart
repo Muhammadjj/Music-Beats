@@ -63,6 +63,16 @@ final GoRouter appRouter = GoRouter(
         return const SettingMusicBeatsScreen(); // Shows settings screen
       },
     ),
+
+    // ! Edit Profile Route
+    GoRoute(
+      path: '/editProfile',
+      name: AppRoute.editProfile,
+      builder: (context, state) {
+        final profile = state.extra as SignUpRequestModel;
+        return EditProfileScreen(profile: profile);
+      },
+    ),
   ],
 
   // ! Error Handler

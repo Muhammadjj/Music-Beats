@@ -140,14 +140,16 @@ class _CustomTextFieldState extends State<CustomTextField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        //! Label
-        Text(
-          widget.label,
-          style: AppTypography.medium14(
-            color: Theme.of(context).textTheme.bodyMedium?.color,
+        //! Label (only show if not empty)
+        if (widget.label.isNotEmpty) ...[
+          Text(
+            widget.label,
+            style: AppTypography.medium14(
+              color: Theme.of(context).textTheme.bodyMedium?.color,
+            ),
           ),
-        ),
-        SizedBox(height: 8.h),
+          SizedBox(height: 8.h),
+        ],
         //! Text Form Field
         ValueListenableBuilder<bool>(
           valueListenable: _internalVisibilityNotifier,

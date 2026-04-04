@@ -1,8 +1,5 @@
-// ignore_for_file: must_be_immutable
-
 part of 'common.dart';
 
-/// Beautiful SliverAppBar for Music Beats
 class CustomAppBar extends StatefulWidget {
   const CustomAppBar({
     required this.title,
@@ -79,7 +76,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.5,
-                    fontFamily: 'Gilroy',
+                    fontFamily: 'Unageo',
                     color: theme.textTheme.headlineSmall?.color,
                   ),
               maxLines: 1,
@@ -96,39 +93,11 @@ class _CustomAppBarState extends State<CustomAppBar> {
                       end: Alignment.bottomRight,
                       colors: [
                         theme.scaffoldBackgroundColor,
-                        theme.scaffoldBackgroundColor.withOpacity(0.85),
+                        theme.scaffoldBackgroundColor.withValues(alpha: 0.85),
                       ],
                     ),
               ),
-              child: Stack(
-                children: [
-                  // Decorative circle elements
-                  Positioned(
-                    top: -50,
-                    right: -50,
-                    child: Container(
-                      width: 200,
-                      height: 200,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: theme.colorScheme.primary.withOpacity(0.08),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: -30,
-                    left: -30,
-                    child: Container(
-                      width: 150,
-                      height: 150,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: theme.colorScheme.secondary.withOpacity(0.06),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              child: CustomAppBarHelper.buildDecorativeCircles(theme),
             ),
       ),
     );
@@ -147,6 +116,40 @@ class CustomAppBarHelper {
         onTap: onPressed,
         child: Icon(icon, size: 24),
       ),
+    );
+  }
+
+  ///! Decorative Background Circles
+  static Widget buildDecorativeCircles(ThemeData theme) {
+    return Stack(
+      children: [
+        // Top-right decorative circle (Primary color)
+        Positioned(
+          top: -50,
+          right: -50,
+          child: Container(
+            width: 200,
+            height: 200,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: theme.colorScheme.primary.withValues(alpha: 0.08),
+            ),
+          ),
+        ),
+        // Bottom-left decorative circle (Secondary color)
+        Positioned(
+          bottom: -30,
+          left: -30,
+          child: Container(
+            width: 150,
+            height: 150,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: theme.colorScheme.secondary.withValues(alpha: 0.06),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

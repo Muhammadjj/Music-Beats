@@ -68,77 +68,13 @@ class _SearchScreenState extends State<SearchScreen> {
 
     return CustomScrollView(
       slivers: [
-        // Collapsing Title Header
-        SliverAppBar(
-          expandedHeight: 140.h,
-          floating: false,
-          pinned: true,
-          snap: false,
+        // Custom App Bar Section
+        const CustomAppBar(
+          title: 'Search',
           automaticallyImplyLeading: false,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          backgroundColor: theme.scaffoldBackgroundColor,
-          flexibleSpace: FlexibleSpaceBar(
-            centerTitle: false,
-            titlePadding: EdgeInsets.only(
-              left: 16.w,
-              right: 16.w,
-              bottom: 16.h,
-            ),
-            title: Text(
-              'Search',
-              style: TextStyle(
-                fontSize: 28.sp,
-                fontWeight: FontWeight.bold,
-                fontFamily: 'Gilroy',
-                letterSpacing: 0.5,
-                color: theme.textTheme.headlineSmall?.color,
-              ),
-            ),
-            background: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    theme.scaffoldBackgroundColor,
-                    theme.scaffoldBackgroundColor.withOpacity(0.9),
-                  ],
-                ),
-              ),
-              child: Stack(
-                children: [
-                  Positioned(
-                    top: -40,
-                    right: -40,
-                    child: Container(
-                      width: 180,
-                      height: 180,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: theme.colorScheme.primary.withOpacity(0.07),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: -20,
-                    left: -50,
-                    child: Container(
-                      width: 140,
-                      height: 140,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: theme.colorScheme.secondary.withOpacity(0.05),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
         ),
 
-        // Pinned Search Field Header (Fixed Overflow)
+        // Pinned Search Field Header Section
         SliverPersistentHeader(
           pinned: true,
           delegate: _SearchFieldDelegate(
@@ -148,7 +84,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
         ),
 
-        // Content Area (Empty State, No Result, or List)
+        // Content Area Section
         if (!_hasSearched)
           SliverToBoxAdapter(
             child: Padding(
@@ -159,17 +95,16 @@ class _SearchScreenState extends State<SearchScreen> {
                     Icon(
                       LucideIcons.search,
                       size: 72.sp,
-                      color: theme.textTheme.bodyMedium?.color?.withOpacity(
-                        0.25,
+                      color: theme.textTheme.bodyMedium?.color?.withValues(
+                        alpha: 0.25,
                       ),
                     ),
                     SizedBox(height: 20.h),
                     Text(
                       'Search songs, artists, or playlists',
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        color: theme.textTheme.bodyMedium?.color?.withOpacity(
-                          0.55,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.textTheme.bodyMedium?.color?.withValues(
+                          alpha: 0.55,
                         ),
                       ),
                     ),
@@ -188,15 +123,14 @@ class _SearchScreenState extends State<SearchScreen> {
                     Icon(
                       LucideIcons.music,
                       size: 72.sp,
-                      color: theme.colorScheme.error.withOpacity(0.3),
+                      color: theme.colorScheme.error.withValues(alpha: 0.3),
                     ),
                     SizedBox(height: 16.h),
                     Text(
                       'No results found',
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        color: theme.textTheme.bodyMedium?.color?.withOpacity(
-                          0.6,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.textTheme.bodyMedium?.color?.withValues(
+                          alpha: 0.6,
                         ),
                       ),
                     ),
@@ -251,9 +185,9 @@ class SearchResultCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16.r),
-            color: theme.cardColor.withOpacity(0.6),
+            color: theme.cardColor.withValues(alpha: 0.6),
             border: Border.all(
-              color: theme.colorScheme.outline.withOpacity(0.08),
+              color: theme.colorScheme.outline.withValues(alpha: 0.08),
             ),
           ),
           child: Padding(
@@ -265,7 +199,7 @@ class SearchResultCard extends StatelessWidget {
                   height: 56.h,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12.r),
-                    color: theme.colorScheme.primary.withOpacity(0.15),
+                    color: theme.colorScheme.primary.withValues(alpha: 0.15),
                   ),
                   child: const Center(child: Icon(LucideIcons.music, size: 28)),
                 ),
@@ -288,8 +222,8 @@ class SearchResultCard extends StatelessWidget {
                         artist,
                         style: TextStyle(
                           fontSize: 13.sp,
-                          color: theme.textTheme.bodyMedium?.color?.withOpacity(
-                            0.65,
+                          color: theme.textTheme.bodyMedium?.color?.withValues(
+                            alpha: 0.65,
                           ),
                         ),
                         maxLines: 1,

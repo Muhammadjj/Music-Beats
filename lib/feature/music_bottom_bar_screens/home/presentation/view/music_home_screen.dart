@@ -68,9 +68,9 @@ class _HomeScreenMusicBeatsState extends State<HomeScreenMusicBeats> {
             //! Trending Section
             Padding(
               padding: EdgeInsets.only(left: 20.w, top: 16.h, bottom: 16.h),
-              child: const Text(
+              child: Text(
                 'Trending Now',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
             SizedBox(
@@ -95,9 +95,9 @@ class _HomeScreenMusicBeatsState extends State<HomeScreenMusicBeats> {
             //! All Tracks Section
             Padding(
               padding: EdgeInsets.only(left: 20.w, top: 24.h, bottom: 12.h),
-              child: const Text(
+              child: Text(
                 'All Tracks',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
             ...items.map(

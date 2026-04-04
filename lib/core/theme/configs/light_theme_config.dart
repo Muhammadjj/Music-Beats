@@ -13,11 +13,9 @@ class LightThemeConfig {
         surface: ThemeConstants.lightSurface,
         background: ThemeConstants.lightBackground,
         error: ThemeConstants.errorColor,
-        onPrimary: ThemeConstants.lightOnPrimary,
         onSecondary: ThemeConstants.lightOnSecondary,
         onSurface: ThemeConstants.lightOnSurface,
         onBackground: ThemeConstants.lightOnBackground,
-        onError: ThemeConstants.lightOnError,
       ),
 
       // ============ PRIMARY SWATCH ============
@@ -43,18 +41,19 @@ class LightThemeConfig {
       disabledColor: ThemeConstants.disabledColor,
 
       // ============ APP BAR THEME ============
-      appBarTheme: AppBarTheme(
+      appBarTheme: const AppBarTheme(
         backgroundColor: ThemeConstants.lightSurface,
         // backgroundColor: Colors.transparent,
         // backgroundColor: ThemeConstants.lightPrimary,
         foregroundColor: ThemeConstants.lightOnPrimary,
         elevation: ThemeConstants.elevation4,
         centerTitle: true,
-        iconTheme: const IconThemeData(
+        iconTheme: IconThemeData(
           // color: ThemeConstants.lightOnPrimary,
           color: ThemeConstants.lightPrimary,
         ),
-        titleTextStyle: GoogleFonts.poppins(
+        titleTextStyle: TextStyle(
+          fontFamily: 'Unageo',
           color: ThemeConstants.black,
           fontSize: ThemeConstants.fontSizeXXLarge,
           fontWeight: ThemeConstants.fontWeightSemiBold,
@@ -147,101 +146,116 @@ class LightThemeConfig {
       ),
 
       // ============ TEXT THEME ============
-      textTheme: TextTheme(
-        // Display styles using secondary font (Poppins)
-        displayLarge: GoogleFonts.poppins(
+      textTheme: const TextTheme(
+        // Display styles using Unageo font (primary)
+        displayLarge: TextStyle(
+          fontFamily: 'Unageo',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeDisplay,
           fontWeight: ThemeConstants.fontWeightBold,
           height: ThemeConstants.lineHeightTight,
         ),
-        displayMedium: GoogleFonts.poppins(
+        displayMedium: TextStyle(
+          fontFamily: 'Unageo',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeLargeHeading,
           fontWeight: ThemeConstants.fontWeightBold,
           height: ThemeConstants.lineHeightTight,
         ),
-        displaySmall: GoogleFonts.poppins(
+        displaySmall: TextStyle(
+          fontFamily: 'Unageo',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeHeading,
           fontWeight: ThemeConstants.fontWeightBold,
           height: ThemeConstants.lineHeightTight,
         ),
 
-        // Headline styles using secondary font (Poppins)
-        headlineLarge: GoogleFonts.poppins(
+        // Headline styles using Unageo font (primary)
+        headlineLarge: TextStyle(
+          fontFamily: 'Unageo',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeXXLarge,
           fontWeight: ThemeConstants.fontWeightSemiBold,
           height: ThemeConstants.lineHeightNormal,
         ),
-        headlineMedium: GoogleFonts.poppins(
+        headlineMedium: TextStyle(
+          fontFamily: 'Unageo',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeXLarge,
           fontWeight: ThemeConstants.fontWeightSemiBold,
           height: ThemeConstants.lineHeightNormal,
         ),
-        headlineSmall: GoogleFonts.poppins(
+        headlineSmall: TextStyle(
+          fontFamily: 'Unageo',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeLarge,
           fontWeight: ThemeConstants.fontWeightSemiBold,
           height: ThemeConstants.lineHeightNormal,
         ),
 
-        // Title styles using primary font (Inter)
-        titleLarge: GoogleFonts.inter(
+        // Title styles using ReThink-Sans font
+        titleLarge: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeLarge,
           fontWeight: ThemeConstants.fontWeightSemiBold,
           height: ThemeConstants.lineHeightNormal,
         ),
-        titleMedium: GoogleFonts.inter(
+        titleMedium: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeMedium,
           fontWeight: ThemeConstants.fontWeightMedium,
           height: ThemeConstants.lineHeightNormal,
         ),
-        titleSmall: GoogleFonts.inter(
+        titleSmall: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeSmall,
           fontWeight: ThemeConstants.fontWeightMedium,
           height: ThemeConstants.lineHeightNormal,
         ),
 
-        // Body styles using primary font (Inter)
-        bodyLarge: GoogleFonts.inter(
+        // Body styles using ReThink-Sans font
+        bodyLarge: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeLarge,
           fontWeight: ThemeConstants.fontWeightRegular,
           height: ThemeConstants.lineHeightRelaxed,
         ),
-        bodyMedium: GoogleFonts.inter(
+        bodyMedium: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeMedium,
           fontWeight: ThemeConstants.fontWeightRegular,
           height: ThemeConstants.lineHeightRelaxed,
         ),
-        bodySmall: GoogleFonts.inter(
+        bodySmall: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeSmall,
           fontWeight: ThemeConstants.fontWeightRegular,
           height: ThemeConstants.lineHeightRelaxed,
         ),
 
-        // Label styles using primary font (Inter)
-        labelLarge: GoogleFonts.inter(
+        // Label styles using ReThink-Sans font
+        labelLarge: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeMedium,
           fontWeight: ThemeConstants.fontWeightMedium,
           height: ThemeConstants.lineHeightNormal,
         ),
-        labelMedium: GoogleFonts.inter(
+        labelMedium: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeSmall,
           fontWeight: ThemeConstants.fontWeightMedium,
           height: ThemeConstants.lineHeightNormal,
         ),
-        labelSmall: GoogleFonts.inter(
+        labelSmall: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.lightOnBackground,
           fontSize: ThemeConstants.fontSizeTiny,
           fontWeight: ThemeConstants.fontWeightMedium,
@@ -267,14 +281,14 @@ class LightThemeConfig {
 
       // ============ SWITCH THEME ============
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return ThemeConstants.lightPrimary;
           }
           return ThemeConstants.grey400;
         }),
-        trackColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return ThemeConstants.lightPrimary.withOpacity(0.5);
           }
           return ThemeConstants.grey300;
@@ -283,19 +297,19 @@ class LightThemeConfig {
 
       // ============ CHECKBOX THEME ============
       checkboxTheme: CheckboxThemeData(
-        fillColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return ThemeConstants.lightPrimary;
           }
           return ThemeConstants.transparent;
         }),
-        checkColor: MaterialStateProperty.all(ThemeConstants.lightOnPrimary),
+        checkColor: WidgetStateProperty.all(ThemeConstants.lightOnPrimary),
       ),
 
       // ============ RADIO THEME ============
       radioTheme: RadioThemeData(
-        fillColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return ThemeConstants.lightPrimary;
           }
           return ThemeConstants.grey600;
@@ -306,15 +320,15 @@ class LightThemeConfig {
 
   // Helper method to create MaterialColor from Color
   static MaterialColor _createMaterialColor(Color color) {
-    List<double> strengths = <double>[.05];
-    final Map<int, Color> swatch = <int, Color>{};
-    final int r = color.red, g = color.green, b = color.blue;
+    var strengths = <double>[.05];
+    final swatch = <int, Color>{};
+    final r = color.red, g = color.green, b = color.blue;
 
-    for (int i = 1; i < 10; i++) {
+    for (var i = 1; i < 10; i++) {
       strengths.add(0.1 * i);
     }
-    for (double strength in strengths) {
-      final double ds = 0.5 - strength;
+    for (final strength in strengths) {
+      final ds = 0.5 - strength;
       swatch[(strength * 1000).round()] = Color.fromRGBO(
         r + ((ds < 0 ? r : (255 - r)) * ds).round(),
         g + ((ds < 0 ? g : (255 - g)) * ds).round(),
