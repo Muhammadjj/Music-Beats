@@ -42,6 +42,11 @@ class SignUpRemoteDataSourceImpl extends SignUpRemoteDataSource {
           'imageUrl': signUpRequest.imageUrl ?? '',
           'createdAt': DateTime.now().toIso8601String(),
           'updatedAt': DateTime.now().toIso8601String(),
+          'bio': '',
+          'favoriteGenre': '',
+          'favoriteArtist': '',
+          'totalSongsLiked': '',
+          'isPrivateProfile': '',
         },
       );
       log('User signed up successfully: ${user.uid}');

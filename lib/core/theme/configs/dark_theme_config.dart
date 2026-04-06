@@ -13,24 +13,19 @@ class DarkThemeConfig {
         surface: ThemeConstants.darkSurface,
         background: ThemeConstants.darkBackground,
         error: ThemeConstants.errorColor,
-        onPrimary: ThemeConstants.darkOnPrimary,
-        onSecondary: ThemeConstants.darkOnSecondary,
-        onSurface: ThemeConstants.darkOnSurface,
-        onBackground: ThemeConstants.darkOnBackground,
-        onError: ThemeConstants.darkOnError,
       ),
 
       // ============ PRIMARY SWATCH ============
       primarySwatch: _createMaterialColor(ThemeConstants.darkPrimary),
       primaryColor: ThemeConstants.darkPrimary,
-      primaryColorLight: ThemeConstants.darkPrimary.withOpacity(0.7),
-      primaryColorDark: ThemeConstants.darkPrimary.withOpacity(0.9),
+      primaryColorLight: ThemeConstants.darkPrimary.withValues(alpha: 0.7),
+      primaryColorDark: ThemeConstants.darkPrimary.withValues(alpha: 0.9),
 
       // ============ ACCENT COLORS ============
-      focusColor: ThemeConstants.focusColor.withOpacity(0.3),
-      hoverColor: ThemeConstants.hoverColor.withOpacity(0.3),
-      highlightColor: ThemeConstants.highlightColor.withOpacity(0.3),
-      splashColor: ThemeConstants.splashColor.withOpacity(0.3),
+      focusColor: ThemeConstants.focusColor.withValues(alpha: 0.3),
+      hoverColor: ThemeConstants.hoverColor.withValues(alpha: 0.3),
+      highlightColor: ThemeConstants.highlightColor.withValues(alpha: 0.3),
+      splashColor: ThemeConstants.splashColor.withValues(alpha: 0.3),
 
       // ============ BACKGROUND COLORS ============
       scaffoldBackgroundColor: ThemeConstants.darkBackground,
@@ -43,18 +38,19 @@ class DarkThemeConfig {
       disabledColor: ThemeConstants.grey600,
 
       // ============ APP BAR THEME ============
-      appBarTheme: AppBarTheme(
+      appBarTheme: const AppBarTheme(
         // backgroundColor: ThemeConstants.darkSurface,
         // backgroundColor: Colors.transparent,
         backgroundColor: ThemeConstants.darkSurface,
         foregroundColor: ThemeConstants.darkOnSurface,
         elevation: ThemeConstants.elevation4,
         centerTitle: true,
-        iconTheme: const IconThemeData(
+        iconTheme: IconThemeData(
           color: ThemeConstants.darkPrimary,
           // color: ThemeConstants.darkOnSurface,
         ),
-        titleTextStyle: GoogleFonts.poppins(
+        titleTextStyle: TextStyle(
+          fontFamily: 'Unageo',
           color: ThemeConstants.darkOnSurface,
           fontSize: ThemeConstants.fontSizeXXLarge,
           fontWeight: ThemeConstants.fontWeightSemiBold,
@@ -147,101 +143,116 @@ class DarkThemeConfig {
       ),
 
       // ============ TEXT THEME ============
-      textTheme: TextTheme(
-        // Display styles using secondary font (Poppins)
-        displayLarge: GoogleFonts.poppins(
+      textTheme: const TextTheme(
+        // Display styles using Gilroy font
+        displayLarge: TextStyle(
+          fontFamily: 'Gilroy',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeDisplay,
           fontWeight: ThemeConstants.fontWeightBold,
           height: ThemeConstants.lineHeightTight,
         ),
-        displayMedium: GoogleFonts.poppins(
+        displayMedium: TextStyle(
+          fontFamily: 'Gilroy',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeLargeHeading,
           fontWeight: ThemeConstants.fontWeightBold,
           height: ThemeConstants.lineHeightTight,
         ),
-        displaySmall: GoogleFonts.poppins(
+        displaySmall: TextStyle(
+          fontFamily: 'Gilroy',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeHeading,
           fontWeight: ThemeConstants.fontWeightBold,
           height: ThemeConstants.lineHeightTight,
         ),
 
-        // Headline styles using secondary font (Poppins)
-        headlineLarge: GoogleFonts.poppins(
+        // Headline styles using Gilroy font
+        headlineLarge: TextStyle(
+          fontFamily: 'Gilroy',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeXXLarge,
           fontWeight: ThemeConstants.fontWeightSemiBold,
           height: ThemeConstants.lineHeightNormal,
         ),
-        headlineMedium: GoogleFonts.poppins(
+        headlineMedium: TextStyle(
+          fontFamily: 'Gilroy',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeXLarge,
           fontWeight: ThemeConstants.fontWeightSemiBold,
           height: ThemeConstants.lineHeightNormal,
         ),
-        headlineSmall: GoogleFonts.poppins(
+        headlineSmall: TextStyle(
+          fontFamily: 'Gilroy',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeLarge,
           fontWeight: ThemeConstants.fontWeightSemiBold,
           height: ThemeConstants.lineHeightNormal,
         ),
 
-        // Title styles using primary font (Inter)
-        titleLarge: GoogleFonts.inter(
+        // Title styles using ReThink-Sans font
+        titleLarge: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeLarge,
           fontWeight: ThemeConstants.fontWeightSemiBold,
           height: ThemeConstants.lineHeightNormal,
         ),
-        titleMedium: GoogleFonts.inter(
+        titleMedium: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeMedium,
           fontWeight: ThemeConstants.fontWeightMedium,
           height: ThemeConstants.lineHeightNormal,
         ),
-        titleSmall: GoogleFonts.inter(
+        titleSmall: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeSmall,
           fontWeight: ThemeConstants.fontWeightMedium,
           height: ThemeConstants.lineHeightNormal,
         ),
 
-        // Body styles using primary font (Inter)
-        bodyLarge: GoogleFonts.inter(
+        // Body styles using ReThink-Sans font
+        bodyLarge: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeLarge,
           fontWeight: ThemeConstants.fontWeightRegular,
           height: ThemeConstants.lineHeightRelaxed,
         ),
-        bodyMedium: GoogleFonts.inter(
+        bodyMedium: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeMedium,
           fontWeight: ThemeConstants.fontWeightRegular,
           height: ThemeConstants.lineHeightRelaxed,
         ),
-        bodySmall: GoogleFonts.inter(
+        bodySmall: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeSmall,
           fontWeight: ThemeConstants.fontWeightRegular,
           height: ThemeConstants.lineHeightRelaxed,
         ),
 
-        // Label styles using primary font (Inter)
-        labelLarge: GoogleFonts.inter(
+        // Label styles using ReThink-Sans font
+        labelLarge: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeMedium,
           fontWeight: ThemeConstants.fontWeightMedium,
           height: ThemeConstants.lineHeightNormal,
         ),
-        labelMedium: GoogleFonts.inter(
+        labelMedium: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeSmall,
           fontWeight: ThemeConstants.fontWeightMedium,
           height: ThemeConstants.lineHeightNormal,
         ),
-        labelSmall: GoogleFonts.inter(
+        labelSmall: TextStyle(
+          fontFamily: 'ReThink-Sans',
           color: ThemeConstants.darkOnBackground,
           fontSize: ThemeConstants.fontSizeTiny,
           fontWeight: ThemeConstants.fontWeightMedium,
@@ -267,15 +278,15 @@ class DarkThemeConfig {
 
       // ============ SWITCH THEME ============
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return ThemeConstants.darkPrimary;
           }
           return ThemeConstants.grey600;
         }),
-        trackColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
-            return ThemeConstants.darkPrimary.withOpacity(0.5);
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return ThemeConstants.darkPrimary.withValues(alpha: 0.5);
           }
           return ThemeConstants.grey700;
         }),
@@ -283,19 +294,19 @@ class DarkThemeConfig {
 
       // ============ CHECKBOX THEME ============
       checkboxTheme: CheckboxThemeData(
-        fillColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return ThemeConstants.darkPrimary;
           }
           return ThemeConstants.transparent;
         }),
-        checkColor: MaterialStateProperty.all(ThemeConstants.darkOnPrimary),
+        checkColor: WidgetStateProperty.all(ThemeConstants.darkOnPrimary),
       ),
 
       // ============ RADIO THEME ============
       radioTheme: RadioThemeData(
-        fillColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return ThemeConstants.darkPrimary;
           }
           return ThemeConstants.grey400;
@@ -306,15 +317,15 @@ class DarkThemeConfig {
 
   // Helper method to create MaterialColor from Color
   static MaterialColor _createMaterialColor(Color color) {
-    List<double> strengths = <double>[.05];
-    final Map<int, Color> swatch = <int, Color>{};
-    final int r = color.red, g = color.green, b = color.blue;
+    final strengths = <double>[.05];
+    final swatch = <int, Color>{};
+    final r = color.red, g = color.green, b = color.blue;
 
-    for (int i = 1; i < 10; i++) {
+    for (var i = 1; i < 10; i++) {
       strengths.add(0.1 * i);
     }
-    for (double strength in strengths) {
-      final double ds = 0.5 - strength;
+    for (final strength in strengths) {
+      final ds = 0.5 - strength;
       swatch[(strength * 1000).round()] = Color.fromRGBO(
         r + ((ds < 0 ? r : (255 - r)) * ds).round(),
         g + ((ds < 0 ? g : (255 - g)) * ds).round(),

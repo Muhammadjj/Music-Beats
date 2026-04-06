@@ -242,31 +242,37 @@ class DynamicThemeConfig {
         color: textColor,
         fontSize: 32,
         fontWeight: FontWeight.bold,
+        fontFamily: 'Unageo',
       ),
       displayMedium: TextStyle(
         color: textColor,
         fontSize: 28,
         fontWeight: FontWeight.bold,
+        fontFamily: 'Unageo',
       ),
       displaySmall: TextStyle(
         color: textColor,
         fontSize: 24,
         fontWeight: FontWeight.bold,
+        fontFamily: 'Unageo',
       ),
       headlineLarge: TextStyle(
         color: textColor,
         fontSize: 22,
         fontWeight: FontWeight.w600,
+        fontFamily: 'Unageo',
       ),
       headlineMedium: TextStyle(
         color: textColor,
         fontSize: 20,
         fontWeight: FontWeight.w600,
+        fontFamily: 'Unageo',
       ),
       headlineSmall: TextStyle(
         color: textColor,
         fontSize: 18,
         fontWeight: FontWeight.w600,
+        fontFamily: 'Unageo',
       ),
       titleLarge: TextStyle(
         color: textColor,

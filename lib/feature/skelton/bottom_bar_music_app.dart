@@ -1,158 +1,62 @@
+// ignore_for_file: avoid_field_initializers_in_const_classes
+
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:music_beats/core/app_shell/export.dart';
 import 'package:music_beats/export/export.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home/presentation/view/music_home_screen.dart';
 
-/// Main Music App with Bottom Navigation Bar
+/// Main Music App with Bottom Navigation Bar - Uses StatefulNavigationShell
 class BottomBarMusicApp extends StatelessWidget {
-  const BottomBarMusicApp({super.key});
+  const BottomBarMusicApp({required this.navigationShell, super.key});
 
-  // Define navigation items for the bottom bar
-  static const String shellKey = 'music_app_shell';
+  final StatefulNavigationShell navigationShell;
 
-  @override
-  Widget build(BuildContext context) {
-    // Navigation items with screens and labels
-    final navigationItems = <Map<String, dynamic>>[
-      {'label': 'Home', 'icon': LucideIcons.home, 'screen': const HomeScreen()},
-      {
-        'label': 'Search',
-        'icon': LucideIcons.search,
-        'screen': const SearchScreen(),
-      },
-      {
-        'label': 'Library',
-        'icon': LucideIcons.library,
-        'screen': const LibraryScreen(),
-      },
-      {
-        'label': 'Favorites',
-        'icon': LucideIcons.heart,
-        'screen': const FavoritesScreen(),
-      },
-    ];
+  final List<Map<String, dynamic>> navigationItems = const [
+    {
+      'label': 'Home',
+      'icon': LucideIcons.home,
+    },
+    {
+      'label': 'Search',
+      'icon': LucideIcons.search,
+    },
+    {
+      'label': 'Library',
+      'icon': LucideIcons.library,
+    },
+    {
+      'label': 'Offline',
+      'icon': LucideIcons.download,
+    },
+    {
+      'label': 'Profile',
+      'icon': LucideIcons.user,
+    },
+  ];
 
-    return AppShell(
-      providerKey: shellKey,
-      navItems: navigationItems,
-      actions: [
-        GestureDetector(
-          onTap: () async {
-            // Navigate to settings screen
-            await context.push('/settings');
-          },
-          child: const Icon(
-            Icons.settings,
-            color: Colors.black,
-          ),
-        ),
-      ],
-      userRole: 'user',
+  void _onNavItemTapped(int index) {
+    navigationShell.goBranch(
+      index,
+      initialLocation: index == navigationShell.currentIndex,
     );
   }
-}
-
-/// Search Screen
-class SearchScreen extends StatelessWidget {
-  const SearchScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            TextField(
-              decoration: InputDecoration(
-                hintText: 'Search songs, artists, playlists...',
-                prefixIcon: const Icon(LucideIcons.search),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: navigationShell.currentIndex,
+        onTap: _onNavItemTapped,
+        type: BottomNavigationBarType.fixed,
+        items: navigationItems
+            .map(
+              (item) => BottomNavigationBarItem(
+                icon: Icon(item['icon'] as IconData),
+                label: item['label'] as String,
               ),
-            ),
-            const SizedBox(height: 24),
-            Expanded(
-              child: Center(
-                child: Text(
-                  'Start typing to search',
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-              ),
-            ),
-          ],
-        ),
+            )
+            .toList(),
       ),
-    );
-  }
-}
-
-/// Library Screen
-class LibraryScreen extends StatelessWidget {
-  const LibraryScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              LucideIcons.library,
-              size: 80,
-              color: Theme.of(context).primaryColor,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Your Library',
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Your saved playlists and songs will appear here',
-              style: Theme.of(context).textTheme.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Favorites Screen
-class FavoritesScreen extends StatelessWidget {
-  const FavoritesScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              LucideIcons.heart,
-              size: 80,
-              color: Theme.of(context).primaryColor,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Your Favorites',
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Your favorite songs will appear here',
-              style: Theme.of(context).textTheme.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
+      body: navigationShell,
     );
   }
 }

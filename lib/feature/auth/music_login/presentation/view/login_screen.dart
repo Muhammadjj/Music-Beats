@@ -75,7 +75,7 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
           title: 'Welcome',
         );
         // Navigate to home screen on successful login
-        context.pushReplacementNamed(AppRoute.bottomBar);
+        context.pushReplacementNamed(AppRoute.library);
       } else if (next is LoginError) {
         CustomSnackbarWidget.showErrorSnackbar(
           context: context,

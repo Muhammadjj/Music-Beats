@@ -1,0 +1,282 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:music_beats/core/network/export.dart';
+import 'package:music_beats/export/export.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/domain/profile_provider_injection.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/presentation/notifier/profile_state.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/presentation/widget/widget.dart';
+
+class ProfileMusicScreen extends ConsumerStatefulWidget {
+  const ProfileMusicScreen({super.key});
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _ProfileMusicScreenState();
+}
+
+class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Fetch profile when screen loads
+    _fetchProfile();
+  }
+
+  void _fetchProfile() {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        await ref
+            .read(profileNotifierProvider.notifier)
+            .fetchUserProfile(user.uid);
+      });
+    }
+  }
+
+  Future<void> _handleLogout(BuildContext context) async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        title: AutoSizeText(
+          'Logout',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        content: AutoSizeText(
+          'Are you sure you want to logout?',
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: AutoSizeText(
+              'Cancel',
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: () async {
+              Navigator.pop(dialogContext);
+              try {
+                await FirebaseAuth.instance.signOut();
+                if (context.mounted) {
+                  context.pushReplacementNamed(AppRoute.login);
+                }
+              } on Failure catch (e) {
+                if (context.mounted) {
+                  CustomSnackbarWidget.showErrorSnackbar(
+                    context: context,
+                    message: 'Logout failed: ${e.message}',
+                  );
+                }
+              }
+            },
+            child: AutoSizeText(
+              'Logout',
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.error,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final profileState = ref.watch(profileNotifierProvider);
+
+    return Scaffold(
+      body: _buildContent(theme, profileState),
+    );
+  }
+
+  Widget _buildContent(ThemeData theme, ProfileState profileState) {
+    if (profileState is ProfileLoading) {
+      return CustomScrollView(
+        slivers: [
+          // Custom App Bar
+          const CustomAppBar(
+            title: 'Profile',
+            automaticallyImplyLeading: false,
+          ),
+
+          // Shimmer loaders
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.all(16.w),
+              child: const ProfileHeaderShimmer(),
+            ),
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: const ProfileInfoShimmer(),
+            ),
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: const ProfileBioShimmer(),
+            ),
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: const ProfileMusicPreferencesShimmer(),
+            ),
+          ),
+        ],
+      );
+    }
+
+    if (profileState is ProfileError) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              LucideIcons.alertCircle,
+              size: 48.sp,
+              color: theme.colorScheme.error,
+            ),
+            SizedBox(height: 16.h),
+            AutoSizeText(
+              'Failed to load profile',
+              style: theme.textTheme.titleMedium,
+            ),
+            SizedBox(height: 8.h),
+            AutoSizeText(
+              profileState.message,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
+              ),
+              textAlign: TextAlign.center,
+            ),
+            SizedBox(height: 24.h),
+            ProfileActionButton(
+              label: 'Retry',
+              icon: Icons.refresh,
+              onPressed: _fetchProfile,
+              backgroundColor: theme.colorScheme.primary,
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (profileState is ProfileLoaded) {
+      final profile = profileState.profile;
+
+      return CustomScrollView(
+        slivers: [
+          // ====================== APP BAR ======================
+          CustomAppBar(
+            title: 'Profile',
+            automaticallyImplyLeading: false,
+            actions: [
+              IconButton(
+                icon: Icon(
+                  LucideIcons.edit,
+                  color: theme.colorScheme.primary,
+                ),
+                onPressed: () {
+                  context.pushNamed(
+                    AppRoute.editProfile,
+                    extra: profile,
+                  );
+                },
+              ),
+            ],
+          ),
+
+          //! PROFILE HEADER
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.all(16.w),
+              child: ProfileHeaderCard(
+                profile: profile,
+                onEditTap: () {
+                  context.pushNamed(
+                    AppRoute.editProfile,
+                    extra: profile,
+                  );
+                },
+              ),
+            ),
+          ),
+
+          //! PROFILE INFO
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: ProfileInfoCard(profile: profile),
+            ),
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+
+          //! PROFILE BIO
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: ProfileBioCard(profile: profile),
+            ),
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+
+          //! MUSIC PREFERENCES
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: ProfileMusicPreferencesCard(profile: profile),
+            ),
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: 24.h)),
+
+          //! ACTION BUTTONS
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Column(
+                children: [
+                  ProfileActionButton(
+                    label: 'Logout',
+                    icon: LucideIcons.logOut,
+                    onPressed: () => _handleLogout(context),
+                    backgroundColor: theme.colorScheme.error,
+                  ),
+                  SizedBox(height: 20.h),
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return SizedBox.expand(
+      child: Center(
+        child: CircularProgressIndicator.adaptive(
+          valueColor: AlwaysStoppedAnimation<Color>(
+            theme.colorScheme.primary,
+          ),
+        ),
+      ),
+    );
+  }
+}

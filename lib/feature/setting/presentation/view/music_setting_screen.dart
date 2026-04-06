@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/core/theme/export.dart';
 import 'package:music_beats/export/export.dart';
@@ -48,29 +49,12 @@ class _SettingMusicBeatsScreenState
         ),
         child: SafeArea(
           child: CustomScrollView(
-            controller: _scrollController,
+            // controller: _scrollController,
             slivers: [
-              // App Bar
-              SliverAppBar(
-                pinned: true,
-                floating: false,
-                elevation: 0,
-                backgroundColor: Theme.of(
-                  context,
-                ).scaffoldBackgroundColor.withOpacity(0.8),
-                expandedHeight: 100.h,
-                scrolledUnderElevation: 0,
-                flexibleSpace: FlexibleSpaceBar(
-                  title: Text(
-                    'Setting',
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      color: Theme.of(context).textTheme.bodyMedium?.color,
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  centerTitle: true,
-                ),
+              //! REUSABLE SLIVER APP BAR
+              CustomSliverExpandableScreenAppBar(
+                title: 'Settings',
+                onBackPressed: () => context.pop(),
               ),
               // Content
               SliverPadding(

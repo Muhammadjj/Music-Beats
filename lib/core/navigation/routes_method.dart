@@ -1,13 +1,20 @@
 part of 'navigation.dart';
 
 /// ============================================================================
-/// ! GoRouter Configuration - Centralized Route Management
+/// ! GoRouter Configuration - Centralized Route Management with StatefulShell
 /// ============================================================================
 
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
+final _homeNavigatorKey = GlobalKey<NavigatorState>();
+final _searchNavigatorKey = GlobalKey<NavigatorState>();
+final _libraryNavigatorKey = GlobalKey<NavigatorState>();
+final _offlineNavigatorKey = GlobalKey<NavigatorState>();
+final _profileNavigatorKey = GlobalKey<NavigatorState>();
+
 final GoRouter appRouter = GoRouter(
+  navigatorKey: _rootNavigatorKey,
   initialLocation: '/onboarding',
   debugLogDiagnostics: true,
-  navigatorKey: NavigationHelper.navigatorKey,
   routes: <RouteBase>[
     // ! Login Route
     GoRoute(
@@ -36,32 +43,119 @@ final GoRouter appRouter = GoRouter(
       },
     ),
 
-    // ! Bottom Navigation Bar Route
-    GoRoute(
-      path: '/bottomBar',
-      name: AppRoute.bottomBar,
-      builder: (context, state) {
-        return const BottomBarMusicApp();
-      },
-    ),
-
-    // ! Home Route
-    GoRoute(
-      path: '/home',
-      name: AppRoute.home,
-      builder: (context, state) {
-        // return const Placeholder(color: AppColors.rain, strokeWidth: 1);
-        return const BottomBarMusicApp();
-      },
-    ),
-
     // ! Setting Screen Route
     GoRoute(
       path: '/settings',
       name: AppRoute.settings,
       builder: (context, state) {
-        return const SettingMusicBeatsScreen(); // Shows settings screen
+        return const SettingMusicBeatsScreen();
       },
+    ),
+
+    // ! Music Player Route
+    GoRoute(
+      path: '/musicPlayer',
+      name: AppRoute.musicPlayer,
+      builder: (context, state) {
+        return const MusicPlayerScreen();
+      },
+    ),
+
+    // ! Main Shell with Bottom Navigation - All tabs with nested routes
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) {
+        return BottomBarMusicApp(navigationShell: navigationShell);
+      },
+      branches: [
+        // ! Branch 0: Home Tab
+        StatefulShellBranch(
+          navigatorKey: _homeNavigatorKey,
+          routes: [
+            GoRoute(
+              path: '/home',
+              name: AppRoute.home,
+              builder: (context, state) {
+                return const HomeScreenMusicBeats();
+              },
+            ),
+          ],
+        ),
+
+        // ! Branch 1: Search Tab
+        StatefulShellBranch(
+          navigatorKey: _searchNavigatorKey,
+          routes: [
+            GoRoute(
+              path: '/search',
+              name: AppRoute.search,
+              builder: (context, state) {
+                return const SearchScreen();
+              },
+            ),
+          ],
+        ),
+
+        // ! Branch 2: Library Tab
+        StatefulShellBranch(
+          navigatorKey: _libraryNavigatorKey,
+          routes: [
+            GoRoute(
+              path: '/library',
+              name: AppRoute.library,
+              builder: (context, state) {
+                return const LibraryMusicBeatsScreen();
+              },
+            ),
+          ],
+        ),
+
+        // ! Branch 3: Offline Tab
+        StatefulShellBranch(
+          navigatorKey: _offlineNavigatorKey,
+          routes: [
+            GoRoute(
+              path: '/offline',
+              name: AppRoute.offline,
+              builder: (context, state) {
+                return const OfflineMusicScreen();
+              },
+            ),
+          ],
+        ),
+
+        // ! Branch 4: Profile Tab with nested EditProfile route
+        StatefulShellBranch(
+          navigatorKey: _profileNavigatorKey,
+          routes: [
+            GoRoute(
+              path: '/profile',
+              name: AppRoute.profile,
+              builder: (context, state) {
+                return const ProfileMusicScreen();
+              },
+              routes: [
+                // ! Edit Profile Route (nested under Profile - bottom nav stays visible)
+                GoRoute(
+                  path: 'editProfile',
+                  name: AppRoute.editProfile,
+                  builder: (context, state) {
+                    final profile = state.extra as SignUpRequestModel?;
+                    if (profile == null) {
+                      return Scaffold(
+                        appBar: AppBar(title: const Text('Error')),
+                        body: const Center(
+                          child: Text('Profile data not found'),
+                        ),
+                      );
+                    }
+                    return EditProfileScreen(profile: profile);
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
     ),
   ],
 

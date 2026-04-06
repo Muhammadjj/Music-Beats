@@ -1,269 +1,110 @@
-// ignore_for_file: must_be_immutable
-
 part of 'common.dart';
 
-class CustomAppBar extends StatefulWidget implements PreferredSizeWidget {
-  CustomAppBar({
+class CustomAppBar extends StatefulWidget {
+  const CustomAppBar({
     required this.title,
-    required this.size,
     this.titleWidget,
     this.titleStyle,
-    this.centerTitle = true,
     this.actions,
     this.backgroundColor,
-    this.elevation,
-    this.scrolledUnderElevation,
     this.automaticallyImplyLeading = true,
     this.leading,
-    this.bottom,
-    this.shape,
-    this.systemOverlayStyle,
-    this.shadowColor,
     this.scrollController,
-    this.largeTitleStyle,
-    this.isAppShell = false,
-
+    this.expandedHeight = 140,
+    this.backgroundGradient,
+    this.flexibleSpace,
+    this.pinned = true,
+    this.floating = true,
+    this.snap = true,
     super.key,
   });
+
   final String title;
   final TextStyle? titleStyle;
-  final bool centerTitle;
   final List<Widget>? actions;
   final Color? backgroundColor;
-  final double? elevation;
-  final double? scrolledUnderElevation;
   final bool automaticallyImplyLeading;
   final Widget? leading;
-  final PreferredSizeWidget? bottom;
-  final ShapeBorder? shape;
-  final SystemUiOverlayStyle? systemOverlayStyle;
-  final Color? shadowColor;
-  final Widget? titleWidget;
   final ScrollController? scrollController;
-  final TextStyle? largeTitleStyle;
-  final bool isAppShell;
-  Size size;
+  final Widget? titleWidget;
+  final double expandedHeight;
+  final Gradient? backgroundGradient;
+  final Widget? flexibleSpace;
+  final bool pinned;
+  final bool floating;
+  final bool snap;
 
   @override
   State<CustomAppBar> createState() => _CustomAppBarState();
-
-  @override
-  Size get preferredSize {
-    final bottomHeight = bottom?.preferredSize.height ?? 0.0;
-    return Size.fromHeight(120.0 + bottomHeight);
-  }
 }
 
-class _CustomAppBarState extends State<CustomAppBar>
-    with TickerProviderStateMixin {
-  late AnimationController _animationController;
-  late Animation<double> _actionsAnimation;
-  late Animation<double> _heightAnimation;
-  late Animation<Alignment> _alignmentAnimation;
-  late Animation<double> _fontSizeAnimation;
-
-  bool _isScrolled = false;
-
-  static const double _expandedHeight = 120;
-  static const double _collapsedHeight = 100;
-  static const double _scrollThreshold = 20;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _animationController = AnimationController(
-      duration: const Duration(milliseconds: 250),
-      vsync: this,
-    );
-
-    _actionsAnimation = Tween<double>(begin: 1, end: 0.8).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: const Interval(0, 0.7, curve: Curves.easeInOutCubic),
-      ),
-    );
-
-    _heightAnimation =
-        Tween<double>(begin: _expandedHeight, end: _collapsedHeight).animate(
-          CurvedAnimation(
-            parent: _animationController,
-            curve: Curves.easeInOutCubic,
-          ),
-        );
-
-    _alignmentAnimation =
-        Tween<Alignment>(
-          begin: Alignment.bottomLeft,
-          end: Alignment.center,
-        ).animate(
-          CurvedAnimation(
-            parent: _animationController,
-            curve: Curves.easeInOutCubic,
-          ),
-        );
-
-    _fontSizeAnimation = Tween<double>(begin: 32, end: 18).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.easeInOutCubic,
-      ),
-    );
-
-    // Listen to scroll controller if provided
-    if (widget.scrollController != null) {
-      widget.scrollController!.addListener(_scrollListener);
-    }
-  }
-
-  void _scrollListener() {
-    if (widget.scrollController != null) {
-      final offset = widget.scrollController!.offset;
-
-      final shouldCollapse = offset > _scrollThreshold;
-
-      if (shouldCollapse != _isScrolled) {
-        setState(() {
-          _isScrolled = shouldCollapse;
-        });
-
-        if (_isScrolled) {
-          _animationController.forward();
-        } else {
-          _animationController.reverse();
-        }
-      }
-    }
-  }
-
-  @override
-  void dispose() {
-    _animationController.dispose();
-    if (widget.scrollController != null) {
-      widget.scrollController!.removeListener(_scrollListener);
-    }
-    super.dispose();
-  }
-
+class _CustomAppBarState extends State<CustomAppBar> {
   @override
   Widget build(BuildContext context) {
-    widget.size = MediaQuery.of(context).size;
     final theme = Theme.of(context);
 
-    return AnimatedBuilder(
-      animation: _animationController,
-      builder: (context, child) {
-        return Container(
-          height: _heightAnimation.value,
-          decoration: BoxDecoration(
-            color: widget.backgroundColor ?? theme.scaffoldBackgroundColor,
-            boxShadow: _isScrolled
-                ? [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
-                      offset: const Offset(0, 2),
-                      blurRadius: 4,
-                    ),
-                  ]
-                : null,
-          ),
-          child: SafeArea(
-            child: Stack(
-              children: [
-                // Back button / Leading
-                if (widget.automaticallyImplyLeading &&
-                    (widget.leading != null || Navigator.of(context).canPop()))
-                  Positioned(
-                    left: 6,
-                    bottom: widget.titleStyle != null
-                        ? 12
-                        : !_isScrolled
-                        ? 0
-                        : 5,
-
-                    child:
-                        widget.leading ??
-                        IconButton(
-                          onPressed: () => Navigator.of(context).pop(),
-                          icon: const Icon(Icons.arrow_back_ios),
-                          color: theme.iconTheme.color,
-                          // iconSize: _isScrolled
-                          //     ? AppThemeConfig.iconSizeSmall
-                          //     : AppThemeConfig.iconSizeMedium,
-                        ),
+    return SliverAppBar(
+      expandedHeight: widget.expandedHeight,
+      floating: widget.floating,
+      pinned: widget.pinned,
+      snap: widget.snap,
+      automaticallyImplyLeading: false,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      backgroundColor: widget.backgroundColor ?? theme.scaffoldBackgroundColor,
+      leading: widget.automaticallyImplyLeading
+          ? (widget.leading ??
+                (Navigator.of(context).canPop()
+                    ? BackButton(color: theme.iconTheme.color)
+                    : null))
+          : null,
+      actions: widget.actions,
+      flexibleSpace: FlexibleSpaceBar(
+        centerTitle: false,
+        titlePadding: EdgeInsets.only(
+          left: widget.automaticallyImplyLeading ? 56 : 16,
+          right: widget.actions != null ? 70 : 16,
+          bottom: 16,
+        ),
+        title:
+            widget.titleWidget ??
+            Text(
+              widget.title,
+              style:
+                  widget.titleStyle ??
+                  TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.5,
+                    fontFamily: 'Unageo',
+                    color: theme.textTheme.headlineSmall?.color,
                   ),
-
-                // Actions with fade animation
-                if (widget.actions != null && !widget.isAppShell)
-                  Positioned(
-                    right: 16,
-                    top: _isScrolled
-                        ? widget.isAppShell
-                              ? 2
-                              : 0
-                        : 40,
-                    bottom: _isScrolled
-                        ? 0
-                        : widget.isAppShell
-                        ? 0
-                        : 0,
-                    child: FadeTransition(
-                      opacity: _actionsAnimation,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: widget.actions!,
-                      ),
-                    ),
-                  ),
-                // Large title (when expanded)
-                Positioned.fill(
-                  child: Align(
-                    alignment: _alignmentAnimation.value,
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        left: !_isScrolled
-                            ? (widget.automaticallyImplyLeading &&
-                                      Navigator.of(context).canPop()
-                                  ? 50
-                                  : 16)
-                            : 16,
-                        bottom: widget.titleStyle != null
-                            ? 25
-                            : !_isScrolled
-                            ? 0
-                            : 0,
-                        right: !_isScrolled
-                            ? (widget.actions != null ? 120 : 16)
-                            : 16,
-                      ),
-                      child:
-                          widget.titleWidget ??
-                          Text(
-                            widget.title,
-                            style:
-                                widget.titleStyle ??
-                                (TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                )).copyWith(fontSize: _fontSizeAnimation.value),
-                            textAlign: _isScrolled
-                                ? TextAlign.center
-                                : TextAlign.left,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                    ),
-                  ),
-                ),
-              ],
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-          ),
-        );
-      },
+        background:
+            widget.flexibleSpace ??
+            Container(
+              decoration: BoxDecoration(
+                gradient:
+                    widget.backgroundGradient ??
+                    LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        theme.scaffoldBackgroundColor,
+                        theme.scaffoldBackgroundColor.withValues(alpha: 0.85),
+                      ],
+                    ),
+              ),
+              child: CustomAppBarHelper.buildDecorativeCircles(theme),
+            ),
+      ),
     );
   }
 }
 
+//! Helper class for CustomAppBar to keep the main widget clean and focused
 class CustomAppBarHelper {
   static Widget actionButton({
     required VoidCallback onPressed,
@@ -271,32 +112,107 @@ class CustomAppBarHelper {
     required ThemeData theme,
   }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child:
-          //  Container(
-          //   width: 35,
-          //   height: 35,
-          //   decoration: BoxDecoration(
-          //     color: theme.colorScheme.primary,
-          //     borderRadius: BorderRadius.circular(8), // smooth corners
-          //     boxShadow: [
-          //       BoxShadow(
-          //         color: Colors.black.withOpacity(0.1),
-          //         offset: const Offset(0, 2),
-          //         blurRadius: 4,
-          //       ),
-          //     ],
-          //   ),
-          // child:
-          GestureDetector(
-            onTap: onPressed,
-            child: Icon(
-              icon,
-              // color: theme.colorScheme.onPrimary,
-              size: 22,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: GestureDetector(
+        onTap: onPressed,
+        child: Icon(icon, size: 24),
+      ),
+    );
+  }
+
+  ///! Decorative Background Circles
+  static Widget buildDecorativeCircles(ThemeData theme) {
+    return Stack(
+      children: [
+        // Top-right decorative circle (Primary color)
+        Positioned(
+          top: -50,
+          right: -50,
+          child: Container(
+            width: 200,
+            height: 200,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: theme.colorScheme.primary.withValues(alpha: 0.08),
             ),
           ),
-      // ),
+        ),
+        // Bottom-left decorative circle (Secondary color)
+        Positioned(
+          bottom: -30,
+          left: -30,
+          child: Container(
+            width: 150,
+            height: 150,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: theme.colorScheme.secondary.withValues(alpha: 0.06),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+//! Simple SliverAppBar with Screen
+class CustomSliverExpandableScreenAppBar extends StatelessWidget {
+  const CustomSliverExpandableScreenAppBar({
+    required this.title,
+    required this.onBackPressed,
+    this.expandedHeight = 100,
+    this.backgroundColor,
+    this.titleStyle,
+    this.leading,
+    this.actions,
+    this.pinned = true,
+    this.scrolledUnderElevation = 0,
+    super.key,
+  });
+  final String title;
+  final VoidCallback onBackPressed;
+  final double expandedHeight;
+  final Color? backgroundColor;
+  final TextStyle? titleStyle;
+  final Widget? leading;
+  final List<Widget>? actions;
+  final bool pinned;
+  final double scrolledUnderElevation;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return SliverAppBar(
+      pinned: pinned,
+      elevation: 0,
+      backgroundColor:
+          backgroundColor ??
+          theme.scaffoldBackgroundColor.withValues(
+            alpha: 0.8,
+          ),
+      expandedHeight: expandedHeight,
+      scrolledUnderElevation: scrolledUnderElevation,
+      leading:
+          leading ??
+          IconButton(
+            icon: const Icon(LucideIcons.chevronLeft),
+            onPressed: onBackPressed,
+          ),
+      actions: actions,
+      flexibleSpace: FlexibleSpaceBar(
+        title: Text(
+          title,
+          style:
+              titleStyle ??
+              theme.textTheme.headlineSmall?.copyWith(
+                color: theme.textTheme.bodyMedium?.color,
+                fontSize: 20.sp,
+                fontWeight: FontWeight.bold,
+              ),
+        ),
+        centerTitle: true,
+      ),
     );
   }
 }
