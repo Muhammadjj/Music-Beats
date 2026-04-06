@@ -1,6 +1,9 @@
 part of 'navigation.dart';
 
 class AppRoute {
+  // ! Splash Route
+  static const String splash = 'SPLASH';
+
   // ! Authentication Routes
   static const String login = 'LOGIN';
   static const String signUp = 'SIGN_UP';

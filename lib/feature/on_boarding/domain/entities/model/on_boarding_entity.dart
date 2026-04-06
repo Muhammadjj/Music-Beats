@@ -1,3 +1,5 @@
+import 'package:music_beats/core/utils/utils.dart';
+
 /// OnBoarding Entity - Pure domain model
 class OnBoardingEntity {
   const OnBoardingEntity({
@@ -20,21 +22,21 @@ class OnBoardingEntity {
       title: 'Welcome to Music Beats',
       description:
           'Discover millions of songs and create your perfect playlist',
-      assetPath: 'assets/images/onboarding_1.png',
+      assetPath: AppImages.boarding1,
       isLast: false,
     ),
     const OnBoardingEntity(
       id: 2,
       title: 'Find Your Vibe',
       description: 'Explore curated playlists and personalized recommendations',
-      assetPath: 'assets/images/onboarding_2.png',
+      assetPath: AppImages.boarding2,
       isLast: false,
     ),
     const OnBoardingEntity(
       id: 3,
       title: 'Download & Enjoy Offline',
       description: 'Listen to your favorite music anytime, anywhere',
-      assetPath: 'assets/images/onboarding_3.png',
+      assetPath: AppImages.boarding3,
       isLast: true,
     ),
   ];

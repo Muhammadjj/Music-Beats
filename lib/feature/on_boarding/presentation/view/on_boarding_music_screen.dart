@@ -1,3 +1,4 @@
+import 'dart:ui' as ui;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -26,11 +27,11 @@ class _OnBoardingMusicScreenState extends ConsumerState<OnBoardingMusicScreen>
     super.initState();
     _pageController = PageController();
     _fadeController = AnimationController(
-      duration: const Duration(milliseconds: 600),
+      duration: const Duration(milliseconds: 400),
       vsync: this,
     );
     _slideController = AnimationController(
-      duration: const Duration(milliseconds: 800),
+      duration: const Duration(milliseconds: 600),
       vsync: this,
     );
     _fadeController.forward();
@@ -148,11 +149,7 @@ class _OnBoardingMusicScreenState extends ConsumerState<OnBoardingMusicScreen>
                               decoration: BoxDecoration(
                                 color: _currentIndex == index
                                     ? Theme.of(context).primaryColor
-                                    : Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.color
-                                          ?.withOpacity(0.3),
+                                    : AppColors.white.withOpacity(0.3),
                                 borderRadius: BorderRadius.circular(4.r),
                               ),
                             ),
@@ -173,9 +170,7 @@ class _OnBoardingMusicScreenState extends ConsumerState<OnBoardingMusicScreen>
                             child: Text(
                               'Skip',
                               style: AppTypography.bold14(
-                                color: Theme.of(
-                                  context,
-                                ).textTheme.bodyMedium?.color?.withOpacity(0.6),
+                                color: AppColors.white,
                               ),
                             ),
                           ),
@@ -307,101 +302,102 @@ class _OnBoardingMusicScreenState extends ConsumerState<OnBoardingMusicScreen>
   /// Build individual on-boarding page with animations
   Widget _buildOnBoardingPage(dynamic pageData) {
     final page = pageData as OnBoardingEntity;
-    return FadeTransition(
-      opacity: Tween<double>(begin: 0, end: 1).animate(
-        CurvedAnimation(parent: _fadeController, curve: Curves.easeIn),
-      ),
-      child: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 40.h),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Icon with Scale Animation
-              ScaleTransition(
-                scale: Tween<double>(begin: 0.7, end: 1).animate(
-                  CurvedAnimation(
-                    parent: _fadeController,
-                    curve: Curves.elasticOut,
-                  ),
-                ),
-                child: Container(
-                  height: 300.h,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20.r),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Theme.of(context).primaryColor.withOpacity(0.1),
-                        Theme.of(context).primaryColor.withOpacity(0.05),
-                      ],
-                    ),
-                    border: Border.all(
-                      color: Theme.of(context).primaryColor.withOpacity(0.2),
-                    ),
-                  ),
-                  child: Icon(
-                    _getIconForPage(page.id),
-                    size: 120.sp,
-                    color: Theme.of(context).primaryColor,
+    return Stack(
+      children: [
+        /// Full Screen Blurred Background Image
+        Positioned.fill(
+          child: Container(
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage(page.assetPath),
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: BackdropFilter(
+              filter: ui.ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.3),
+                      Colors.black.withValues(alpha: 0.5),
+                    ],
                   ),
                 ),
               ),
-              SizedBox(height: 60.h),
-
-              // Text Content with Slide Animation
-              SlideTransition(
-                position:
-                    Tween<Offset>(
-                      begin: const Offset(0, 0.3),
-                      end: Offset.zero,
-                    ).animate(
-                      CurvedAnimation(
-                        parent: _fadeController,
-                        curve: Curves.easeOut,
-                      ),
-                    ),
-                child: Column(
-                  children: [
-                    Text(
-                      page.title,
-                      textAlign: TextAlign.center,
-                      style: AppTypography.bold48(
-                        color: Theme.of(context).textTheme.bodyMedium?.color,
-                      ),
-                    ),
-                    SizedBox(height: 16.h),
-                    Text(
-                      page.description,
-                      textAlign: TextAlign.center,
-                      style: AppTypography.medium14(
-                        color: Theme.of(
-                          context,
-                        ).textTheme.bodyMedium?.color?.withOpacity(0.7),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+            ),
           ),
         ),
-      ),
-    );
-  }
 
-  /// Get icon based on page ID
-  IconData _getIconForPage(int pageId) {
-    switch (pageId) {
-      case 1:
-        return LucideIcons.music;
-      case 2:
-        return LucideIcons.radio;
-      case 3:
-        return LucideIcons.headphones;
-      default:
-        return LucideIcons.play;
-    }
+        /// Content Layer with Animations
+        FadeTransition(
+          opacity: Tween<double>(begin: 0, end: 1).animate(
+            CurvedAnimation(parent: _fadeController, curve: Curves.easeIn),
+          ),
+          child: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 40.h),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  /// Top Spacer
+                  SizedBox(height: 40.h),
+
+                  /// Text Content with Slide Animation
+                  SlideTransition(
+                    position:
+                        Tween<Offset>(
+                          begin: const Offset(0, 0.3),
+                          end: Offset.zero,
+                        ).animate(
+                          CurvedAnimation(
+                            parent: _fadeController,
+                            curve: Curves.easeInSine,
+                          ),
+                        ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        /// Title with Bold Style
+                        ScaleTransition(
+                          scale: Tween<double>(begin: 0.8, end: 1).animate(
+                            CurvedAnimation(
+                              parent: _fadeController,
+                              curve: Curves.easeOut,
+                            ),
+                          ),
+                          child: Text(
+                            page.title,
+                            textAlign: TextAlign.center,
+                            style: AppTypography.bold48(
+                              color: AppColors.white,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 16.h),
+
+                        /// Description
+                        Text(
+                          page.description,
+                          textAlign: TextAlign.center,
+                          style: AppTypography.medium14(
+                            color: AppColors.white.withValues(alpha: 0.85),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  /// Bottom Spacer
+                  SizedBox(height: 40.h),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }

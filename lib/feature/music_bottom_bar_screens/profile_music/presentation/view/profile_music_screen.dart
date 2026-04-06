@@ -37,57 +37,66 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
   }
 
   Future<void> _handleLogout(BuildContext context) async {
-    await showDialog<void>(
+    final theme = Theme.of(context);
+
+    final shouldLogout = await showDialog<bool>(
       context: context,
+      barrierDismissible: true,
       builder: (dialogContext) => AlertDialog(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.r),
         ),
-        title: AutoSizeText(
+        backgroundColor: theme.scaffoldBackgroundColor,
+        elevation: 8,
+        title: Text(
           'Logout',
-          style: Theme.of(context).textTheme.titleLarge,
+          style: theme.textTheme.titleLarge,
         ),
-        content: AutoSizeText(
-          'Are you sure you want to logout?',
-          style: Theme.of(context).textTheme.bodyMedium,
+        content: SizedBox(
+          width: double.maxFinite,
+          child: Text(
+            'Are you sure you want to logout?',
+            style: theme.textTheme.bodyMedium,
+          ),
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: AutoSizeText(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(
               'Cancel',
               style: TextStyle(
-                color: Theme.of(context).colorScheme.primary,
+                color: theme.colorScheme.primary,
               ),
             ),
           ),
           TextButton(
-            onPressed: () async {
-              Navigator.pop(dialogContext);
-              try {
-                await FirebaseAuth.instance.signOut();
-                if (context.mounted) {
-                  context.pushReplacementNamed(AppRoute.login);
-                }
-              } on Failure catch (e) {
-                if (context.mounted) {
-                  CustomSnackbarWidget.showErrorSnackbar(
-                    context: context,
-                    message: 'Logout failed: ${e.message}',
-                  );
-                }
-              }
-            },
-            child: AutoSizeText(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(
               'Logout',
               style: TextStyle(
-                color: Theme.of(context).colorScheme.error,
+                color: theme.colorScheme.error,
               ),
             ),
           ),
         ],
       ),
     );
+
+    if (shouldLogout == true && context.mounted) {
+      try {
+        await FirebaseAuth.instance.signOut();
+        if (context.mounted) {
+          context.pushReplacementNamed(AppRoute.login);
+        }
+      } on Failure catch (e) {
+        if (context.mounted) {
+          CustomSnackbarWidget.showErrorSnackbar(
+            context: context,
+            message: 'Logout failed: ${e.message}',
+          );
+        }
+      }
+    }
   }
 
   @override

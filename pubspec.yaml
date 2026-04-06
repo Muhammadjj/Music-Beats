@@ -79,6 +79,7 @@ flutter:
     - .env
     - assets/images/
     - assets/svg_images/
+    - assets/images/onboarding/
     - assets/fonts/
 
   # To add custom fonts to your application, add a fonts section here,

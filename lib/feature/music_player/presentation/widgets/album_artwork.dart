@@ -13,6 +13,33 @@ class AlbumArtworkDisplay extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
+    // Positioned(
+    //           top: 0,
+    //           left: 0,
+    //           right: 0,
+    //           height: 280.h,
+    //           child: ClipRRect(
+    //             borderRadius: BorderRadius.circular(20.r),
+    //             child: Container(
+    //               decoration: BoxDecoration(
+    //                 image: DecorationImage(
+    //                   image: NetworkImage(song.albumArtUrl),
+    //                   fit: BoxFit.cover,
+    //                 ),
+    //               ),
+    //               child: BackdropFilter(
+    //                 filter: ui.ImageFilter.blur(
+    //                   sigmaX: showBackgroundBlur ? 10 : 0,
+    //                   sigmaY: showBackgroundBlur ? 10 : 0,
+    //                 ),
+    //                 child: Container(
+    //                   color: Colors.black.withValues(alpha: 0.4),
+    //                 ),
+    //               ),
+    //             ),
+    //           ),
+    //         ),
+
     return Center(
       child: Hero(
         tag: 'album-art-${song.id}',
