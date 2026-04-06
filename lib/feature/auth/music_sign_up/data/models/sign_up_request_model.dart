@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:music_beats/core/network/export.dart';
 
 class SignUpRequestModel {
   SignUpRequestModel({
@@ -16,6 +17,40 @@ class SignUpRequestModel {
     this.createdAt,
     this.updatedAt,
   });
+
+  ///! Create model from Firestore document
+  factory SignUpRequestModel.fromJson(Map<String, dynamic> json) {
+    // Helper to convert createdAt/updatedAt to Timestamp
+    Timestamp? _parseTimestamp(dynamic value) {
+      if (value == null) return null;
+      if (value is Timestamp) return value;
+      if (value is String) {
+        try {
+          final dateTime = DateTime.parse(value);
+          return Timestamp.fromDate(dateTime);
+        } on Failure catch (_) {
+          return null;
+        }
+      }
+      return null;
+    }
+
+    return SignUpRequestModel(
+      uid: json['uid'] as String? ?? '',
+      name: json['name'] as String? ?? '',
+      email: json['email'] as String? ?? '',
+      password: json['password'] as String? ?? '',
+      phone: json['phone'] as String? ?? '',
+      imageUrl: json['imageUrl'] as String? ?? '',
+      bio: json['bio'] as String? ?? '',
+      favoriteGenre: json['favoriteGenre'] as String? ?? '',
+      favoriteArtist: json['favoriteArtist'] as String? ?? '',
+      totalSongsLiked: json['totalSongsLiked'] as int? ?? 0,
+      isPrivateProfile: json['isPrivateProfile'] as bool? ?? false,
+      createdAt: _parseTimestamp(json['createdAt']),
+      updatedAt: _parseTimestamp(json['updatedAt']),
+    );
+  }
 
   final String? uid;
   final String name;
@@ -47,40 +82,6 @@ class SignUpRequestModel {
       'createdAt': createdAt ?? Timestamp.now(),
       'updatedAt': Timestamp.now(),
     };
-  }
-
-  /// Create model from Firestore document
-  factory SignUpRequestModel.fromJson(Map<String, dynamic> json) {
-    // Helper to convert createdAt/updatedAt to Timestamp
-    Timestamp? _parseTimestamp(dynamic value) {
-      if (value == null) return null;
-      if (value is Timestamp) return value;
-      if (value is String) {
-        try {
-          final dateTime = DateTime.parse(value);
-          return Timestamp.fromDate(dateTime);
-        } catch (_) {
-          return null;
-        }
-      }
-      return null;
-    }
-
-    return SignUpRequestModel(
-      uid: json['uid'] as String? ?? '',
-      name: json['name'] as String? ?? '',
-      email: json['email'] as String? ?? '',
-      password: json['password'] as String? ?? '',
-      phone: json['phone'] as String? ?? '',
-      imageUrl: json['imageUrl'] as String? ?? '',
-      bio: json['bio'] as String? ?? '',
-      favoriteGenre: json['favoriteGenre'] as String? ?? '',
-      favoriteArtist: json['favoriteArtist'] as String? ?? '',
-      totalSongsLiked: json['totalSongsLiked'] as int? ?? 0,
-      isPrivateProfile: json['isPrivateProfile'] as bool? ?? false,
-      createdAt: _parseTimestamp(json['createdAt']),
-      updatedAt: _parseTimestamp(json['updatedAt']),
-    );
   }
 
   /// Create a copy with modified fields

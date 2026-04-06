@@ -7,8 +7,14 @@ class AppRoute {
   static const String onBoarding = 'ONBOARDING';
 
   // ! Main App Routes
-  static const String bottomBar = 'BOTTOM_BAR';
   static const String home = 'HOME';
+  static const String search = 'SEARCH';
+  static const String library = 'LIBRARY';
+  static const String offline = 'OFFLINE';
+  static const String profile = 'PROFILE';
   static const String settings = 'SETTINGS';
   static const String editProfile = 'EDIT_PROFILE';
+
+  // ! Music Player Route
+  static const String musicPlayer = 'MUSIC_PLAYER';
 }

@@ -43,18 +43,18 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.r),
         ),
-        title: Text(
+        title: AutoSizeText(
           'Logout',
           style: Theme.of(context).textTheme.titleLarge,
         ),
-        content: Text(
+        content: AutoSizeText(
           'Are you sure you want to logout?',
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: Text(
+            child: AutoSizeText(
               'Cancel',
               style: TextStyle(
                 color: Theme.of(context).colorScheme.primary,
@@ -78,7 +78,7 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
                 }
               }
             },
-            child: Text(
+            child: AutoSizeText(
               'Logout',
               style: TextStyle(
                 color: Theme.of(context).colorScheme.error,
@@ -102,12 +102,46 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
 
   Widget _buildContent(ThemeData theme, ProfileState profileState) {
     if (profileState is ProfileLoading) {
-      return Center(
-        child: CircularProgressIndicator.adaptive(
-          valueColor: AlwaysStoppedAnimation<Color>(
-            theme.colorScheme.primary,
+      return CustomScrollView(
+        slivers: [
+          // Custom App Bar
+          const CustomAppBar(
+            title: 'Profile',
+            automaticallyImplyLeading: false,
           ),
-        ),
+
+          // Shimmer loaders
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.all(16.w),
+              child: const ProfileHeaderShimmer(),
+            ),
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: const ProfileInfoShimmer(),
+            ),
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: const ProfileBioShimmer(),
+            ),
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: 16.h)),
+
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: const ProfileMusicPreferencesShimmer(),
+            ),
+          ),
+        ],
       );
     }
 
@@ -122,12 +156,12 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
               color: theme.colorScheme.error,
             ),
             SizedBox(height: 16.h),
-            Text(
+            AutoSizeText(
               'Failed to load profile',
               style: theme.textTheme.titleMedium,
             ),
             SizedBox(height: 8.h),
-            Text(
+            AutoSizeText(
               profileState.message,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
@@ -152,46 +186,26 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
       return CustomScrollView(
         slivers: [
           // ====================== APP BAR ======================
-          SliverAppBar(
-            expandedHeight: 220.h,
-            floating: false,
-            pinned: true,
+          CustomAppBar(
+            title: 'Profile',
             automaticallyImplyLeading: false,
-            backgroundColor: theme.scaffoldBackgroundColor,
-            flexibleSpace: FlexibleSpaceBar(
-              background: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      theme.colorScheme.primary.withOpacity(0.1),
-                      theme.colorScheme.secondary.withOpacity(0.05),
-                    ],
-                  ),
+            actions: [
+              IconButton(
+                icon: Icon(
+                  LucideIcons.edit,
+                  color: theme.colorScheme.primary,
                 ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 16.h,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Text(
-                        'Profile',
-                        style: theme.textTheme.headlineLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                onPressed: () {
+                  context.pushNamed(
+                    AppRoute.editProfile,
+                    extra: profile,
+                  );
+                },
               ),
-            ),
+            ],
           ),
 
-          // ====================== PROFILE HEADER ======================
+          //! PROFILE HEADER
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.all(16.w),
@@ -207,7 +221,7 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
             ),
           ),
 
-          // ====================== PROFILE INFO ======================
+          //! PROFILE INFO
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -216,7 +230,7 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
           ),
           SliverToBoxAdapter(child: SizedBox(height: 16.h)),
 
-          // ====================== PROFILE BIO ======================
+          //! PROFILE BIO
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -225,7 +239,7 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
           ),
           SliverToBoxAdapter(child: SizedBox(height: 16.h)),
 
-          // ====================== MUSIC PREFERENCES ======================
+          //! MUSIC PREFERENCES
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -234,7 +248,7 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
           ),
           SliverToBoxAdapter(child: SizedBox(height: 24.h)),
 
-          // ====================== ACTION BUTTONS ======================
+          //! ACTION BUTTONS
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),

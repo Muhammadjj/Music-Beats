@@ -22,16 +22,14 @@ class _HomeScreenMusicBeatsState extends State<HomeScreenMusicBeats> {
   }
 
   void _onCarouselTap(int index) {
-    CustomSnackbarWidget.showSuccessSnackbar(
-      context: context,
-      message: 'Playing: ${items[index].title}',
+    context.push(
+      '/musicPlayer',
     );
   }
 
   void _onPlayTap(int index) {
-    CustomSnackbarWidget.showInfoSnackbar(
-      context: context,
-      message: 'Playing: ${items[index].title}',
+    context.push(
+      '/musicPlayer',
     );
   }
 

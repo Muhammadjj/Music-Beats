@@ -1,16 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:music_beats/export/export.dart';
 
 /// Reusable action button for profile screen
 class ProfileActionButton extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final VoidCallback onPressed;
-  final Color? backgroundColor;
-  final Color? textColor;
-  final Color? iconColor;
-  final bool isLoading;
-
   const ProfileActionButton({
     required this.label,
     required this.icon,
@@ -21,6 +13,13 @@ class ProfileActionButton extends StatelessWidget {
     this.isLoading = false,
     super.key,
   });
+  final String label;
+  final IconData icon;
+  final VoidCallback onPressed;
+  final Color? backgroundColor;
+  final Color? textColor;
+  final Color? iconColor;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -32,9 +31,9 @@ class ProfileActionButton extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
         decoration: BoxDecoration(
-          color: bgColor.withOpacity(0.15),
+          color: bgColor.withValues(alpha: 0.15),
           border: Border.all(
-            color: bgColor.withOpacity(0.3),
+            color: bgColor.withValues(alpha: 0.3),
           ),
           borderRadius: BorderRadius.circular(12.r),
         ),

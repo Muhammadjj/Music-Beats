@@ -91,7 +91,7 @@ class _SignUpScreenMusicBeatsState
           title: 'Success',
         );
         //* Navigate to home screen on successful sign up
-        context.pushReplacementNamed(AppRoute.bottomBar);
+        // context.pushReplacementNamed(AppRoute.bottomBar);
       } else if (next is SignUpError) {
         CustomSnackbarWidget.showErrorSnackbar(
           context: context,

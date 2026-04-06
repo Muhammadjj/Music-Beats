@@ -104,6 +104,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
   }
 }
 
+//! Helper class for CustomAppBar to keep the main widget clean and focused
 class CustomAppBarHelper {
   static Widget actionButton({
     required VoidCallback onPressed,
@@ -150,6 +151,68 @@ class CustomAppBarHelper {
           ),
         ),
       ],
+    );
+  }
+}
+
+//! Simple SliverAppBar with Screen
+class CustomSliverExpandableScreenAppBar extends StatelessWidget {
+  const CustomSliverExpandableScreenAppBar({
+    required this.title,
+    required this.onBackPressed,
+    this.expandedHeight = 100,
+    this.backgroundColor,
+    this.titleStyle,
+    this.leading,
+    this.actions,
+    this.pinned = true,
+    this.scrolledUnderElevation = 0,
+    super.key,
+  });
+  final String title;
+  final VoidCallback onBackPressed;
+  final double expandedHeight;
+  final Color? backgroundColor;
+  final TextStyle? titleStyle;
+  final Widget? leading;
+  final List<Widget>? actions;
+  final bool pinned;
+  final double scrolledUnderElevation;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return SliverAppBar(
+      pinned: pinned,
+      elevation: 0,
+      backgroundColor:
+          backgroundColor ??
+          theme.scaffoldBackgroundColor.withValues(
+            alpha: 0.8,
+          ),
+      expandedHeight: expandedHeight,
+      scrolledUnderElevation: scrolledUnderElevation,
+      leading:
+          leading ??
+          IconButton(
+            icon: const Icon(LucideIcons.chevronLeft),
+            onPressed: onBackPressed,
+          ),
+      actions: actions,
+      flexibleSpace: FlexibleSpaceBar(
+        title: Text(
+          title,
+          style:
+              titleStyle ??
+              theme.textTheme.headlineSmall?.copyWith(
+                color: theme.textTheme.bodyMedium?.color,
+                fontSize: 20.sp,
+                fontWeight: FontWeight.bold,
+              ),
+        ),
+        centerTitle: true,
+      ),
     );
   }
 }
