@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+part of 'widgets.dart';
 
 class CustomProgressBar extends StatelessWidget {
   const CustomProgressBar({

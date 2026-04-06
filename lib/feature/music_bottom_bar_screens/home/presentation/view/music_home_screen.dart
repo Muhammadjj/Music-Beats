@@ -28,9 +28,7 @@ class _HomeScreenMusicBeatsState extends State<HomeScreenMusicBeats> {
   }
 
   void _onPlayTap(int index) {
-    context.push(
-      '/musicPlayer',
-    );
+    context.pushNamed(AppRoute.musicPlayer);
   }
 
   Future<void> _navigateToSettings() async {

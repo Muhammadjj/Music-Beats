@@ -1,3 +1,4 @@
+import 'dart:ui' as ui;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -5,9 +6,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/music_player/domain/models/player_state_model.dart';
 import 'package:music_beats/feature/music_player/presentation/providers/music_player_provider.dart';
-import 'package:music_beats/feature/music_player/presentation/widgets/album_artwork.dart';
-import 'package:music_beats/feature/music_player/presentation/widgets/player_controls.dart';
-import 'package:music_beats/feature/music_player/presentation/widgets/queue_bottom_sheet.dart';
+import 'package:music_beats/feature/music_player/presentation/widgets/widgets.dart';
 
 class MusicPlayerScreen extends ConsumerStatefulWidget {
   const MusicPlayerScreen({super.key});
@@ -33,142 +32,166 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
     final isPlaying = playerState.playbackState == PlaybackState.playing;
 
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: Icon(LucideIcons.chevronDown, size: 24.sp),
-          onPressed: () => context.pop(),
-        ),
-        actions: [
-          IconButton(
-            icon: Icon(LucideIcons.share2, size: 20.sp),
-            onPressed: _shareCurrentSong,
+      body: Stack(
+        children: [
+          ///! Blurred Background - Full Screen
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: NetworkImage(song.albumArtUrl),
+                  fit: BoxFit.cover,
+                ),
+              ),
+              child: BackdropFilter(
+                filter: ui.ImageFilter.blur(sigmaX: 30, sigmaY: 30),
+                child: Container(
+                  color: Colors.black.withValues(alpha: 0.5),
+                ),
+              ),
+            ),
           ),
-          IconButton(
-            icon: Icon(LucideIcons.moreVertical, size: 20.sp),
-            onPressed: () => _showMoreOptions(context),
+
+          /// Content
+          SafeArea(
+            child: CustomScrollView(
+              slivers: [
+                CustomSliverExpandableScreenAppBar(
+                  title: 'Music Player',
+                  backgroundColor: Colors.transparent,
+                  onBackPressed: () => context.pop(),
+                  actions: [
+                    IconButton(
+                      icon: Icon(LucideIcons.share2, size: 20.sp),
+                      onPressed: () {
+                        CustomSnackbarWidget.showInfoSnackbar(
+                          context: context,
+                          message: 'Share feature coming soon!',
+                        );
+                      },
+                    ),
+                    IconButton(
+                      icon: Icon(LucideIcons.moreVertical, size: 20.sp),
+                      onPressed: () => _showMoreOptions(context),
+                    ),
+                  ],
+                ),
+
+                ///! Album Artwork
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 24.h,
+                  ),
+                  sliver: SliverToBoxAdapter(
+                    child: AlbumArtworkDisplay(
+                      song: song,
+                      showBackgroundBlur: false,
+                    ),
+                  ),
+                ),
+
+                ///! Song Info
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 20.h,
+                  ),
+                  sliver: SliverToBoxAdapter(
+                    child: SongInfoDisplay(
+                      title: song.title,
+                      artist: song.artist,
+                      album: song.album,
+                    ),
+                  ),
+                ),
+
+                ///! Progress Bar
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  sliver: SliverToBoxAdapter(
+                    child: CustomProgressBar(
+                      currentPosition: playerState.currentPosition,
+                      totalDuration: playerState.totalDuration,
+                      onSeek: (position) {
+                        ref.read(musicPlayerProvider.notifier).seek(position);
+                      },
+                    ),
+                  ),
+                ),
+
+                ///! Playback Controls
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(vertical: 20.h),
+                  sliver: SliverToBoxAdapter(
+                    child: PlaybackControls(
+                      isPlaying: isPlaying,
+                      onPlayPause: () {
+                        final notifier = ref.read(musicPlayerProvider.notifier);
+                        isPlaying ? notifier.pause() : notifier.play();
+                      },
+                      onPrevious: () {
+                        ref.read(musicPlayerProvider.notifier).playPrevious();
+                      },
+                      onNext: () {
+                        ref.read(musicPlayerProvider.notifier).playNext();
+                      },
+                      canPlayPrevious:
+                          !playerState.isFirstSong ||
+                          playerState.repeatMode != PlayerRepeatMode.off,
+                      canPlayNext:
+                          !playerState.isLastSong ||
+                          playerState.repeatMode != PlayerRepeatMode.off,
+                    ),
+                  ),
+                ),
+
+                ///! Secondary Controls
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  sliver: SliverToBoxAdapter(
+                    child: SecondaryControls(
+                      isShuffled: playerState.isShuffled,
+                      repeatMode: playerState.repeatMode.name,
+                      isFavorite: playerState.isFavorite,
+                      onShufflePressed: () {
+                        ref.read(musicPlayerProvider.notifier).toggleShuffle();
+                      },
+                      onRepeatPressed: () {
+                        ref
+                            .read(musicPlayerProvider.notifier)
+                            .changeRepeatMode();
+                      },
+                      onFavoritePressed: () {
+                        ref.read(musicPlayerProvider.notifier).toggleFavorite();
+                      },
+                      onLyricsPressed: () async {
+                        ref.read(musicPlayerProvider.notifier).toggleLyrics();
+                        await _showLyrics();
+                      },
+                      onQueuePressed: () async {
+                        await _showQueue(context);
+                      },
+                    ),
+                  ),
+                ),
+
+                ///! Extra Space
+                SliverPadding(
+                  padding: EdgeInsets.only(bottom: 20.h),
+                ),
+              ],
+            ),
           ),
         ],
       ),
-      body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            /// Album Artwork
-            SliverPadding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
-              sliver: SliverToBoxAdapter(
-                child: AlbumArtworkDisplay(
-                  song: song,
-                  showBackgroundBlur: true,
-                ),
-              ),
-            ),
-
-            /// Song Info
-            SliverPadding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
-              sliver: SliverToBoxAdapter(
-                child: SongInfoDisplay(
-                  title: song.title,
-                  artist: song.artist,
-                  album: song.album,
-                ),
-              ),
-            ),
-
-            /// Progress Bar
-            SliverPadding(
-              padding: EdgeInsets.symmetric(vertical: 16.h),
-              sliver: SliverToBoxAdapter(
-                child: CustomProgressBar(
-                  currentPosition: playerState.currentPosition,
-                  totalDuration: playerState.totalDuration,
-                  onSeek: (position) {
-                    ref.read(musicPlayerProvider.notifier).seek(position);
-                  },
-                ),
-              ),
-            ),
-
-            /// Playback Controls
-            SliverPadding(
-              padding: EdgeInsets.symmetric(vertical: 20.h),
-              sliver: SliverToBoxAdapter(
-                child: PlaybackControls(
-                  isPlaying: isPlaying,
-                  onPlayPause: () {
-                    final notifier = ref.read(musicPlayerProvider.notifier);
-                    isPlaying ? notifier.pause() : notifier.play();
-                  },
-                  onPrevious: () {
-                    ref.read(musicPlayerProvider.notifier).playPrevious();
-                  },
-                  onNext: () {
-                    ref.read(musicPlayerProvider.notifier).playNext();
-                  },
-                  canPlayPrevious:
-                      !playerState.isFirstSong ||
-                      playerState.repeatMode != PlayerRepeatMode.off,
-                  canPlayNext:
-                      !playerState.isLastSong ||
-                      playerState.repeatMode != PlayerRepeatMode.off,
-                ),
-              ),
-            ),
-
-            /// Secondary Controls
-            SliverPadding(
-              padding: EdgeInsets.symmetric(vertical: 16.h),
-              sliver: SliverToBoxAdapter(
-                child: SecondaryControls(
-                  isShuffled: playerState.isShuffled,
-                  repeatMode: playerState.repeatMode.name,
-                  isFavorite: playerState.isFavorite,
-                  onShufflePressed: () {
-                    ref.read(musicPlayerProvider.notifier).toggleShuffle();
-                  },
-                  onRepeatPressed: () {
-                    ref.read(musicPlayerProvider.notifier).changeRepeatMode();
-                  },
-                  onFavoritePressed: () {
-                    ref.read(musicPlayerProvider.notifier).toggleFavorite();
-                  },
-                  onLyricsPressed: () {
-                    ref.read(musicPlayerProvider.notifier).toggleLyrics();
-                    _showLyrics();
-                  },
-                  onQueuePressed: () {
-                    _showQueue(context);
-                  },
-                ),
-              ),
-            ),
-
-            /// Extra Space
-            SliverPadding(
-              padding: EdgeInsets.only(bottom: 20.h),
-            ),
-          ],
-        ),
-      ),
     );
   }
 
-  void _shareCurrentSong() {
-    // Share functionality
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Share feature coming soon!')),
-    );
-  }
-
-  void _showMoreOptions(BuildContext context) {
+  Future<void> _showMoreOptions(BuildContext context) async {
     final theme = Theme.of(context);
 
-    showModalBottomSheet(
+    await showModalBottomSheet<void>(
       context: context,
       builder: (context) {
         return Container(
@@ -207,12 +230,14 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
     );
   }
 
-  void _showLyrics() {
+  Future<void> _showLyrics() async {
     final theme = Theme.of(context);
 
-    showModalBottomSheet(
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: AppColors.kTransparent,
       builder: (context) {
         return DraggableScrollableSheet(
           initialChildSize: 0.7,
@@ -248,27 +273,27 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
                   Expanded(
                     child: ListView(
                       controller: scrollController,
-                      children: [
-                        const _LyricsLine(text: 'I fall back on into my fate'),
-                        const _LyricsLine(
+                      children: const [
+                        _LyricsLine(text: 'I fall back on into my fate'),
+                        _LyricsLine(
                           text: 'I call you when the cold cuts through',
                         ),
-                        const _LyricsLine(
+                        _LyricsLine(
                           text: 'Wait for you',
                           isHighlighted: true,
                         ),
-                        const _LyricsLine(text: 'Blinding lights'),
-                        const _LyricsLine(
+                        _LyricsLine(text: 'Blinding lights'),
+                        _LyricsLine(
                           text:
                               'Every night and every day just blinding lights',
                         ),
-                        const _LyricsLine(text: 'Just my muse'),
-                        const _LyricsLine(
+                        _LyricsLine(text: 'Just my muse'),
+                        _LyricsLine(
                           text: 'Just douse me in the gasoline',
                           isHighlighted: true,
                         ),
-                        const _LyricsLine(text: 'So I can show you how to be'),
-                        const _LyricsLine(text: 'Ooh, ooh, ooh, ooh'),
+                        _LyricsLine(text: 'So I can show you how to be'),
+                        _LyricsLine(text: 'Ooh, ooh, ooh, ooh'),
                       ],
                     ),
                   ),
@@ -281,12 +306,14 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
     );
   }
 
-  void _showQueue(BuildContext context) {
+  Future<void> _showQueue(BuildContext context) async {
     final playerState = ref.read(musicPlayerProvider);
 
-    showModalBottomSheet(
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: AppColors.kTransparent,
       builder: (context) {
         return QueueBottomSheet(
           playlist: playerState.playlist,
@@ -303,15 +330,14 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
 }
 
 class _MoreOptionTile extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final VoidCallback onTap;
-
   const _MoreOptionTile({
     required this.icon,
     required this.title,
     required this.onTap,
   });
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -337,13 +363,12 @@ class _MoreOptionTile extends StatelessWidget {
 }
 
 class _LyricsLine extends StatelessWidget {
-  final String text;
-  final bool isHighlighted;
-
   const _LyricsLine({
     required this.text,
     this.isHighlighted = false,
   });
+  final String text;
+  final bool isHighlighted;
 
   @override
   Widget build(BuildContext context) {
