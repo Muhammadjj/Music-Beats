@@ -16,7 +16,7 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
   Color? _customSecondaryColor;
   Color? _customAccentColor;
 
-  //! ============ PUBLIC METHODS ============
+  //! ~~~~~~~~~~~~ PUBLIC METHODS ~~~~~~~~~~~~
 
   /// Switch between light and dark theme
   Future<void> toggleTheme() async {
@@ -33,14 +33,14 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
     }
   }
 
-  /// Set specific theme mode
+  ///! Set specific theme mode
   Future<void> setThemeMode(AppThemeMode mode) async {
     _currentMode = mode;
     _updateTheme();
     await _saveTheme();
   }
 
-  /// Apply a prebuilt palette
+  ///! Apply a prebuilt palette
   Future<void> applyPalette(String paletteName) async {
     _currentPalette = paletteName;
     _useDynamicTheme = false;
@@ -48,7 +48,7 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
     await _saveTheme();
   }
 
-  /// Use dynamic theme with custom colors
+  ///! Use dynamic theme with custom colors
   Future<void> useDynamicColors({
     Color? primary,
     Color? secondary,
@@ -65,7 +65,7 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
     await _saveTheme();
   }
 
-  /// Reset to default theme
+  ///! Reset to default theme
   Future<void> resetToDefault() async {
     _currentMode = AppThemeMode.system;
     _currentPalette =
@@ -82,7 +82,7 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
     await _saveTheme();
   }
 
-  // ============ GETTERS ============
+  //! ~~~~~~~~~~~~ GETTERS ~~~~~~~~~~~~
 
   AppThemeMode get currentMode => _currentMode;
   String get currentPalette => _currentPalette;
@@ -96,7 +96,7 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
   Color? get customSecondaryColor => _customSecondaryColor;
   Color? get customAccentColor => _customAccentColor;
 
-  // ============ AVAILABLE OPTIONS ============
+  //! ~~~~~~~~~~~~~ AVAILABLE OPTIONS ~~~~~~~~~~~~~~
 
   List<String> get availablePalettes => [
     'Material Light',
@@ -116,7 +116,7 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
 
   List<AppThemeMode> get availableModes => AppThemeMode.values;
 
-  // ============ PRIVATE METHODS ============
+  //! ~~~~~~~~~~~~~ PRIVATE METHODS ~~~~~~~~~~~~~~
 
   static ThemeData _getInitialTheme() {
     // Start with Ocean Breeze theme as default
@@ -132,7 +132,7 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
       );
     }
 
-    // Fallback to configuration colors if Ocean Breeze not found
+    //! Fallback to configuration colors if Ocean Breeze not found
     return DynamicThemeConfig.generateTheme(
       primaryColor: AppThemeConfig.primaryBrand,
       brightness: Brightness.light,
@@ -270,14 +270,14 @@ class SimpleThemeManager extends StateNotifier<ThemeData> {
   }
 }
 
-// ============ PROVIDER ============
+//! ~~~~~~~~~~~~ PROVIDER ~~~~~~~~~~~~
 final themeProvider = StateNotifierProvider<SimpleThemeManager, ThemeData>((
   ref,
 ) {
   return SimpleThemeManager();
 });
 
-// ============ CONVENIENCE PROVIDERS ============
+//! ~~~~~~~~~~~~ CONVENIENCE PROVIDERS ~~~~~~~~~~~~
 final themeDataProvider = Provider<ThemeData>((ref) {
   return ref.watch(themeProvider);
 });
@@ -290,7 +290,7 @@ final isDarkThemeProvider = Provider<bool>((ref) {
   return ref.read(themeProvider.notifier).isDarkMode;
 });
 
-// ============ HELPER FUNCTIONS ============
+//! ~~~~~~~~~~~~ HELPER FUNCTIONS ~~~~~~~~~~~~
 
 /// Quick function to get theme colors
 Map<String, Color> getThemeColors(BuildContext context) {

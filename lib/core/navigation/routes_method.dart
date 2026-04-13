@@ -69,6 +69,15 @@ final GoRouter appRouter = GoRouter(
       },
     ),
 
+    // ! Top Charts Route
+    GoRoute(
+      path: '/topCharts',
+      name: AppRoute.topCharts,
+      builder: (context, state) {
+        return const TopChartsScreen();
+      },
+    ),
+
     // ! Main Shell with Bottom Navigation - All tabs with nested routes
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {

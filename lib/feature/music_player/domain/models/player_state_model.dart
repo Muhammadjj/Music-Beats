@@ -20,7 +20,6 @@ class MusicPlayerState {
     required this.playbackSpeed,
     required this.isFavorite,
     required this.errorMessage,
-    required this.showMiniPlayer,
     required this.showLyrics,
     required this.showQueue,
   });
@@ -36,7 +35,6 @@ class MusicPlayerState {
   final double playbackSpeed;
   final bool isFavorite;
   final String? errorMessage;
-  final bool showMiniPlayer;
   final bool showLyrics;
   final bool showQueue;
 
@@ -83,7 +81,6 @@ class MusicPlayerState {
     double? playbackSpeed,
     bool? isFavorite,
     String? errorMessage,
-    bool? showMiniPlayer,
     bool? showLyrics,
     bool? showQueue,
   }) {
@@ -100,7 +97,6 @@ class MusicPlayerState {
       playbackSpeed: playbackSpeed ?? this.playbackSpeed,
       isFavorite: isFavorite ?? this.isFavorite,
       errorMessage: errorMessage ?? this.errorMessage,
-      showMiniPlayer: showMiniPlayer ?? this.showMiniPlayer,
       showLyrics: showLyrics ?? this.showLyrics,
       showQueue: showQueue ?? this.showQueue,
     );

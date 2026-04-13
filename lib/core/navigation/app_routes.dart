@@ -20,4 +20,5 @@ class AppRoute {
 
   // ! Music Player Route
   static const String musicPlayer = 'MUSIC_PLAYER';
+  static const String topCharts = 'TOP_CHARTS';
 }

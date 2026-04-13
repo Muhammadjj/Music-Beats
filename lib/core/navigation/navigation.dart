@@ -4,6 +4,7 @@ import 'package:music_beats/feature/auth/music_login/presentation/view/login_scr
 import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_request_model.dart';
 import 'package:music_beats/feature/auth/music_sign_up/presentation/view/sign_up_music_beats_screen.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home/presentation/view/music_home_screen.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home/presentation/view/top_charts_screen.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/library_music/presentation/view/library_music_screen.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/presentation/view/offline_music_screen.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/presentation/view/edit_profile_screen.dart';

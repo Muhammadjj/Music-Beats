@@ -1,0 +1,15 @@
+import 'package:music_beats/core/usecases/usecases.dart';
+import 'package:music_beats/core/utils/type_def.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home/data/models/track_model.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home/data/repositories/home_repository_impl.dart';
+
+class GetDailyTrendingUseCase extends UseCaseWithOutParams<List<TrackModel>> {
+  const GetDailyTrendingUseCase({required HomeRepository repository})
+    : _repository = repository;
+  final HomeRepository _repository;
+
+  @override
+  ResultFuture<List<TrackModel>> call() {
+    return _repository.getDailyTrending();
+  }
+}

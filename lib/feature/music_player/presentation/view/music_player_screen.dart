@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/music_player/domain/models/player_state_model.dart';
+import 'package:music_beats/feature/music_player/presentation/providers/audio_service_provider.dart';
 import 'package:music_beats/feature/music_player/presentation/providers/music_player_provider.dart';
 import 'package:music_beats/feature/music_player/presentation/widgets/widgets.dart';
 
@@ -21,9 +22,32 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
     final playerState = ref.watch(musicPlayerProvider);
 
     if (playerState.currentSong == null) {
-      return const Scaffold(
+      return Scaffold(
         body: Center(
-          child: Text('No song selected'),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                LucideIcons.music,
+                size: 60.sp,
+                color: Colors.grey,
+              ),
+              SizedBox(height: 20.h),
+              Text(
+                'No songs available',
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  color: Colors.grey,
+                  fontFamily: 'Unageo',
+                ),
+              ),
+              SizedBox(height: 20.h),
+              ElevatedButton(
+                onPressed: () => context.pop(),
+                child: const Text('Go Back'),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -110,11 +134,21 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
                 SliverPadding(
                   padding: EdgeInsets.symmetric(vertical: 16.h),
                   sliver: SliverToBoxAdapter(
-                    child: CustomProgressBar(
-                      currentPosition: playerState.currentPosition,
-                      totalDuration: playerState.totalDuration,
-                      onSeek: (position) {
-                        ref.read(musicPlayerProvider.notifier).seek(position);
+                    child: StreamBuilder<Duration>(
+                      stream: ref
+                          .read(audioPlayerServiceProvider)
+                          .positionStream,
+                      initialData: Duration.zero,
+                      builder: (context, snapshot) {
+                        return CustomProgressBar(
+                          currentPosition: snapshot.data ?? Duration.zero,
+                          totalDuration: playerState.totalDuration,
+                          onSeek: (position) async {
+                            await ref
+                                .read(musicPlayerProvider.notifier)
+                                .seek(position);
+                          },
+                        );
                       },
                     ),
                   ),
@@ -126,15 +160,21 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
                   sliver: SliverToBoxAdapter(
                     child: PlaybackControls(
                       isPlaying: isPlaying,
-                      onPlayPause: () {
+                      onPlayPause: () async {
                         final notifier = ref.read(musicPlayerProvider.notifier);
-                        isPlaying ? notifier.pause() : notifier.play();
+                        if (isPlaying) {
+                          await notifier.pause();
+                        } else {
+                          await notifier.play();
+                        }
                       },
-                      onPrevious: () {
-                        ref.read(musicPlayerProvider.notifier).playPrevious();
+                      onPrevious: () async {
+                        await ref
+                            .read(musicPlayerProvider.notifier)
+                            .playPrevious();
                       },
-                      onNext: () {
-                        ref.read(musicPlayerProvider.notifier).playNext();
+                      onNext: () async {
+                        await ref.read(musicPlayerProvider.notifier).playNext();
                       },
                       canPlayPrevious:
                           !playerState.isFirstSong ||
@@ -318,9 +358,9 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
         return QueueBottomSheet(
           playlist: playerState.playlist,
           currentIndex: playerState.currentIndex,
-          onSongTap: (index) {
-            ref.read(musicPlayerProvider.notifier).jumpToSong(index);
-            Navigator.pop(context);
+          onSongTap: (index) async {
+            await ref.read(musicPlayerProvider.notifier).jumpToSong(index);
+            if (context.mounted) Navigator.pop(context);
           },
           onClose: () => Navigator.pop(context),
         );
