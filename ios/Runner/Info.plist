@@ -66,5 +66,26 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	
+	<!-- Audio Playback Permissions for just_audio -->
+	<!-- Required for streaming audio over the network -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Music Beats needs access to your local network to stream audio content.</string>
+	
+	<!-- Required for Bonjour services (local network discovery) -->
+	<key>NSBonjourServiceTypes</key>
+	<array>
+		<string>_services._dns-sd._udp</string>
+	</array>
+	
+	<!-- Required for accessing media library and audio permissions -->
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Music Beats needs access to your music library to play audio files.</string>
+	
+	<!-- Required for background audio playback -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 </dict>
 </plist>

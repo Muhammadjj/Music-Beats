@@ -7,6 +7,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/core/theme/export.dart';
 import 'package:music_beats/export/export.dart';
 
+export 'app_exit_dialog.dart';
+
 part 'custom_app_bar.dart';
 part 'custom_button.dart';
 part 'custom_snackbar_widget.dart';

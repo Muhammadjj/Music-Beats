@@ -1,8 +1,4 @@
-import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
+part of 'widgets.dart';
 
 class AlbumArtworkDisplay extends StatelessWidget {
   const AlbumArtworkDisplay({
@@ -17,67 +13,74 @@ class AlbumArtworkDisplay extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Stack(
-      children: [
-        /// Blurred background
-        if (showBackgroundBlur)
-          Positioned.fill(
-            child: Container(
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: NetworkImage(song.albumArtUrl),
-                  fit: BoxFit.cover,
-                ),
-              ),
-              child: BackdropFilter(
-                filter: ui.ImageFilter.blur(sigmaX: 25, sigmaY: 25),
-                child: Container(
-                  color: Colors.black.withValues(alpha: 0.4),
-                ),
-              ),
-            ),
-          ),
+    // Positioned(
+    //           top: 0,
+    //           left: 0,
+    //           right: 0,
+    //           height: 280.h,
+    //           child: ClipRRect(
+    //             borderRadius: BorderRadius.circular(20.r),
+    //             child: Container(
+    //               decoration: BoxDecoration(
+    //                 image: DecorationImage(
+    //                   image: NetworkImage(song.albumArtUrl),
+    //                   fit: BoxFit.cover,
+    //                 ),
+    //               ),
+    //               child: BackdropFilter(
+    //                 filter: ui.ImageFilter.blur(
+    //                   sigmaX: showBackgroundBlur ? 10 : 0,
+    //                   sigmaY: showBackgroundBlur ? 10 : 0,
+    //                 ),
+    //                 child: Container(
+    //                   color: Colors.black.withValues(alpha: 0.4),
+    //                 ),
+    //               ),
+    //             ),
+    //           ),
+    //         ),
 
-        /// Main album artwork
-        Center(
-          child: Hero(
-            tag: 'album-art-${song.id}',
-            child: Container(
-              width: 280.w,
-              height: 280.w,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.3),
-                    blurRadius: 20.r,
-                    spreadRadius: 5.r,
+    return Center(
+      child: Hero(
+        tag: 'album-art-${song.id}',
+        child: Container(
+          width: 280.w,
+          height: 280.w,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20.r),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.5),
+                blurRadius: 30.r,
+                spreadRadius: 8.r,
+                offset: Offset(0, 10.h),
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(20.r),
+            child: Image.network(
+              song.albumArtUrl,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  decoration: BoxDecoration(
+                    color: theme.primaryColor.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(20.r),
                   ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20.r),
-                child: Image.network(
-                  song.albumArtUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: theme.primaryColor.withValues(alpha: 0.2),
-                      child: Center(
-                        child: Icon(
-                          LucideIcons.music,
-                          size: 80.sp,
-                          color: theme.primaryColor,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
+                  child: Center(
+                    child: Icon(
+                      LucideIcons.music,
+                      size: 80.sp,
+                      color: theme.primaryColor,
+                    ),
+                  ),
+                );
+              },
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }

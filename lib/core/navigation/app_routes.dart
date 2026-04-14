@@ -1,6 +1,9 @@
 part of 'navigation.dart';
 
 class AppRoute {
+  // ! Splash Route
+  static const String splash = 'SPLASH';
+
   // ! Authentication Routes
   static const String login = 'LOGIN';
   static const String signUp = 'SIGN_UP';
@@ -17,4 +20,5 @@ class AppRoute {
 
   // ! Music Player Route
   static const String musicPlayer = 'MUSIC_PLAYER';
+  static const String topCharts = 'TOP_CHARTS';
 }

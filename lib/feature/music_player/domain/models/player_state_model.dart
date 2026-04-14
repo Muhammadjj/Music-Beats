@@ -1,4 +1,4 @@
-import 'song_model.dart';
+import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
 
 enum PlaybackState { idle, loading, playing, paused, stopped, error }
 
@@ -7,22 +7,6 @@ enum PlayerRepeatMode { off, one, all }
 enum ShuffleMode { off, all }
 
 class MusicPlayerState {
-  final PlaybackState playbackState;
-  final Song? currentSong;
-  final List<Song> playlist;
-  final int currentIndex;
-  final Duration currentPosition;
-  final Duration totalDuration;
-  final bool isShuffled;
-  final PlayerRepeatMode repeatMode;
-  final double volume;
-  final double playbackSpeed;
-  final bool isFavorite;
-  final String? errorMessage;
-  final bool showMiniPlayer;
-  final bool showLyrics;
-  final bool showQueue;
-
   const MusicPlayerState({
     required this.playbackState,
     required this.currentSong,
@@ -36,10 +20,23 @@ class MusicPlayerState {
     required this.playbackSpeed,
     required this.isFavorite,
     required this.errorMessage,
-    required this.showMiniPlayer,
     required this.showLyrics,
     required this.showQueue,
   });
+  final PlaybackState playbackState;
+  final Song? currentSong;
+  final List<Song> playlist;
+  final int currentIndex;
+  final Duration currentPosition;
+  final Duration totalDuration;
+  final bool isShuffled;
+  final PlayerRepeatMode repeatMode;
+  final double volume;
+  final double playbackSpeed;
+  final bool isFavorite;
+  final String? errorMessage;
+  final bool showLyrics;
+  final bool showQueue;
 
   /// Get next song in playlist
   Song? get nextSong {
@@ -84,7 +81,6 @@ class MusicPlayerState {
     double? playbackSpeed,
     bool? isFavorite,
     String? errorMessage,
-    bool? showMiniPlayer,
     bool? showLyrics,
     bool? showQueue,
   }) {
@@ -101,7 +97,6 @@ class MusicPlayerState {
       playbackSpeed: playbackSpeed ?? this.playbackSpeed,
       isFavorite: isFavorite ?? this.isFavorite,
       errorMessage: errorMessage ?? this.errorMessage,
-      showMiniPlayer: showMiniPlayer ?? this.showMiniPlayer,
       showLyrics: showLyrics ?? this.showLyrics,
       showQueue: showQueue ?? this.showQueue,
     );

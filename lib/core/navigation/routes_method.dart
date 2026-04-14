@@ -2,7 +2,7 @@ part of 'navigation.dart';
 
 /// ============================================================================
 /// ! GoRouter Configuration - Centralized Route Management with StatefulShell
-/// ============================================================================
+/// ==============================================================================
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _homeNavigatorKey = GlobalKey<NavigatorState>();
@@ -13,9 +13,17 @@ final _profileNavigatorKey = GlobalKey<NavigatorState>();
 
 final GoRouter appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
-  initialLocation: '/onboarding',
+  initialLocation: '/splash',
   debugLogDiagnostics: true,
   routes: <RouteBase>[
+    // ! Splash Route
+    GoRoute(
+      path: '/splash',
+      name: AppRoute.splash,
+      builder: (context, state) {
+        return const SplashScreen();
+      },
+    ),
     // ! Login Route
     GoRoute(
       path: '/',
@@ -58,6 +66,15 @@ final GoRouter appRouter = GoRouter(
       name: AppRoute.musicPlayer,
       builder: (context, state) {
         return const MusicPlayerScreen();
+      },
+    ),
+
+    // ! Top Charts Route
+    GoRoute(
+      path: '/topCharts',
+      name: AppRoute.topCharts,
+      builder: (context, state) {
+        return const TopChartsScreen();
       },
     ),
 

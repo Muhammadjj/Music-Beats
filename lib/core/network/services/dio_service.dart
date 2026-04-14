@@ -13,26 +13,21 @@ class DioApiService implements ApiService {
       _dio.interceptors.add(tokenInterceptor!);
     }
 
-    // Add debug logging in development
+    // Add pretty dio logger in development
     if (kDebugMode) {
       _dio.interceptors.add(
-        InterceptorsWrapper(
-          onRequest: (options, handler) {
-            debugPrint(
-              '[API] → ${options.method} ${options.baseUrl}${options.path}',
-            );
-            return handler.next(options);
-          },
-          onResponse: (response, handler) {
-            debugPrint(
-              '[API] ← ${response.statusCode} ${response.requestOptions.path}',
-            );
-            return handler.next(response);
-          },
-          onError: (err, handler) {
-            final failure = ErrorHandler.handle(err).failure;
-            debugPrint('[API] ⨯ ${failure?.code} ${failure?.message}');
-            return handler.next(err);
+        PrettyDioLogger(
+          requestHeader: true,
+          requestBody: true,
+          responseHeader: true,
+          responseBody: true,
+          error: true,
+          compact: false,
+          maxWidth: 90,
+          enabled: true,
+          filter: (options, args) {
+            // Filter to avoid logging local storage and other non-API calls
+            return true;
           },
         ),
       );

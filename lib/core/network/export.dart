@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:music_beats/core/local_storage/app_shared_preferences.dart';
 import 'package:music_beats/core/network/app_network_config.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 // Import network constants and configurations
 

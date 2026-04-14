@@ -1,14 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-import '../../domain/models/song_model.dart';
+part of 'widgets.dart';
 
 class QueueBottomSheet extends StatelessWidget {
-  final List<Song> playlist;
-  final int currentIndex;
-  final ValueChanged<int> onSongTap;
-  final VoidCallback onClose;
-
   const QueueBottomSheet({
     required this.playlist,
     required this.currentIndex,
@@ -16,6 +8,10 @@ class QueueBottomSheet extends StatelessWidget {
     required this.onClose,
     super.key,
   });
+  final List<Song> playlist;
+  final int currentIndex;
+  final ValueChanged<int> onSongTap;
+  final VoidCallback onClose;
 
   @override
   Widget build(BuildContext context) {

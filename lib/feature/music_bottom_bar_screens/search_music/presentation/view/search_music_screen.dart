@@ -161,18 +161,17 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 }
 
-// ====================== SEARCH RESULT CARD (Same as before) ======================
+//! SEARCH RESULT CARD (Same as before)
 class SearchResultCard extends StatelessWidget {
-  final String title;
-  final String artist;
-  final VoidCallback onTap;
-
   const SearchResultCard({
     required this.title,
     required this.artist,
     required this.onTap,
     super.key,
   });
+  final String title;
+  final String artist;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -248,15 +247,14 @@ class SearchResultCard extends StatelessWidget {
 
 // ====================== FIXED SEARCH FIELD DELEGATE ======================
 class _SearchFieldDelegate extends SliverPersistentHeaderDelegate {
-  final TextEditingController searchController;
-  final void Function(String) onSearchChanged;
-  final ThemeData theme;
-
   _SearchFieldDelegate({
     required this.searchController,
     required this.onSearchChanged,
     required this.theme,
   });
+  final TextEditingController searchController;
+  final void Function(String) onSearchChanged;
+  final ThemeData theme;
 
   @override
   Widget build(
