@@ -1,4 +1,4 @@
-import 'package:music_beats/feature/music_bottom_bar_screens/home/data/models/track_model.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
 
 class HomeMusicItemModel {

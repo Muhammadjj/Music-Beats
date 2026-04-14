@@ -1,20 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import 'package:music_beats/core/network/export.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home/data/datasources/jiosaavn_remote_data_source.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home/data/repositories/home_repository_impl.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home/domain/usecases/get_daily_trending_usecase.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home/domain/usecases/get_top_charts_usecase.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home/domain/usecases/get_trending_playlists_usecase.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home/presentation/notifiers/home_notifier.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home/presentation/states/home_state.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/datasources/jiosaavn_remote_data_source.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/repositories/home_repository_impl.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/usecases/get_daily_trending_usecase.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/usecases/get_top_charts_usecase.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/usecases/get_trending_playlists_usecase.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/notifiers/home_notifier.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/states/home_state.dart';
 
 // =========== Data Source & Repository ===========
 /// Use ApiService from core/network instead of Dio directly
 final jioSaavnRemoteDataSourceProvider = Provider<JioSaavnRemoteDataSource>((
   ref,
 ) {
-  final apiService = ref.watch(apiServiceProvider);
+  // final apiService = ref.watch(apiServiceProvider);
   return JioSaavnRemoteDataSourceImpl();
 });
 

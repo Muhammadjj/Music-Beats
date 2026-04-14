@@ -1,4 +1,4 @@
-import 'package:music_beats/feature/music_bottom_bar_screens/home/domain/entities/playlist_entity.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/entities/playlist_entity.dart';
 
 class PlaylistModel extends PlaylistEntity {
   const PlaylistModel({

@@ -1,7 +1,7 @@
 import 'dart:developer' as developer;
 import 'dart:developer';
 
-import 'package:music_beats/feature/music_bottom_bar_screens/home/domain/entities/track_entity.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/entities/track_entity.dart';
 
 class TrackModel extends TrackEntity {
   const TrackModel({

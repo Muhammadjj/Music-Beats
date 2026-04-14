@@ -1,5 +1,5 @@
-import 'package:music_beats/feature/music_bottom_bar_screens/home/data/models/playlist_model.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home/data/models/track_model.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/playlist_model.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 
 /// Combined Home State - Manages all home screen data
 class HomeState {
