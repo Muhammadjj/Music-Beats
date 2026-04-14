@@ -1,4 +1,20 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Audio Playback Permissions -->
+    <!-- Required for streaming audio over the network -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    
+    <!-- Required to prevent device from sleeping during audio playback -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    
+    <!-- Required to read audio files from device storage (API 30+) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    
+    <!-- Fallback for devices below API 30 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    
+    <!-- Optional: Required if you want to modify/write audio files -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
     <application
         android:label="music_beats"
         android:name="${applicationName}"
