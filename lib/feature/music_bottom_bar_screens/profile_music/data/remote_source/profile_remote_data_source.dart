@@ -5,8 +5,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_request_model.dart';
 
 abstract class ProfileRemoteDataSource {
-  Future<SignUpRequestModel> getUserProfile(String uid);
-  Future<void> updateUserProfile(SignUpRequestModel profile);
+  Future<AuthSignUpRequestModel> getUserProfile(String uid);
+  Future<void> updateUserProfile(AuthSignUpRequestModel profile);
   Future<void> updateProfileImage(String uid, String imageUrl);
 }
 
@@ -20,7 +20,7 @@ class ProfileRemoteDataSourceImpl extends ProfileRemoteDataSource {
   final FirebaseAuth firebaseAuth;
 
   @override
-  Future<SignUpRequestModel> getUserProfile(String uid) async {
+  Future<AuthSignUpRequestModel> getUserProfile(String uid) async {
     try {
       final doc = await firebaseFirestore.collection('users').doc(uid).get();
 
@@ -29,7 +29,9 @@ class ProfileRemoteDataSourceImpl extends ProfileRemoteDataSource {
       }
 
       log('Profile loaded successfully for uid: $uid');
-      return SignUpRequestModel.fromJson(doc.data() as Map<String, dynamic>);
+      return AuthSignUpRequestModel.fromJson(
+        doc.data() as Map<String, dynamic>,
+      );
     } on FirebaseException catch (e) {
       throw Exception('Firebase error: ${e.message}');
     } catch (e) {
@@ -38,7 +40,7 @@ class ProfileRemoteDataSourceImpl extends ProfileRemoteDataSource {
   }
 
   @override
-  Future<void> updateUserProfile(SignUpRequestModel profile) async {
+  Future<void> updateUserProfile(AuthSignUpRequestModel profile) async {
     try {
       await firebaseFirestore
           .collection('users')

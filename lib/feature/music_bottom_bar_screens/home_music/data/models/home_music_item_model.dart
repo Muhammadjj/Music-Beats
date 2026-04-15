@@ -10,7 +10,7 @@ class HomeMusicItemModel {
     this.duration,
     this.artist,
   });
-  factory HomeMusicItemModel.fromTrackModel(TrackModel track) {
+  factory HomeMusicItemModel.fromTrackModel(HomeMusicTrackModel track) {
     return HomeMusicItemModel(
       id: track.id,
       title: track.title,
@@ -21,7 +21,7 @@ class HomeMusicItemModel {
     );
   }
 
-  factory HomeMusicItemModel.fromSongModel(Song song) {
+  factory HomeMusicItemModel.fromSongModel(MusicPlayerSongModel song) {
     return HomeMusicItemModel(
       id: song.id,
       title: song.title,

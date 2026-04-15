@@ -4,9 +4,11 @@ import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/mod
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 
 abstract class JioSaavnRemoteDataSource {
-  Future<List<PlaylistModel>> getTrendingPlaylists();
-  Future<List<TrackModel>> getTopCharts(int limit);
-  Future<List<TrackModel>> getDailyTrending();
+  Future<List<HomeMusicPlaylistModel>> getTrendingPlaylists();
+
+  Future<List<HomeMusicTrackModel>> getTopCharts(int limit);
+
+  Future<List<HomeMusicTrackModel>> getDailyTrending();
 }
 
 class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
@@ -20,7 +22,7 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
   late final JioSaavnClient _jiosaavn;
 
   @override
-  Future<List<PlaylistModel>> getTrendingPlaylists() async {
+  Future<List<HomeMusicPlaylistModel>> getTrendingPlaylists() async {
     try {
       developer.log(
         '🎵 Fetching trending playlists...',
@@ -28,7 +30,7 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
       );
 
       // For now, return empty list - focus on songs first
-      final playlists = <PlaylistModel>[];
+      final playlists = <HomeMusicPlaylistModel>[];
 
       developer.log(
         '📊 Playlists: Using empty list (focus on songs)',
@@ -46,7 +48,7 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
   }
 
   @override
-  Future<List<TrackModel>> getTopCharts(int limit) async {
+  Future<List<HomeMusicTrackModel>> getTopCharts(int limit) async {
     try {
       developer.log(
         '🎵 Fetching top charts (limit: $limit)...',
@@ -56,7 +58,7 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
       // Search for bollywood songs
       final searchResponse = await _jiosaavn.search.songs('bollywood');
 
-      final tracks = <TrackModel>[];
+      final tracks = <HomeMusicTrackModel>[];
 
       // Extract search results (SearchSongResponse list)
       final searchResults = (searchResponse.results) as List;
@@ -152,7 +154,7 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
   }
 
   @override
-  Future<List<TrackModel>> getDailyTrending() async {
+  Future<List<HomeMusicTrackModel>> getDailyTrending() async {
     try {
       developer.log(
         '🎵 Fetching daily trending...',
@@ -162,7 +164,7 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
       // Search for trending songs
       final searchResponse = await _jiosaavn.search.songs('trending');
 
-      final tracks = <TrackModel>[];
+      final tracks = <HomeMusicTrackModel>[];
 
       // Extract search results (SearchSongResponse list)
       final searchResults = (searchResponse.results) as List;
@@ -257,8 +259,8 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
     }
   }
 
-  // Helper: Convert SongResponse to TrackModel (from full song details)
-  TrackModel? _songResponseToTrack(SongResponse song) {
+  // Helper: Convert SongResponse to HomeMusicTrackModel (from full song details)
+  HomeMusicTrackModel? _songResponseToTrack(SongResponse song) {
     try {
       // Extract image URL from DownloadLink list
       var imageUrl = '';
@@ -292,7 +294,7 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
         duration = 180;
       }
 
-      return TrackModel(
+      return HomeMusicTrackModel(
         id: song.id,
         title: song.name ?? 'Unknown Song',
         artist: song.primaryArtists.isEmpty

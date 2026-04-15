@@ -4,13 +4,13 @@ import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/mod
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/repositories/home_repository_impl.dart';
 
 class GetTrendingPlaylistsUseCase
-    extends UseCaseWithOutParams<List<PlaylistModel>> {
+    extends UseCaseWithOutParams<List<HomeMusicPlaylistModel>> {
   const GetTrendingPlaylistsUseCase({required HomeRepository repository})
     : _repository = repository;
   final HomeRepository _repository;
 
   @override
-  ResultFuture<List<PlaylistModel>> call() {
+  ResultFuture<List<HomeMusicPlaylistModel>> call() {
     return _repository.getTrendingPlaylists();
   }
 }

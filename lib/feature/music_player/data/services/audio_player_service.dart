@@ -2,6 +2,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
 
 /// Generic Audio Player Service using just_audio
+/// Location: lib/feature/music_player/data/services/
 /// This service can be used anywhere in the app for audio playback
 class AudioPlayerService {
   AudioPlayerService() {
@@ -13,7 +14,8 @@ class AudioPlayerService {
   AudioPlayer get audioPlayer => _audioPlayer;
 
   /// Load a song and prepare for playback
-  Future<void> loadSong(Song song) async {
+  /// Parameter: song from lib/feature/music_player/domain/models/song_model.dart
+  Future<void> loadSong(MusicPlayerSongModel song) async {
     try {
       // Set speed before loading
       await _audioPlayer.setSpeed(1.0);

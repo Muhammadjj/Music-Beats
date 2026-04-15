@@ -12,7 +12,7 @@ class LoginRepositoryImpl extends LoginRepository {
   final LoginRemoteDataSource remoteDataSource;
 
   @override
-  ResultFuture<User> login(LoginRequestModel loginRequest) async {
+  ResultFuture<User> login(AuthLoginRequestModel loginRequest) async {
     try {
       final user = await remoteDataSource.login(loginRequest);
       return right(user);
@@ -28,7 +28,7 @@ class LoginRepositoryImpl extends LoginRepository {
   }
 
   @override
-  ResultFuture<SignUpRequestModel> googleSignIn() async {
+  ResultFuture<AuthSignUpRequestModel> googleSignIn() async {
     try {
       final googleAuthData = await remoteDataSource.googleSignIn();
       return right(googleAuthData);

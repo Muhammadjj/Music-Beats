@@ -226,7 +226,8 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
   }
 
   /// Share the current song
-  Future<void> _shareSong(Song song) async {
+  /// Parameter: song from lib/feature/music_player/domain/models/song_model.dart
+  Future<void> _shareSong(MusicPlayerSongModel song) async {
     try {
       final message =
           'Check out "${song.title}" by ${song.artist} on Music Beats! 🎵';

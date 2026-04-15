@@ -15,19 +15,19 @@ class ProfileLoading extends ProfileState {
 class ProfileLoaded extends ProfileState {
   const ProfileLoaded(this.profile);
 
-  final SignUpRequestModel profile;
+  final AuthSignUpRequestModel profile;
 }
 
 class ProfileUpdating extends ProfileState {
   const ProfileUpdating(this.profile);
 
-  final SignUpRequestModel profile;
+  final AuthSignUpRequestModel profile;
 }
 
 class ProfileUpdated extends ProfileState {
   const ProfileUpdated(this.profile);
 
-  final SignUpRequestModel profile;
+  final AuthSignUpRequestModel profile;
 }
 
 class ProfileError extends ProfileState {

@@ -1,5 +1,5 @@
-class Song {
-  const Song({
+class MusicPlayerSongModel {
+  const MusicPlayerSongModel({
     required this.id,
     required this.title,
     required this.artist,
@@ -22,7 +22,7 @@ class Song {
   final DateTime dateAdded;
   final int playCount;
 
-  Song copyWith({
+  MusicPlayerSongModel copyWith({
     String? id,
     String? title,
     String? artist,
@@ -34,7 +34,7 @@ class Song {
     DateTime? dateAdded,
     int? playCount,
   }) {
-    return Song(
+    return MusicPlayerSongModel(
       id: id ?? this.id,
       title: title ?? this.title,
       artist: artist ?? this.artist,

@@ -6,9 +6,9 @@ import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/mod
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 
 abstract class HomeRepository {
-  ResultFuture<List<PlaylistModel>> getTrendingPlaylists();
-  ResultFuture<List<TrackModel>> getTopCharts(int limit);
-  ResultFuture<List<TrackModel>> getDailyTrending();
+  ResultFuture<List<HomeMusicPlaylistModel>> getTrendingPlaylists();
+  ResultFuture<List<HomeMusicTrackModel>> getTopCharts(int limit);
+  ResultFuture<List<HomeMusicTrackModel>> getDailyTrending();
 }
 
 class HomeRepositoryImpl implements HomeRepository {
@@ -17,7 +17,7 @@ class HomeRepositoryImpl implements HomeRepository {
   HomeRepositoryImpl({required this.remoteDataSource});
 
   @override
-  ResultFuture<List<PlaylistModel>> getTrendingPlaylists() async {
+  ResultFuture<List<HomeMusicPlaylistModel>> getTrendingPlaylists() async {
     try {
       final result = await remoteDataSource.getTrendingPlaylists();
       return Right(result);
@@ -32,7 +32,7 @@ class HomeRepositoryImpl implements HomeRepository {
   }
 
   @override
-  ResultFuture<List<TrackModel>> getTopCharts(int limit) async {
+  ResultFuture<List<HomeMusicTrackModel>> getTopCharts(int limit) async {
     try {
       final result = await remoteDataSource.getTopCharts(limit);
       return Right(result);
@@ -47,7 +47,7 @@ class HomeRepositoryImpl implements HomeRepository {
   }
 
   @override
-  ResultFuture<List<TrackModel>> getDailyTrending() async {
+  ResultFuture<List<HomeMusicTrackModel>> getDailyTrending() async {
     try {
       final result = await remoteDataSource.getDailyTrending();
       return Right(result);

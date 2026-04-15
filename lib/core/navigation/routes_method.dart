@@ -147,7 +147,7 @@ final GoRouter appRouter = GoRouter(
                   path: 'editProfile',
                   name: AppRoute.editProfile,
                   builder: (context, state) {
-                    final profile = state.extra as SignUpRequestModel?;
+                    final profile = state.extra as AuthSignUpRequestModel?;
                     if (profile == null) {
                       return Scaffold(
                         appBar: AppBar(title: const Text('Error')),

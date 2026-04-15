@@ -4,9 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_request_model.dart';
 
-/// Profile info card showing email, phone, and member since
 class ProfileInfoCard extends StatelessWidget {
-  final SignUpRequestModel profile;
+  final AuthSignUpRequestModel profile;
 
   const ProfileInfoCard({
     required this.profile,

@@ -1,20 +1,7 @@
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/playlist_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 
-/// Combined Home State - Manages all home screen data
 class HomeState {
-  final bool isLoadingPlaylists;
-  final bool isLoadingTopCharts;
-  final bool isLoadingDailyTrending;
-
-  final List<PlaylistModel>? playlists;
-  final List<TrackModel>? topCharts;
-  final List<TrackModel>? dailyTrending;
-
-  final String? playlistsError;
-  final String? topChartsError;
-  final String? dailyTrendingError;
-
   const HomeState({
     this.isLoadingPlaylists = false,
     this.isLoadingTopCharts = false,
@@ -26,6 +13,17 @@ class HomeState {
     this.topChartsError,
     this.dailyTrendingError,
   });
+  final bool isLoadingPlaylists;
+  final bool isLoadingTopCharts;
+  final bool isLoadingDailyTrending;
+
+  final List<HomeMusicPlaylistModel>? playlists;
+  final List<HomeMusicTrackModel>? topCharts;
+  final List<HomeMusicTrackModel>? dailyTrending;
+
+  final String? playlistsError;
+  final String? topChartsError;
+  final String? dailyTrendingError;
 
   /// Initial state
   static const HomeState initial = HomeState();
@@ -35,9 +33,9 @@ class HomeState {
     bool? isLoadingPlaylists,
     bool? isLoadingTopCharts,
     bool? isLoadingDailyTrending,
-    List<PlaylistModel>? playlists,
-    List<TrackModel>? topCharts,
-    List<TrackModel>? dailyTrending,
+    List<HomeMusicPlaylistModel>? playlists,
+    List<HomeMusicTrackModel>? topCharts,
+    List<HomeMusicTrackModel>? dailyTrending,
     String? playlistsError,
     String? topChartsError,
     String? dailyTrendingError,

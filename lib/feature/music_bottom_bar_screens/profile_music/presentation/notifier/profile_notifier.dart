@@ -28,7 +28,7 @@ class ProfileNotifier extends Notifier<ProfileState> {
   }
 
   ///! Update user profile in Firebase
-  Future<void> updateProfile(SignUpRequestModel profile) async {
+  Future<void> updateProfile(AuthSignUpRequestModel profile) async {
     state = ProfileUpdating(profile);
 
     final updateUserProfile = ref.read(updateUserProfileUseCaseProvider);

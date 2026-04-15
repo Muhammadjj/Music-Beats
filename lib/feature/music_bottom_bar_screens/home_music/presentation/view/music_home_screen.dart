@@ -25,7 +25,7 @@ class HomeScreenMusicBeats extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
-  late List<Song> _playlistSongs = [];
+  late List<MusicPlayerSongModel> _playlistSongs = [];
   int _currentPlaylistSongIndex = 0;
   late CarouselController _carouselController;
 
@@ -33,7 +33,7 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
   void initState() {
     super.initState();
     _carouselController = CarouselController();
-    // Fetch data on widget initialization
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializeData();
     });
@@ -47,11 +47,11 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
 
   void _initializeData() {
     final notifier = ref.read(homeNotifierProvider.notifier);
-    // Fetch all data simultaneously
+
     notifier.fetchAllData();
   }
 
-  void _onPlaylistPlayTap(int index, List<TrackModel> tracks) {
+  void _onPlaylistPlayTap(int index, List<HomeMusicTrackModel> tracks) {
     if (index < tracks.length) {
       final songs = tracks.map((track) => track.toSong()).toList();
       setState(() {
@@ -59,7 +59,7 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
         _currentPlaylistSongIndex = index;
       });
 
-      // Initialize music player
+      //! Initialize music player
       final musicPlayerNotifier = ref.read(musicPlayerProvider.notifier);
       musicPlayerNotifier.initializeWithPlaylist(songs, songs[index]);
     }
@@ -69,9 +69,8 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
     final homeState = ref.read(homeNotifierProvider);
     final topCharts = homeState.topCharts;
     if (topCharts != null && index < topCharts.length) {
-      // Convert topCharts[index] to Song
       final track = topCharts[index];
-      final song = Song(
+      final song = MusicPlayerSongModel(
         id: track.id,
         title: track.title,
         artist: track.artist,
@@ -87,7 +86,7 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
         _currentPlaylistSongIndex = 0;
       });
 
-      // Initialize music player
+      //! Initialize music player
       final musicPlayerNotifier = ref.read(musicPlayerProvider.notifier);
       musicPlayerNotifier.initializeWithPlaylist([song], song);
     }
@@ -95,7 +94,7 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
 
   @override
   Widget build(BuildContext context) {
-    // Watch single combined state notifier
+    //! Watch single combined state notifier
     final homeState = ref.watch(homeNotifierProvider);
 
     return Scaffold(
@@ -241,10 +240,8 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
               padding: EdgeInsets.only(right: 12.w),
               child: GestureDetector(
                 onTap: () {
-                  // For playlists, just show the playlist in miniplayer
-                  // Playlists don't have tracks directly, so we'll create sample songs
                   final sampleSongs = [
-                    Song(
+                    MusicPlayerSongModel(
                       id: playlist.id,
                       title: playlist.title,
                       artist: playlist.subtitle,
@@ -354,7 +351,7 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
       );
     }
 
-    // Convert TrackModel to HomeMusicItemModel
+    //! Convert TrackModel to HomeMusicItemModel
     final carouselItems = topCharts
         .map(
           (track) => HomeMusicItemModel(
@@ -392,7 +389,7 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
     );
   }
 
-  /// Navigate to music player and play carousel songs with API data
+  ///! Navigate to music player and play carousel songs with API data
   void _onCarouselPlayTap(int index, BuildContext context) {
     final homeState = ref.read(homeNotifierProvider);
     final topCharts = homeState.topCharts;

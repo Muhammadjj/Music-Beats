@@ -10,8 +10,8 @@ import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_reque
 
 // ignore: one_member_abstracts
 abstract class LoginRemoteDataSource {
-  Future<User> login(LoginRequestModel loginRequest);
-  Future<SignUpRequestModel> googleSignIn();
+  Future<User> login(AuthLoginRequestModel loginRequest);
+  Future<AuthSignUpRequestModel> googleSignIn();
 }
 
 class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
@@ -23,7 +23,7 @@ class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
   final FirebaseFirestore firebaseFirestore;
   // ! Login method implementation
   @override
-  Future<User> login(LoginRequestModel loginRequest) async {
+  Future<User> login(AuthLoginRequestModel loginRequest) async {
     try {
       //* Sign in user with Firebase Authentication
       final userCredential = await firebaseAuth.signInWithEmailAndPassword(
@@ -47,7 +47,7 @@ class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
 
   // ! Google Sign-In method implementation
   @override
-  Future<SignUpRequestModel> googleSignIn() async {
+  Future<AuthSignUpRequestModel> googleSignIn() async {
     try {
       // Initialize Google Sign-In
       final googleSignIn = GoogleSignIn.instance;
@@ -91,8 +91,8 @@ class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
       log('✅ Google Sign-In successful: ${user.uid}');
       log('📋 User Data - Name: $name, Email: $email, Photo: $photoUrl');
 
-      // Create SignUpRequestModel with extracted data
-      final signUpModel = SignUpRequestModel(
+      // Create AuthSignUpRequestModel with extracted data
+      final signUpModel = AuthSignUpRequestModel(
         name: name,
         email: email,
         imageUrl: photoUrl,
@@ -116,7 +116,7 @@ class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
   //! Helper method to save user data to Firestore
   Future<void> _saveUserToFirestore(
     String uid,
-    SignUpRequestModel signUpModel,
+    AuthSignUpRequestModel signUpModel,
   ) async {
     try {
       await firebaseFirestore.collection('users').doc(uid).set(

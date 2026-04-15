@@ -15,7 +15,7 @@ class EditProfileScreen extends ConsumerStatefulWidget {
     required this.profile,
     super.key,
   });
-  final SignUpRequestModel profile;
+  final AuthSignUpRequestModel profile;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() =>

@@ -9,13 +9,13 @@ class GetTopChartsParams {
 }
 
 class GetTopChartsUseCase
-    extends UseCaseWithParams<List<TrackModel>, GetTopChartsParams> {
+    extends UseCaseWithParams<List<HomeMusicTrackModel>, GetTopChartsParams> {
   const GetTopChartsUseCase({required HomeRepository repository})
     : _repository = repository;
   final HomeRepository _repository;
 
   @override
-  ResultFuture<List<TrackModel>> call(GetTopChartsParams params) {
+  ResultFuture<List<HomeMusicTrackModel>> call(GetTopChartsParams params) {
     return _repository.getTopCharts(params.limit);
   }
 }

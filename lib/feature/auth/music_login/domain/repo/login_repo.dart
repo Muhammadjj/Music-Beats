@@ -4,6 +4,6 @@ import 'package:music_beats/feature/auth/music_login/data/models/login_request_m
 import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_request_model.dart';
 
 abstract class LoginRepository {
-  ResultFuture<User> login(LoginRequestModel loginRequest);
-  ResultFuture<SignUpRequestModel> googleSignIn();
+  ResultFuture<User> login(AuthLoginRequestModel loginRequest);
+  ResultFuture<AuthSignUpRequestModel> googleSignIn();
 }

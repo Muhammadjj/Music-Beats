@@ -11,7 +11,7 @@ class SignUpRepositoryImpl extends SignUpRepository {
   final SignUpRemoteDataSource remoteDataSource;
 
   @override
-  ResultFuture<User> signUp(SignUpRequestModel signUpRequest) async {
+  ResultFuture<User> signUp(AuthSignUpRequestModel signUpRequest) async {
     try {
       final user = await remoteDataSource.signUp(signUpRequest);
       return right(user);

@@ -2,8 +2,8 @@ import 'dart:developer' as developer;
 
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/entities/track_entity.dart';
 
-class TrackModel extends TrackEntity {
-  const TrackModel({
+class HomeMusicTrackModel extends TrackEntity {
+  const HomeMusicTrackModel({
     required super.id,
     required super.title,
     required super.artist,
@@ -14,21 +14,18 @@ class TrackModel extends TrackEntity {
     required super.downloadUrl,
   });
 
-  factory TrackModel.fromJson(Map<String, dynamic> json) {
+  factory HomeMusicTrackModel.fromJson(Map<String, dynamic> json) {
     final data = (json['details'] is Map<String, dynamic>)
         ? json['details'] as Map<String, dynamic>
         : json;
 
-    // DEBUG: Print first track's full structure
     if (json.toString().contains('song')) {
-      // This means we got the first track
       developer.log(
         '🔍 RAW API DATA: $json',
         name: 'DEBUG-Raw-API',
       );
     }
 
-    // Extract download URL from API response
     final downloadUrl = _extractDownloadUrl(data);
     final title = _safeString(data['song'] ?? data['title'] ?? 'Unknown');
 
@@ -37,7 +34,7 @@ class TrackModel extends TrackEntity {
       name: 'Track-Model',
     );
 
-    return TrackModel(
+    return HomeMusicTrackModel(
       id: _safeString(data['id']),
       title: title,
       artist: _safeString(
@@ -67,7 +64,7 @@ class TrackModel extends TrackEntity {
     return url.split('?').first;
   }
 
-  /// Extract download URL from various possible fields in API response
+  ///! Extract download URL from various possible fields in API response
   static String _extractDownloadUrl(Map<String, dynamic> data) {
     // 1. Try direct 'url' field (most common)
     if (data['url'] is String && (data['url'] as String).isNotEmpty) {
@@ -78,7 +75,7 @@ class TrackModel extends TrackEntity {
       }
     }
 
-    // 2. Try quality-specific URLs (320kbps is best quality)
+    //! 2. Try quality-specific URLs (320kbps is best quality)
     final qualityFields = [
       '320kbps',
       '192kbps',
@@ -97,7 +94,7 @@ class TrackModel extends TrackEntity {
       }
     }
 
-    // 3. Try other URL field names
+    //! 3. Try other URL field names
     final urlFields = [
       'downloadUrl',
       'song_url',
@@ -177,7 +174,7 @@ class TrackModel extends TrackEntity {
       name: 'URL-Extract-AllKeys',
     );
 
-    // 5b. Raw scan - look for ANY value that looks like a URL
+    //! 5b. Raw scan - look for ANY value that looks like a URL
     developer.log(
       '⚠️ Starting raw scan for URLs in all values...',
       name: 'URL-Extract',
@@ -193,7 +190,7 @@ class TrackModel extends TrackEntity {
       }
     }
 
-    // 6. Fallback demo URL for testing
+    //! 6. Fallback demo URL for testing
     developer.log(
       '⚠️ Using FALLBACK URL (means API response missing music URLs)',
       name: 'URL-Extract',
@@ -214,8 +211,7 @@ class TrackModel extends TrackEntity {
     };
   }
 
-  /// !Create a copy of this track with some fields replaced
-  TrackModel copyWith({
+  HomeMusicTrackModel copyWith({
     String? id,
     String? title,
     String? artist,
@@ -225,7 +221,7 @@ class TrackModel extends TrackEntity {
     String? songId,
     String? downloadUrl,
   }) {
-    return TrackModel(
+    return HomeMusicTrackModel(
       id: id ?? this.id,
       title: title ?? this.title,
       artist: artist ?? this.artist,
@@ -249,7 +245,7 @@ class TrackModel extends TrackEntity {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is TrackModel &&
+      other is HomeMusicTrackModel &&
           runtimeType == other.runtimeType &&
           id == other.id &&
           songId == other.songId;
