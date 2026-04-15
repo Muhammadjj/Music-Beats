@@ -36,7 +36,7 @@ class LoginNotifier extends Notifier<LoginState> {
     required String email,
     required String password,
   }) async {
-    state = LoginLoading(actionType: 'email');
+    state = LoginLoading();
 
     try {
       final useCase = ref.watch(loginUseCaseProvider);

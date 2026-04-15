@@ -20,7 +20,7 @@ class AuthSignUpRequestModel {
 
   ///! Create model from Firestore document
   factory AuthSignUpRequestModel.fromJson(Map<String, dynamic> json) {
-    Timestamp? _parseTimestamp(dynamic value) {
+    Timestamp? parseTimestamp(dynamic value) {
       if (value == null) return null;
       if (value is Timestamp) return value;
       if (value is String) {
@@ -46,8 +46,8 @@ class AuthSignUpRequestModel {
       favoriteArtist: json['favoriteArtist'] as String? ?? '',
       totalSongsLiked: json['totalSongsLiked'] as int? ?? 0,
       isPrivateProfile: json['isPrivateProfile'] as bool? ?? false,
-      createdAt: _parseTimestamp(json['createdAt']),
-      updatedAt: _parseTimestamp(json['updatedAt']),
+      createdAt: parseTimestamp(json['createdAt']),
+      updatedAt: parseTimestamp(json['updatedAt']),
     );
   }
 
@@ -83,7 +83,6 @@ class AuthSignUpRequestModel {
     };
   }
 
-  /// Create a copy with modified fields
   AuthSignUpRequestModel copyWith({
     String? uid,
     String? name,

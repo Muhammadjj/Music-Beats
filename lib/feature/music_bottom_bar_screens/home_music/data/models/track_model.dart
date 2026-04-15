@@ -157,11 +157,11 @@ class HomeMusicTrackModel extends TrackEntity {
     final relevantKeys = data.keys
         .where(
           (k) =>
-              k.toString().toLowerCase().contains('url') ||
-              k.toString().toLowerCase().contains('link') ||
-              k.toString().toLowerCase().contains('download') ||
-              k.toString().toLowerCase().contains('320') ||
-              k.toString().toLowerCase().contains('128'),
+              k.toLowerCase().contains('url') ||
+              k.toLowerCase().contains('link') ||
+              k.toLowerCase().contains('download') ||
+              k.toLowerCase().contains('320') ||
+              k.toLowerCase().contains('128'),
         )
         .toList();
 
