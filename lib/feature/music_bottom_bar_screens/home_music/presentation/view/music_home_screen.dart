@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:miniplayer/miniplayer.dart';
-import 'package:music_beats/core/common/common.dart';
 import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/home_music_item_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
@@ -15,6 +14,7 @@ import 'package:music_beats/feature/music_player/domain/models/player_state_mode
 import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
 import 'package:music_beats/feature/music_player/presentation/providers/audio_service_provider.dart';
 import 'package:music_beats/feature/music_player/presentation/providers/music_player_provider.dart';
+import 'package:music_beats/feature/music_player/presentation/view/music_player_screen.dart';
 
 class HomeScreenMusicBeats extends ConsumerStatefulWidget {
   const HomeScreenMusicBeats({super.key});
@@ -190,11 +190,11 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
           if (_playlistSongs.isNotEmpty)
             Miniplayer(
               minHeight: 70.h,
-              maxHeight: 450.h,
+              maxHeight: MediaQuery.sizeOf(context).height,
               builder: (height, percentage) {
                 if (percentage > 0.2) {
-                  // Full screen view
-                  return _buildFullScreenPlayer(context, homeState);
+                  // Full screen view - Use MusicPlayerScreen
+                  return const MusicPlayerScreen();
                 } else {
                   // Collapsed view
                   return _buildCollapsedMiniPlayer(context);
@@ -717,212 +717,35 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
       ),
     );
   }
+}
 
-  Widget _buildFullScreenPlayer(BuildContext context, HomeState homeState) {
-    if (_playlistSongs.isEmpty ||
-        _currentPlaylistSongIndex >= _playlistSongs.length) {
-      return const SizedBox.shrink();
-    }
-
-    final currentSong = _playlistSongs[_currentPlaylistSongIndex];
-    final playerState = ref.watch(musicPlayerProvider);
-    final isPlaying = playerState.playbackState == PlaybackState.playing;
-
-    return SafeArea(
-      child: Column(
-        children: [
-          Padding(
-            padding: EdgeInsets.all(16.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Now Playing',
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // Album Art
-                  Padding(
-                    padding: EdgeInsets.all(32.w),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16.r),
-                      child: Image.network(
-                        currentSong.albumArtUrl,
-                        width: 280.w,
-                        height: 280.h,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 32.h),
-                  // Song Info
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Column(
-                      children: [
-                        Text(
-                          currentSong.title,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 20.sp,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(height: 8.h),
-                        Text(
-                          currentSong.artist,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: 40.h),
-                  // Progress Bar
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: Column(
-                      children: [
-                        Slider(
-                          min: 0,
-                          max: currentSong.duration.inSeconds.toDouble(),
-                          value: playerState.currentPosition.inSeconds
-                              .toDouble(),
-                          onChanged: (value) async {
-                            await ref
-                                .read(audioPlayerServiceProvider)
-                                .seek(Duration(seconds: value.toInt()));
-                          },
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 8.w),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                _formatDuration(playerState.currentPosition),
-                                style: TextStyle(fontSize: 12.sp),
-                              ),
-                              Text(
-                                _formatDuration(currentSong.duration),
-                                style: TextStyle(fontSize: 12.sp),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(height: 32.h),
-                        // Playback Controls
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            IconButton(
-                              icon: Icon(
-                                LucideIcons.skipBack,
-                                size: 28.sp,
-                              ),
-                              onPressed: () {
-                                ref
-                                    .read(musicPlayerProvider.notifier)
-                                    .playPrevious();
-                              },
-                            ),
-                            Container(
-                              decoration: const BoxDecoration(
-                                color: Colors.blue,
-                                shape: BoxShape.circle,
-                              ),
-                              child: IconButton(
-                                icon: Icon(
-                                  isPlaying
-                                      ? LucideIcons.pause
-                                      : LucideIcons.play,
-                                  size: 28.sp,
-                                  color: Colors.white,
-                                ),
-                                onPressed: () async {
-                                  if (isPlaying) {
-                                    await ref
-                                        .read(audioPlayerServiceProvider)
-                                        .pause();
-                                  } else {
-                                    await ref
-                                        .read(audioPlayerServiceProvider)
-                                        .play();
-                                  }
-                                },
-                              ),
-                            ),
-                            IconButton(
-                              icon: Icon(
-                                LucideIcons.skipForward,
-                                size: 28.sp,
-                              ),
-                              onPressed: () {
-                                ref
-                                    .read(musicPlayerProvider.notifier)
-                                    .playNext();
-                              },
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 40.h),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildErrorWidget({
-    required String error,
-    required void Function() onRetry,
-  }) {
-    return Padding(
-      padding: EdgeInsets.all(24.w),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(LucideIcons.alertCircle, size: 48.sp, color: Colors.red),
-          SizedBox(height: 16.h),
-          Text('Error', style: Theme.of(context).textTheme.headlineSmall),
-          SizedBox(height: 8.h),
-          Text(
-            error,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12.sp, color: Colors.grey),
-          ),
-          SizedBox(height: 24.h),
-          ElevatedButton.icon(
-            icon: Icon(LucideIcons.refreshCw),
-            label: const Text('Retry'),
-            onPressed: onRetry,
-          ),
-        ],
-      ),
-    );
-  }
-
-  String _formatDuration(Duration duration) {
-    final minutes = duration.inMinutes;
-    final seconds = duration.inSeconds % 60;
-    return '$minutes:${seconds.toString().padLeft(2, '0')}';
-  }
+Widget _buildErrorWidget({
+  required String error,
+  required void Function() onRetry,
+}) {
+  return Padding(
+    padding: EdgeInsets.all(24.w),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(LucideIcons.alertCircle, size: 48.sp, color: Colors.red),
+        SizedBox(height: 16.h),
+        Text(
+          'Error',
+        ),
+        SizedBox(height: 8.h),
+        Text(
+          error,
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 12.sp, color: Colors.grey),
+        ),
+        SizedBox(height: 24.h),
+        ElevatedButton.icon(
+          icon: Icon(LucideIcons.refreshCw),
+          label: const Text('Retry'),
+          onPressed: onRetry,
+        ),
+      ],
+    ),
+  );
 }

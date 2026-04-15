@@ -69,6 +69,8 @@ dependencies:
   miniplayer: ^1.0.1
 # ! Using JioSaavn package for decrypted song URLs
   jiosaavn: ^0.1.1
+# ! Using Share Plus for sharing functionality
+  share_plus: ^10.0.0
 
 
 dev_dependencies:

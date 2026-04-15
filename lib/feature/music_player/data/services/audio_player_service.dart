@@ -4,11 +4,10 @@ import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
 /// Generic Audio Player Service using just_audio
 /// This service can be used anywhere in the app for audio playback
 class AudioPlayerService {
-  late final AudioPlayer _audioPlayer;
-
   AudioPlayerService() {
     _audioPlayer = AudioPlayer();
   }
+  late final AudioPlayer _audioPlayer;
 
   /// Get the underlying AudioPlayer instance
   AudioPlayer get audioPlayer => _audioPlayer;

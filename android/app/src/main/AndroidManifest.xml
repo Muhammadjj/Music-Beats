@@ -14,6 +14,9 @@
     
     <!-- Optional: Required if you want to modify/write audio files -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    
+    <!-- Required for sharing functionality to query available apps -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 
     <application
         android:label="music_beats"

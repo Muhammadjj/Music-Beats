@@ -59,7 +59,7 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
       final tracks = <TrackModel>[];
 
       // Extract search results (SearchSongResponse list)
-      final searchResults = (searchResponse.results ?? []) as List;
+      final searchResults = (searchResponse.results) as List;
 
       if (searchResults.isEmpty) {
         developer.log(
@@ -165,7 +165,7 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
       final tracks = <TrackModel>[];
 
       // Extract search results (SearchSongResponse list)
-      final searchResults = (searchResponse.results ?? []) as List;
+      final searchResults = (searchResponse.results) as List;
 
       if (searchResults.isEmpty) {
         developer.log(
@@ -261,7 +261,7 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
   TrackModel? _songResponseToTrack(SongResponse song) {
     try {
       // Extract image URL from DownloadLink list
-      String imageUrl = '';
+      var imageUrl = '';
       if (song.image != null && song.image!.isNotEmpty) {
         // Try to get the highest quality image
         final image = song.image!.isNotEmpty ? song.image!.last : null;
@@ -269,11 +269,11 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
       }
 
       // Extract download URL from DownloadLink list
-      String mediaUrl = '';
+      var mediaUrl = '';
       if (song.downloadUrl != null && song.downloadUrl!.isNotEmpty) {
         // Get the first/highest quality download link
         final download = song.downloadUrl!.first;
-        mediaUrl = download.link ?? '';
+        mediaUrl = download.link;
       }
 
       // If no media URL, skip this song
@@ -285,7 +285,7 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
         return null;
       }
 
-      int duration = 0;
+      var duration = 0;
       try {
         duration = int.tryParse(song.duration) ?? 180;
       } catch (e) {
