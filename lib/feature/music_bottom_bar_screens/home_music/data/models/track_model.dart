@@ -29,11 +29,6 @@ class HomeMusicTrackModel extends TrackEntity {
     final downloadUrl = _extractDownloadUrl(data);
     final title = _safeString(data['song'] ?? data['title'] ?? 'Unknown');
 
-    developer.log(
-      '🎵 Track Created: "$title" | URL: ${downloadUrl.isEmpty ? '❌ EMPTY!' : '✅ ${downloadUrl.substring(0, downloadUrl.length < 50 ? downloadUrl.length : 50)}...'}',
-      name: 'Track-Model',
-    );
-
     return HomeMusicTrackModel(
       id: _safeString(data['id']),
       title: title,

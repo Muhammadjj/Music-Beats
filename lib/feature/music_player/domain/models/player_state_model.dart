@@ -1,4 +1,4 @@
-import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
+import 'package:music_beats/feature/music_player/domain/models/music_player_song_model.dart';
 
 enum PlaybackState { idle, loading, playing, paused, stopped, error }
 
@@ -6,6 +6,7 @@ enum PlayerRepeatMode { off, one, all }
 
 enum ShuffleMode { off, all }
 
+// ! Music Player State Model
 class MusicPlayerState {
   const MusicPlayerState({
     required this.playbackState,

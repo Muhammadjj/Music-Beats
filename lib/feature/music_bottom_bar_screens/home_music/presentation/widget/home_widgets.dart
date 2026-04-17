@@ -6,10 +6,10 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/home_providers.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/notifiers/home_state.dart';
+import 'package:music_beats/core/service/audio_player_provider/audio_service_provider.dart';
+import 'package:music_beats/feature/music_player/domain/models/music_player_song_model.dart';
 import 'package:music_beats/feature/music_player/domain/models/player_state_model.dart';
-import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
-import 'package:music_beats/feature/music_player/presentation/providers/audio_service_provider.dart';
-import 'package:music_beats/feature/music_player/presentation/providers/music_player_provider.dart';
+import 'package:music_beats/feature/music_player/domain/music_player_provider.dart';
 
 //! ==================== TOP CHARTS CAROUSEL (ALBUMS) ====================
 class TopChartsCarouselWidget extends ConsumerWidget {

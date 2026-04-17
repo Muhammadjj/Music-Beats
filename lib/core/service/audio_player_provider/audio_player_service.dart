@@ -1,32 +1,28 @@
-import 'package:just_audio/just_audio.dart';
-import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
+// ignore_for_file: only_throw_errors
 
-/// Generic Audio Player Service using just_audio
-/// Location: lib/feature/music_player/data/services/
-/// This service can be used anywhere in the app for audio playback
+import 'package:just_audio/just_audio.dart';
+import 'package:music_beats/core/network/export.dart';
+import 'package:music_beats/feature/music_player/domain/models/music_player_song_model.dart';
+
 class AudioPlayerService {
   AudioPlayerService() {
     _audioPlayer = AudioPlayer();
   }
   late final AudioPlayer _audioPlayer;
 
-  /// Get the underlying AudioPlayer instance
   AudioPlayer get audioPlayer => _audioPlayer;
 
   /// Load a song and prepare for playback
-  /// Parameter: song from lib/feature/music_player/domain/models/song_model.dart
   Future<void> loadSong(MusicPlayerSongModel song) async {
     try {
-      // Set speed before loading
-      await _audioPlayer.setSpeed(1.0);
+      await _audioPlayer.setSpeed(1);
 
-      // Load the song URL
       await _audioPlayer.setAudioSource(
         AudioSource.uri(Uri.parse(song.songUrl)),
         initialPosition: Duration.zero,
       );
     } catch (e) {
-      throw Exception('Failed to load song: ${song.title}. Error: $e');
+      throw ErrorHandler.handle(e).failure!;
     }
   }
 
@@ -35,7 +31,7 @@ class AudioPlayerService {
     try {
       await _audioPlayer.play();
     } catch (e) {
-      throw Exception('Failed to play audio: $e');
+      throw ErrorHandler.handle(e).failure!;
     }
   }
 
@@ -44,7 +40,7 @@ class AudioPlayerService {
     try {
       await _audioPlayer.pause();
     } catch (e) {
-      throw Exception('Failed to pause audio: $e');
+      throw ErrorHandler.handle(e).failure!;
     }
   }
 
@@ -53,7 +49,7 @@ class AudioPlayerService {
     try {
       await _audioPlayer.stop();
     } catch (e) {
-      throw Exception('Failed to stop audio: $e');
+      throw ErrorHandler.handle(e).failure!;
     }
   }
 
@@ -62,7 +58,7 @@ class AudioPlayerService {
     try {
       await _audioPlayer.seek(position);
     } catch (e) {
-      throw Exception('Failed to seek: $e');
+      throw ErrorHandler.handle(e).failure!;
     }
   }
 
@@ -71,7 +67,7 @@ class AudioPlayerService {
     try {
       await _audioPlayer.setSpeed(speed.clamp(0.5, 2.0));
     } catch (e) {
-      throw Exception('Failed to set speed: $e');
+      throw ErrorHandler.handle(e).failure!;
     }
   }
 
@@ -80,30 +76,30 @@ class AudioPlayerService {
     try {
       await _audioPlayer.setVolume(volume.clamp(0.0, 1.0));
     } catch (e) {
-      throw Exception('Failed to set volume: $e');
+      throw ErrorHandler.handle(e).failure!;
     }
   }
 
-  /// Get current position stream
+  //! Get current position stream
   Stream<Duration> get positionStream => _audioPlayer.positionStream;
 
-  /// Get playback state stream
+  //! Get playback state stream
   Stream<PlayerState> get playerStateStream => _audioPlayer.playerStateStream;
 
-  /// Get duration stream
+  //! Get duration stream
   Stream<Duration?> get durationStream => _audioPlayer.durationStream;
 
-  /// Dispose the audio player
+  //! Dispose the audio player
   Future<void> dispose() async {
     await _audioPlayer.dispose();
   }
 
-  /// Check if audio player is playing
+  //! Check if audio player is playing
   bool get isPlaying => _audioPlayer.playing;
 
-  /// Get current position
+  //!  Get current position
   Duration get currentPosition => _audioPlayer.position;
 
-  /// Get total duration
+  //! Get total duration
   Duration? get duration => _audioPlayer.duration;
 }

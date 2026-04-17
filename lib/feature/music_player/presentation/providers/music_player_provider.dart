@@ -1,7 +1,8 @@
-import 'package:music_beats/feature/music_player/data/services/audio_player_service.dart';
+import 'package:music_beats/core/network/export.dart';
+import 'package:music_beats/core/service/audio_player_provider/audio_player_service.dart';
+import 'package:music_beats/core/service/audio_player_provider/audio_service_provider.dart';
+import 'package:music_beats/feature/music_player/domain/models/music_player_song_model.dart';
 import 'package:music_beats/feature/music_player/domain/models/player_state_model.dart';
-import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
-import 'package:music_beats/feature/music_player/presentation/providers/audio_service_provider.dart';
 import 'package:riverpod/riverpod.dart';
 
 const MusicPlayerState initialPlayerState = MusicPlayerState(
@@ -72,7 +73,7 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
           state = state.copyWith(playbackState: PlaybackState.playing);
         }
       }
-    } catch (e) {
+    } on Failure catch (e) {
       state = state.copyWith(errorMessage: 'Failed to play: $e');
     }
   }
@@ -82,7 +83,7 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
     try {
       await _audioPlayerService.pause();
       state = state.copyWith(playbackState: PlaybackState.paused);
-    } catch (e) {
+    } on Failure catch (e) {
       state = state.copyWith(errorMessage: 'Failed to pause: $e');
     }
   }
@@ -95,7 +96,7 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
         playbackState: PlaybackState.stopped,
         currentPosition: Duration.zero,
       );
-    } catch (e) {
+    } on Failure catch (e) {
       state = state.copyWith(errorMessage: 'Failed to stop: $e');
     }
   }
@@ -268,40 +269,3 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
     }
   }
 }
-
-///! Riverpod Provider
-final musicPlayerProvider =
-    NotifierProvider<MusicPlayerNotifier, MusicPlayerState>(() {
-      return MusicPlayerNotifier();
-    });
-
-/// Provider to get current song
-/// Returns: MusicPlayerSongModel from lib/feature/music_player/domain/models/
-final currentSongProvider = Provider<MusicPlayerSongModel?>((ref) {
-  return ref.watch(musicPlayerProvider).currentSong;
-});
-
-/// Provider to get playlist
-/// Returns: List<MusicPlayerSongModel> from lib/feature/music_player/domain/models/
-final playlistProvider = Provider<List<MusicPlayerSongModel>>((ref) {
-  return ref.watch(musicPlayerProvider).playlist;
-});
-
-/// Provider to get playback state
-final playbackStateProvider = Provider<PlaybackState>((ref) {
-  return ref.watch(musicPlayerProvider).playbackState;
-});
-
-/// Provider to get current position
-final currentPositionProvider = Provider<Duration>((ref) {
-  return ref.watch(musicPlayerProvider).currentPosition;
-});
-
-/// Provider to get progress percentage
-final progressProvider = Provider<double>((ref) {
-  final playerState = ref.watch(musicPlayerProvider);
-  if (playerState.totalDuration.inMilliseconds == 0) return 0;
-  return (playerState.currentPosition.inMilliseconds /
-          playerState.totalDuration.inMilliseconds)
-      .clamp(0, 1);
-});

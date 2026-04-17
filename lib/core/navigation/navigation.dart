@@ -18,3 +18,5 @@ import 'package:music_beats/feature/splash/presentation/view/splash_screen.dart'
 part 'app_routes.dart';
 part 'navigation_helper.dart';
 part 'routes_method.dart';
+
+part 'page_transitions.dart';

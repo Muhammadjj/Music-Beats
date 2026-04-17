@@ -1,7 +1,7 @@
 import 'dart:developer' as developer;
 
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
-import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
+import 'package:music_beats/feature/music_player/domain/models/music_player_song_model.dart';
 
 extension TrackToSongExtension on HomeMusicTrackModel {
   MusicPlayerSongModel toSong() {
@@ -9,7 +9,6 @@ extension TrackToSongExtension on HomeMusicTrackModel {
       '🎵 Converting: "$title" | downloadUrl: ${downloadUrl.isEmpty ? '❌ EMPTY!' : '✅ EXISTS'}',
       name: 'Track-To-Song',
     );
-
     return MusicPlayerSongModel(
       id: id,
       title: title,

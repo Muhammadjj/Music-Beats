@@ -3,13 +3,37 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:miniplayer/miniplayer.dart';
 import 'package:music_beats/export/export.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/extensions/track_to_song_extension.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/widget/widget.dart';
+import 'package:music_beats/feature/music_player/domain/music_player_provider.dart';
+import 'package:music_beats/feature/skelton/providers/global_playlist_provider.dart';
 
 /// Main Music App with Bottom Navigation Bar - Uses StatefulNavigationShell
-class BottomBarMusicApp extends ConsumerWidget {
+class BottomBarMusicApp extends ConsumerStatefulWidget {
   const BottomBarMusicApp({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
+
+  @override
+  ConsumerState<BottomBarMusicApp> createState() => _BottomBarMusicAppState();
+}
+
+class _BottomBarMusicAppState extends ConsumerState<BottomBarMusicApp> {
+  void onPlaylistPlayTap(int index, List<HomeMusicTrackModel> tracks) {
+    if (index < tracks.length) {
+      final songs = tracks.map((track) => track.toSong()).toList();
+
+      //! Update global playlist state
+      ref.read(globalPlaylistProvider.notifier).setPlaylist(songs, index);
+
+      //! Also initialize music player provider
+      final musicPlayerNotifier = ref.read(musicPlayerProvider.notifier);
+      musicPlayerNotifier.initializeWithPlaylist(songs, songs[index]);
+    }
+  }
 
   final List<Map<String, dynamic>> navigationItems = const [
     {
@@ -35,14 +59,16 @@ class BottomBarMusicApp extends ConsumerWidget {
   ];
 
   void _onNavItemTapped(int index) {
-    navigationShell.goBranch(
+    widget.navigationShell.goBranch(
       index,
-      initialLocation: index == navigationShell.currentIndex,
+      initialLocation: index == widget.navigationShell.currentIndex,
     );
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
+    final playlistState = ref.watch(globalPlaylistProvider);
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
@@ -54,7 +80,7 @@ class BottomBarMusicApp extends ConsumerWidget {
       },
       child: Scaffold(
         bottomNavigationBar: BottomNavigationBar(
-          currentIndex: navigationShell.currentIndex,
+          currentIndex: widget.navigationShell.currentIndex,
           onTap: _onNavItemTapped,
           type: BottomNavigationBarType.fixed,
           items: navigationItems
@@ -66,7 +92,31 @@ class BottomBarMusicApp extends ConsumerWidget {
               )
               .toList(),
         ),
-        body: navigationShell,
+        body: Stack(
+          children: [
+            widget.navigationShell,
+            if (playlistState.isNotEmpty)
+              Miniplayer(
+                minHeight: 70.h,
+                maxHeight: MediaQuery.sizeOf(context).height,
+                backgroundColor: Colors.transparent,
+                builder: (height, percentage) {
+                  return GestureDetector(
+                    onTap: () async {
+                      await context.pushNamed(AppRoute.musicPlayer);
+                    },
+                    onVerticalDragStart: (_) async {
+                      await context.pushNamed(AppRoute.musicPlayer);
+                    },
+
+                    child: CollapsedMiniPlayerWidget(
+                      currentSong: playlistState.currentSong!,
+                    ),
+                  );
+                },
+              ),
+          ],
+        ),
       ),
     );
   }
