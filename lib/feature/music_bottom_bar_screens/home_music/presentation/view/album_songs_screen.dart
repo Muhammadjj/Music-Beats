@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:music_beats/core/common/generic_list_screen.dart';
+import 'package:music_beats/core/common/common.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/extensions/track_to_song_extension.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/notifiers/album_songs_notifier.dart';

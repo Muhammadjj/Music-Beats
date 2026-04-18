@@ -92,8 +92,22 @@ final GoRouter appRouter = GoRouter(
             ),
           ],
         ),
-
-        // ! Branch 1: Search Tab - Slide from Left
+        // ! Branch 1: Library Tab - Scale Transition
+        StatefulShellBranch(
+          navigatorKey: _libraryNavigatorKey,
+          routes: [
+            GoRoute(
+              path: '/library',
+              name: AppRoute.library,
+              pageBuilder: (context, state) => PageTransitions.scaleTransition(
+                context: context,
+                state: state,
+                child: const LibraryMusicBeatsScreen(),
+              ),
+            ),
+          ],
+        ),
+        // ! Branch 2: Search Tab - Slide from Left
         StatefulShellBranch(
           navigatorKey: _searchNavigatorKey,
           routes: [
@@ -106,22 +120,6 @@ final GoRouter appRouter = GoRouter(
                     state: state,
                     child: const SearchScreen(),
                   ),
-            ),
-          ],
-        ),
-
-        // ! Branch 2: Library Tab - Scale Transition
-        StatefulShellBranch(
-          navigatorKey: _libraryNavigatorKey,
-          routes: [
-            GoRoute(
-              path: '/library',
-              name: AppRoute.library,
-              pageBuilder: (context, state) => PageTransitions.scaleTransition(
-                context: context,
-                state: state,
-                child: const LibraryMusicBeatsScreen(),
-              ),
             ),
           ],
         ),

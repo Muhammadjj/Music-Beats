@@ -41,13 +41,14 @@ class _BottomBarMusicAppState extends ConsumerState<BottomBarMusicApp> {
       'icon': LucideIcons.home,
     },
     {
-      'label': 'Search',
-      'icon': LucideIcons.search,
-    },
-    {
       'label': 'Library',
       'icon': LucideIcons.library,
     },
+    {
+      'label': 'Search',
+      'icon': LucideIcons.search,
+    },
+
     {
       'label': 'Offline',
       'icon': LucideIcons.download,
