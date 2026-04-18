@@ -289,10 +289,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                             widget: isLoading
                                 ? SizedBox(
                                     height: 24.h,
-                                    child: CircularProgressIndicator.adaptive(
-                                      valueColor: AlwaysStoppedAnimation<Color>(
-                                        theme.colorScheme.onPrimary,
-                                      ),
+                                    child: const MusicLoadingWidget(
+                                      size: 20,
                                     ),
                                   )
                                 : Text(

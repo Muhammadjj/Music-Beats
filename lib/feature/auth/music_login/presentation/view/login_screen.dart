@@ -295,10 +295,8 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
         child: isEmailLoading
             ? SizedBox(
                 height: 24.h,
-                child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    theme.colorScheme.onPrimary,
-                  ),
+                child: const MusicLoadingWidget(
+                  size: 20,
                 ),
               )
             : Row(
@@ -340,10 +338,8 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
         child: isGoogleLoading
             ? SizedBox(
                 height: 24.h,
-                child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    theme.colorScheme.primary,
-                  ),
+                child: const MusicLoadingWidget(
+                  size: 20,
                 ),
               )
             : Row(

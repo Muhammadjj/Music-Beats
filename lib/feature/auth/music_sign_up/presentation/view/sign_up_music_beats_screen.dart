@@ -313,10 +313,8 @@ class _SignUpScreenMusicBeatsState
         child: isLoading
             ? SizedBox(
                 height: 24.h,
-                child: CircularProgressIndicator.adaptive(
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    themeData.colorScheme.primary,
-                  ),
+                child: const MusicLoadingWidget(
+                  size: 20,
                 ),
               )
             : Row(

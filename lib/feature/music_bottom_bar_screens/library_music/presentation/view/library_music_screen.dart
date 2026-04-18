@@ -153,7 +153,7 @@ class _LibraryMusicBeatsScreenState extends State<LibraryMusicBeatsScreen> {
             fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
             color: isActive
                 ? theme.colorScheme.primary
-                : theme.textTheme.bodyMedium?.color?.withOpacity(0.6),
+                : theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.6),
           ),
         ),
       ),

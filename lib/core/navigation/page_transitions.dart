@@ -1,6 +1,5 @@
 part of 'navigation.dart';
 
-/// Page Transitions - Reusable custom page animations for GoRouter
 class PageTransitions {
   /// Fade Transition - Screen fades in/out
   static CustomTransitionPage<dynamic> fadeTransition({
@@ -145,7 +144,7 @@ class PageTransitions {
     required BuildContext context,
     required GoRouterState state,
     required Widget child,
-    Duration duration = const Duration(milliseconds: 1200),
+    Duration duration = const Duration(milliseconds: 600),
   }) {
     return CustomTransitionPage<dynamic>(
       key: state.pageKey,

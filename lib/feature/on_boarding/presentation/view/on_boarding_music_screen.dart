@@ -76,15 +76,13 @@ class _OnBoardingMusicScreenState extends ConsumerState<OnBoardingMusicScreen>
               end: Alignment.bottomRight,
               colors: [
                 Theme.of(context).scaffoldBackgroundColor,
-                Theme.of(context).scaffoldBackgroundColor.withOpacity(0.8),
+                Theme.of(
+                  context,
+                ).scaffoldBackgroundColor.withValues(alpha: 0.8),
               ],
             ),
           ),
-          child: Center(
-            child: CircularProgressIndicator(
-              color: Theme.of(context).primaryColor,
-            ),
-          ),
+          child: const CenterMusicLoading(size: 50),
         ),
       );
     }
@@ -97,7 +95,7 @@ class _OnBoardingMusicScreenState extends ConsumerState<OnBoardingMusicScreen>
             end: Alignment.bottomRight,
             colors: [
               Theme.of(context).scaffoldBackgroundColor,
-              Theme.of(context).scaffoldBackgroundColor.withOpacity(0.8),
+              Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.8),
             ],
           ),
         ),
@@ -149,7 +147,7 @@ class _OnBoardingMusicScreenState extends ConsumerState<OnBoardingMusicScreen>
                               decoration: BoxDecoration(
                                 color: _currentIndex == index
                                     ? Theme.of(context).primaryColor
-                                    : AppColors.white.withOpacity(0.3),
+                                    : AppColors.white.withValues(alpha: 0.3),
                                 borderRadius: BorderRadius.circular(4.r),
                               ),
                             ),
@@ -202,8 +200,9 @@ class _OnBoardingMusicScreenState extends ConsumerState<OnBoardingMusicScreen>
                                   borderRadius: BorderRadius.circular(10.r),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppColors.kPrimaryColor
-                                          .withOpacity(0.3),
+                                      color: AppColors.kPrimaryColor.withValues(
+                                        alpha: 0.3,
+                                      ),
                                       blurRadius: 8,
                                       offset: const Offset(0, 2),
                                     ),
@@ -254,7 +253,9 @@ class _OnBoardingMusicScreenState extends ConsumerState<OnBoardingMusicScreen>
                             borderRadius: BorderRadius.circular(12.r),
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.kPrimaryColor.withOpacity(0.3),
+                                color: AppColors.kPrimaryColor.withValues(
+                                  alpha: 0.3,
+                                ),
                                 blurRadius: 12,
                                 offset: const Offset(0, 4),
                               ),

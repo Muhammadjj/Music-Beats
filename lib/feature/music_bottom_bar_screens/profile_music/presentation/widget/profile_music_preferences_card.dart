@@ -27,9 +27,9 @@ class ProfileMusicPreferencesCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16.r),
-        color: theme.cardColor.withOpacity(0.6),
+        color: theme.cardColor.withValues(alpha: 0.6),
         border: Border.all(
-          color: theme.colorScheme.outline.withOpacity(0.2),
+          color: theme.colorScheme.outline.withValues(alpha: 0.2),
         ),
       ),
       padding: EdgeInsets.all(16.w),
@@ -109,7 +109,7 @@ class ProfileMusicPreferencesCard extends StatelessWidget {
         Icon(
           icon,
           size: 18.sp,
-          color: theme.colorScheme.primary.withOpacity(0.7),
+          color: theme.colorScheme.primary.withValues(alpha: 0.7),
         ),
         SizedBox(width: 12.w),
         Expanded(
@@ -119,7 +119,9 @@ class ProfileMusicPreferencesCard extends StatelessWidget {
               Text(
                 label,
                 style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.textTheme.bodySmall?.color?.withOpacity(0.6),
+                  color: theme.textTheme.bodySmall?.color?.withValues(
+                    alpha: 0.6,
+                  ),
                 ),
               ),
               SizedBox(height: 2.h),
@@ -142,9 +144,9 @@ class ProfileMusicPreferencesCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16.r),
-        color: theme.cardColor.withOpacity(0.4),
+        color: theme.cardColor.withValues(alpha: 0.4),
         border: Border.all(
-          color: theme.colorScheme.outline.withOpacity(0.1),
+          color: theme.colorScheme.outline.withValues(alpha: 0.1),
           strokeAlign: BorderSide.strokeAlignInside,
         ),
       ),
@@ -154,13 +156,13 @@ class ProfileMusicPreferencesCard extends StatelessWidget {
           Icon(
             LucideIcons.music,
             size: 32.sp,
-            color: theme.colorScheme.outline.withOpacity(0.4),
+            color: theme.colorScheme.outline.withValues(alpha: 0.4),
           ),
           SizedBox(height: 8.h),
           Text(
             'No music preferences yet',
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.textTheme.bodySmall?.color?.withOpacity(0.5),
+              color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5),
             ),
           ),
         ],

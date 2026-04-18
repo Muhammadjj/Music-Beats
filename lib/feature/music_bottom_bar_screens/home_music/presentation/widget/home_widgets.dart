@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:jiosaavn/jiosaavn.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:music_beats/core/common/widgets/music_loading_widget.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/home_providers.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/notifiers/home_state.dart';
@@ -29,7 +30,7 @@ class TopChartsCarouselWidget extends ConsumerWidget {
     if (homeState.isLoadingTopCharts) {
       return SizedBox(
         height: 250.h,
-        child: const Center(child: CircularProgressIndicator()),
+        child: const CenterMusicLoading(size: 45),
       );
     }
 
@@ -193,7 +194,7 @@ class DailyTrendingWidget extends ConsumerWidget {
     if (homeState.isLoadingDailyTrending) {
       return Padding(
         padding: EdgeInsets.all(16.w),
-        child: const CircularProgressIndicator(),
+        child: const CenterMusicLoading(size: 40),
       );
     }
 

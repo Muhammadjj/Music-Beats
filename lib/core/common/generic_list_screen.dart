@@ -1,23 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+part of 'common.dart';
 
-/// Generic listy screen that can display any list of items [T]
-/// [T] is the model type (e.g., HomeMusicTrackModel, SongResponse, etc.)
-///
-/// Usage:
-/// ```dart
-/// GenericListScreen<HomeMusicTrackModel>(
-///   title: 'Album Songs',
-///   items: songs,
-///   isLoading: isLoading,
-///   error: errorMessage,
-///   onRetry: () => ref.refresh(notifierProvider),
-///   itemBuilder: (context, item) => CustomTrackTile(track: item),
-///   onItemTap: (item) => handlePlaySong(item),
-/// )
-/// ```
 class GenericListScreen<T> extends StatelessWidget {
   const GenericListScreen({
     required this.title,
@@ -31,29 +13,13 @@ class GenericListScreen<T> extends StatelessWidget {
     super.key,
   });
 
-  /// Screen title
   final String title;
-
-  /// List of items to display
   final List<T> items;
-
-  /// Builder function to create widgets for each item
-  /// Use this to customize how each item is displayed
   final Widget Function(BuildContext context, T item) itemBuilder;
-
-  /// Callback when an item is tapped
   final void Function(T item)? onItemTap;
-
-  /// Loading state
   final bool isLoading;
-
-  /// Error message to display
   final String? error;
-
-  /// Callback to retry on error
   final VoidCallback? onRetry;
-
-  /// Message to show when list is empty
   final String emptyMessage;
 
   @override
@@ -72,7 +38,7 @@ class GenericListScreen<T> extends StatelessWidget {
 
   Widget _buildBody() {
     if (isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const CenterMusicLoading(size: 50);
     }
 
     if (error != null) {
@@ -118,7 +84,7 @@ class GenericListScreen<T> extends StatelessWidget {
           SizedBox(height: 24.h),
           if (onRetry != null)
             ElevatedButton.icon(
-              icon: Icon(LucideIcons.refreshCw),
+              icon: const Icon(LucideIcons.refreshCw),
               label: const Text('Retry'),
               onPressed: onRetry,
             ),

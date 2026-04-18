@@ -173,7 +173,7 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
             AutoSizeText(
               profileState.message,
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
+                color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.7),
               ),
               textAlign: TextAlign.center,
             ),
@@ -279,13 +279,7 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
     }
 
     return SizedBox.expand(
-      child: Center(
-        child: CircularProgressIndicator.adaptive(
-          valueColor: AlwaysStoppedAnimation<Color>(
-            theme.colorScheme.primary,
-          ),
-        ),
-      ),
+      child: const CenterMusicLoading(size: 50),
     );
   }
 }

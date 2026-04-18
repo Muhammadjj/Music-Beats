@@ -71,6 +71,8 @@ dependencies:
   jiosaavn: ^0.1.1
 # ! Using Share Plus for sharing functionality
   share_plus: ^10.0.0
+# ! Using Loading Animation Widget for animated loading indicators
+  loading_animation_widget: ^1.3.0
 
 
 dev_dependencies:
