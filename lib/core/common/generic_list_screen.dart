@@ -13,13 +13,29 @@ class GenericListScreen<T> extends StatelessWidget {
     super.key,
   });
 
+  /// Screen title
   final String title;
+
+  /// List of items to display
   final List<T> items;
+
+  /// Builder function to create widgets for each item
+  /// Use this to customize how each item is displayed
   final Widget Function(BuildContext context, T item) itemBuilder;
+
+  /// Callback when an item is tapped
   final void Function(T item)? onItemTap;
+
+  /// Loading state
   final bool isLoading;
+
+  /// Error message to display
   final String? error;
+
+  /// Callback to retry on error
   final VoidCallback? onRetry;
+
+  /// Message to show when list is empty
   final String emptyMessage;
 
   @override
@@ -84,7 +100,7 @@ class GenericListScreen<T> extends StatelessWidget {
           SizedBox(height: 24.h),
           if (onRetry != null)
             ElevatedButton.icon(
-              icon: const Icon(LucideIcons.refreshCw),
+              icon: Icon(LucideIcons.refreshCw),
               label: const Text('Retry'),
               onPressed: onRetry,
             ),

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:jiosaavn/jiosaavn.dart';
 import 'package:music_beats/core/network/export.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
@@ -111,16 +113,22 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
                 allTracks.add(track);
               }
             } on Failure catch (e) {
+              log(
+                'Error fetching daily trending songs: ${e.message}',
+                error: e,
+              );
               continue;
             }
           }
         } on Failure catch (e) {
+          log('Error fetching daily trending songs: ${e.message}', error: e);
           continue;
         }
       }
 
       return allTracks;
     } on Failure catch (e) {
+      log('Error fetching daily trending songs: ${e.message}', error: e);
       return [];
     }
   }

@@ -1,8 +1,8 @@
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 import 'package:music_beats/feature/music_player/domain/models/music_player_song_model.dart';
 
-class HomeMusicItemModel {
-  HomeMusicItemModel({
+class MusicItemSpecialModel {
+  MusicItemSpecialModel({
     required this.id,
     required this.title,
     required this.subtitle,
@@ -10,8 +10,8 @@ class HomeMusicItemModel {
     this.duration,
     this.artist,
   });
-  factory HomeMusicItemModel.fromTrackModel(HomeMusicTrackModel track) {
-    return HomeMusicItemModel(
+  factory MusicItemSpecialModel.fromTrackModel(HomeMusicTrackModel track) {
+    return MusicItemSpecialModel(
       id: track.id,
       title: track.title,
       subtitle: track.artist,
@@ -21,8 +21,8 @@ class HomeMusicItemModel {
     );
   }
 
-  factory HomeMusicItemModel.fromSongModel(MusicPlayerSongModel song) {
-    return HomeMusicItemModel(
+  factory MusicItemSpecialModel.fromSongModel(MusicPlayerSongModel song) {
+    return MusicItemSpecialModel(
       id: song.id,
       title: song.title,
       subtitle: song.artist,

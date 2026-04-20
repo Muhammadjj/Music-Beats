@@ -7,7 +7,7 @@ class CarouselCard extends StatelessWidget {
     super.key,
   });
 
-  final HomeMusicItemModel item;
+  final MusicItemSpecialModel item;
   final VoidCallback onTap;
 
   @override

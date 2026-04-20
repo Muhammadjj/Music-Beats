@@ -2,10 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jiosaavn/jiosaavn.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:music_beats/core/network/export.dart';
 import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/home_providers.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/extensions/track_to_song_extension.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/providers/async_album_songs_provider.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/view/album_songs_screen.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/widget/home_widgets.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/widget/widget.dart';
@@ -57,7 +59,7 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
     }
   }
 
-  void _onAlbumTap(AlbumResponse album, BuildContext context) {
+  Future<void> _onAlbumTap(AlbumResponse album, BuildContext context) async {
     // Validate album data before navigating
     if (album.id.isEmpty || album.name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -67,19 +69,26 @@ class _HomeScreenMusicBeatsState extends ConsumerState<HomeScreenMusicBeats> {
     }
 
     try {
-      // Navigate to album songs screen
-      Navigator.of(context).push(
-        MaterialPageRoute<AlbumSongsScreen>(
-          builder: (context) => AlbumSongsScreen(
-            albumId: album.id,
-            albumTitle: album.name,
-            albumImage: album.image?.isNotEmpty == true
+      // Navigate to generic songs screen
+      await Navigator.of(context).push(
+        MaterialPageRoute<GenericAlbumSongsScreen<HomeMusicTrackModel>>(
+          builder: (context) => GenericAlbumSongsScreen<HomeMusicTrackModel>(
+            title: album.name,
+            id: album.id,
+            fetchProvider: asyncAlbumSongsProvider(album.id),
+            songsSelector: (asyncValue) {
+              return asyncValue.maybeWhen(
+                data: (songs) => songs,
+                orElse: () => [],
+              );
+            },
+            imageUrl: album.image?.isNotEmpty == true
                 ? album.image!.last.link
                 : null,
           ),
         ),
       );
-    } catch (e) {
+    } on Failure catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Error navigating to album: $e')),
       );

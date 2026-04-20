@@ -9,7 +9,6 @@ final _libraryNavigatorKey = GlobalKey<NavigatorState>();
 final _offlineNavigatorKey = GlobalKey<NavigatorState>();
 final _profileNavigatorKey = GlobalKey<NavigatorState>();
 final _settingNavigationKey = GlobalKey<NavigatorState>();
-final _musicPlayerNavigationKey = GlobalKey<NavigatorState>();
 
 final GoRouter appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,

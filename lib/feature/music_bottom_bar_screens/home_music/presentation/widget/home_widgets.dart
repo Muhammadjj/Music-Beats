@@ -5,6 +5,7 @@ import 'package:jiosaavn/jiosaavn.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/core/common/common.dart';
 import 'package:music_beats/core/service/audio_player_provider/audio_service_provider.dart';
+import 'package:music_beats/core/shared/music_item_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/home_providers.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/notifiers/home_state.dart';
@@ -50,8 +51,25 @@ class TopChartsCarouselWidget extends ConsumerWidget {
       );
     }
 
-    // topCharts is now List<AlbumResponse>
+    // Convert AlbumResponse to HomeMusicItemModel
     final albums = topCharts;
+    final items = albums
+        .map(
+          (album) => MusicItemSpecialModel(
+            id: album.id,
+            title: album.name,
+            subtitle: album.artists.isNotEmpty
+                ? album.artists[0].name
+                : 'Unknown',
+            image: album.image?.isNotEmpty == true
+                ? album.image!.last.link
+                : '',
+            artist: album.artists.isNotEmpty
+                ? album.artists[0].name
+                : 'Unknown',
+          ),
+        )
+        .toList();
 
     return SizedBox(
       height: 250.h,
@@ -63,8 +81,8 @@ class TopChartsCarouselWidget extends ConsumerWidget {
         itemClipBehavior: Clip.none,
         onTap: (index) => onCarouselTap(albums[index], context),
         children: List.generate(
-          albums.length,
-          (index) => _AlbumCarouselCard(album: albums[index]),
+          items.length,
+          (index) => _TopChartsCard(item: items[index]),
         ),
       ),
     );
@@ -100,11 +118,11 @@ class TopChartsCarouselWidget extends ConsumerWidget {
   }
 }
 
-// Album Carousel Card
-class _AlbumCarouselCard extends StatelessWidget {
-  const _AlbumCarouselCard({required this.album});
+/// Top Charts Card using unified HomeMusicItemModel
+class _TopChartsCard extends StatelessWidget {
+  const _TopChartsCard({required this.item});
 
-  final AlbumResponse album;
+  final MusicItemSpecialModel item;
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +133,7 @@ class _AlbumCarouselCard extends StatelessWidget {
         children: [
           // Album Art
           Image.network(
-            album.image?.isNotEmpty == true ? album.image!.last.link : '',
+            item.image.isEmpty ? 'https://via.placeholder.com/300' : item.image,
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
               return Container(
@@ -147,7 +165,7 @@ class _AlbumCarouselCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  album.name,
+                  item.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -158,9 +176,7 @@ class _AlbumCarouselCard extends StatelessWidget {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  album.artists.isNotEmpty
-                      ? album.artists[0].name
-                      : 'Unknown Artist',
+                  item.subtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -214,19 +230,92 @@ class DailyTrendingWidget extends ConsumerWidget {
       );
     }
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
+    // Convert tracks to HomeMusicItemModel
+    final trackItems = dailyTrending
+        .map((track) => MusicItemSpecialModel.fromTrackModel(track))
+        .toList();
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(width: 16.w),
-          ...dailyTrending.map(
-            (track) => _TrackCard(
-              track: track,
-              onTap: () =>
-                  onTrackTap(dailyTrending.indexOf(track), dailyTrending),
-            ),
+          ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: trackItems.length,
+            itemBuilder: (context, index) {
+              final item = trackItems[index];
+              return GestureDetector(
+                onTap: () => onTrackTap(index, dailyTrending),
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: 12.h),
+                  child: Row(
+                    children: [
+                      // Album Art
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8.r),
+                        child: Image.network(
+                          item.image.isEmpty
+                              ? 'https://via.placeholder.com/50'
+                              : item.image,
+                          width: 50.w,
+                          height: 50.w,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(
+                              width: 50.w,
+                              height: 50.w,
+                              color: Colors.grey[400],
+                              child: const Icon(LucideIcons.music),
+                            );
+                          },
+                        ),
+                      ),
+                      SizedBox(width: 12.w),
+                      // Song Info
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              item.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            SizedBox(height: 4.h),
+                            Text(
+                              item.subtitle,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 11.sp,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(width: 8.w),
+                      // Duration
+                      Text(
+                        item.duration ?? '0:00',
+                        style: TextStyle(
+                          fontSize: 11.sp,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
           ),
-          SizedBox(width: 16.w),
         ],
       ),
     );
@@ -257,84 +346,6 @@ class DailyTrendingWidget extends ConsumerWidget {
             onPressed: onRetry,
           ),
         ],
-      ),
-    );
-  }
-}
-
-//! ==================== REUSABLE TRACK CARD ====================
-class _TrackCard extends StatelessWidget {
-  const _TrackCard({
-    required this.track,
-    required this.onTap,
-  });
-
-  final HomeMusicTrackModel track;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(right: 12.w),
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          width: 140.w,
-          padding: EdgeInsets.all(12.w),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12.r),
-            color: Theme.of(context).brightness == Brightness.dark
-                ? Colors.grey[900]
-                : Colors.grey[200],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8.r),
-                child: Image.network(
-                  track.imageUrl,
-                  width: 116.w,
-                  height: 116.w,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      width: 116.w,
-                      height: 116.w,
-                      decoration: BoxDecoration(
-                        color: Colors.grey[400],
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      child: const Icon(LucideIcons.music),
-                    );
-                  },
-                ),
-              ),
-              SizedBox(height: 8.h),
-              Text(
-                track.title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(height: 4.h),
-              Text(
-                track.artist,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 9.sp,
-                  color: Colors.grey,
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

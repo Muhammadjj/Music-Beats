@@ -60,6 +60,8 @@ dependencies:
   pretty_dio_logger: ^1.4.0
 # ! Using YouTube Explode for extracting audio URLs from YouTube
   youtube_explode_dart: ^3.0.5
+# ! Using html package for parsing Billboard HTML
+  html: ^0.15.6
 # ! Using Flutter Secure Storage for encrypted token storage
   flutter_secure_storage: ^10.0.0
 # ! Using UUID for generating unique identifiers
@@ -73,8 +75,15 @@ dependencies:
   share_plus: ^10.0.0
 # ! Using Loading Animation Widget for animated loading indicators
   loading_animation_widget: ^1.3.0
+# ! Using Equatable for value equality comparison
+  equatable: ^2.0.5
+# ! Using Cached Network Image for efficient image loading
+  cached_network_image: ^3.3.1
 
 
+
+
+# ********************** Dart Analysis Options **********************
 dev_dependencies:
   flutter_test:
     sdk: flutter
