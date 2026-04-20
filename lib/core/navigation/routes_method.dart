@@ -1,8 +1,6 @@
 part of 'navigation.dart';
 
-/// ============================================================================
 /// ! GoRouter Configuration - Centralized Route Management with StatefulShell
-/// ==============================================================================
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 final _homeNavigatorKey = GlobalKey<NavigatorState>();
@@ -10,72 +8,66 @@ final _searchNavigatorKey = GlobalKey<NavigatorState>();
 final _libraryNavigatorKey = GlobalKey<NavigatorState>();
 final _offlineNavigatorKey = GlobalKey<NavigatorState>();
 final _profileNavigatorKey = GlobalKey<NavigatorState>();
+final _settingNavigationKey = GlobalKey<NavigatorState>();
 
 final GoRouter appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: '/splash',
   debugLogDiagnostics: true,
   routes: <RouteBase>[
-    // ! Splash Route
+    // ! Splash Route - Fade Transition
     GoRoute(
       path: '/splash',
       name: AppRoute.splash,
-      builder: (context, state) {
-        return const SplashScreen();
-      },
+      pageBuilder: (context, state) => PageTransitions.fadeTransition(
+        context: context,
+        state: state,
+        child: const SplashScreen(),
+      ),
     ),
-    // ! Login Route
+    // ! Login Route - Slide from Right
     GoRoute(
       path: '/',
       name: AppRoute.login,
-      builder: (context, state) {
-        return const LoginMusicBeatsScreen();
-      },
+      pageBuilder: (context, state) => PageTransitions.slideRightTransition(
+        context: context,
+        state: state,
+        child: const LoginMusicBeatsScreen(),
+      ),
     ),
 
-    // ! Sign Up Route
+    // ! Sign Up Route - Slide from Bottom
     GoRoute(
       path: '/signup',
       name: AppRoute.signUp,
-      builder: (context, state) {
-        return const SignUpScreenMusicBeats();
-      },
+      pageBuilder: (context, state) => PageTransitions.slideBottomTransition(
+        context: context,
+        state: state,
+        child: const SignUpScreenMusicBeats(),
+      ),
     ),
 
-    // ! OnBoarding Route
+    // ! OnBoarding Route - Fade + Scale Transition
     GoRoute(
       path: '/onboarding',
       name: AppRoute.onBoarding,
-      builder: (context, state) {
-        return const OnBoardingMusicScreen();
-      },
+      pageBuilder: (context, state) => PageTransitions.fadeScaleTransition(
+        context: context,
+        state: state,
+        child: const OnBoardingMusicScreen(),
+      ),
     ),
 
-    // ! Setting Screen Route
-    GoRoute(
-      path: '/settings',
-      name: AppRoute.settings,
-      builder: (context, state) {
-        return const SettingMusicBeatsScreen();
-      },
-    ),
-
-    // ! Music Player Route
+    // ! Music Player Route - Slide Bottom + Fade
     GoRoute(
       path: '/musicPlayer',
       name: AppRoute.musicPlayer,
-      builder: (context, state) {
-        return const MusicPlayerScreen();
-      },
-    ),
-
-    // ! Top Charts Route
-    GoRoute(
-      path: '/topCharts',
-      name: AppRoute.topCharts,
-      builder: (context, state) {
-        return const TopChartsScreen();
-      },
+      pageBuilder: (context, state) =>
+          PageTransitions.slideBottomFadeTransition(
+            context: context,
+            state: state,
+            child: const MusicPlayerScreen(),
+          ),
     ),
 
     // ! Main Shell with Bottom Navigation - All tabs with nested routes
@@ -84,58 +76,65 @@ final GoRouter appRouter = GoRouter(
         return BottomBarMusicApp(navigationShell: navigationShell);
       },
       branches: [
-        // ! Branch 0: Home Tab
+        // ! Branch 0: Home Tab - Fade Transition
         StatefulShellBranch(
           navigatorKey: _homeNavigatorKey,
           routes: [
             GoRoute(
               path: '/home',
               name: AppRoute.home,
-              builder: (context, state) {
-                return const HomeScreenMusicBeats();
-              },
+              pageBuilder: (context, state) => PageTransitions.fadeTransition(
+                context: context,
+                state: state,
+                child: const HomeScreenMusicBeats(),
+              ),
             ),
           ],
         ),
-
-        // ! Branch 1: Search Tab
-        StatefulShellBranch(
-          navigatorKey: _searchNavigatorKey,
-          routes: [
-            GoRoute(
-              path: '/search',
-              name: AppRoute.search,
-              builder: (context, state) {
-                return const SearchScreen();
-              },
-            ),
-          ],
-        ),
-
-        // ! Branch 2: Library Tab
+        // ! Branch 1: Library Tab - Scale Transition
         StatefulShellBranch(
           navigatorKey: _libraryNavigatorKey,
           routes: [
             GoRoute(
               path: '/library',
               name: AppRoute.library,
-              builder: (context, state) {
-                return const LibraryMusicBeatsScreen();
-              },
+              pageBuilder: (context, state) => PageTransitions.scaleTransition(
+                context: context,
+                state: state,
+                child: const LibraryMusicBeatsScreen(),
+              ),
+            ),
+          ],
+        ),
+        // ! Branch 2: Search Tab - Slide from Left
+        StatefulShellBranch(
+          navigatorKey: _searchNavigatorKey,
+          routes: [
+            GoRoute(
+              path: '/search',
+              name: AppRoute.search,
+              pageBuilder: (context, state) =>
+                  PageTransitions.slideLeftTransition(
+                    context: context,
+                    state: state,
+                    child: const SearchScreen(),
+                  ),
             ),
           ],
         ),
 
-        // ! Branch 3: Offline Tab
+        // ! Branch 3: Offline Tab - Fade Transition
         StatefulShellBranch(
           navigatorKey: _offlineNavigatorKey,
           routes: [
             GoRoute(
               path: '/offline',
               name: AppRoute.offline,
-              builder: (context, state) {
-                return const OfflineMusicScreen();
-              },
+              pageBuilder: (context, state) => PageTransitions.fadeTransition(
+                context: context,
+                state: state,
+                child: const OfflineMusicScreen(),
+              ),
             ),
           ],
         ),
@@ -147,28 +146,55 @@ final GoRouter appRouter = GoRouter(
             GoRoute(
               path: '/profile',
               name: AppRoute.profile,
-              builder: (context, state) {
-                return const ProfileMusicScreen();
-              },
+              pageBuilder: (context, state) => PageTransitions.fadeTransition(
+                context: context,
+                state: state,
+                child: const ProfileMusicScreen(),
+              ),
               routes: [
-                // ! Edit Profile Route (nested under Profile - bottom nav stays visible)
+                // ! Edit Profile Route - Slide from Right
                 GoRoute(
                   path: 'editProfile',
                   name: AppRoute.editProfile,
-                  builder: (context, state) {
-                    final profile = state.extra as SignUpRequestModel?;
+                  pageBuilder: (context, state) {
+                    final profile = state.extra as AuthSignUpRequestModel?;
                     if (profile == null) {
-                      return Scaffold(
-                        appBar: AppBar(title: const Text('Error')),
-                        body: const Center(
-                          child: Text('Profile data not found'),
+                      return PageTransitions.fadeTransition(
+                        context: context,
+                        state: state,
+                        child: Scaffold(
+                          appBar: AppBar(title: const Text('Error')),
+                          body: const Center(
+                            child: Text('Profile data not found'),
+                          ),
                         ),
                       );
                     }
-                    return EditProfileScreen(profile: profile);
+                    return PageTransitions.slideRightTransition(
+                      context: context,
+                      state: state,
+                      child: EditProfileScreen(profile: profile),
+                    );
                   },
                 ),
               ],
+            ),
+          ],
+        ),
+
+        // ! Setting Screen Route - Slide from Left
+        StatefulShellBranch(
+          navigatorKey: _settingNavigationKey,
+          routes: [
+            GoRoute(
+              path: '/settings',
+              name: AppRoute.settings,
+              pageBuilder: (context, state) =>
+                  PageTransitions.slideLeftTransition(
+                    context: context,
+                    state: state,
+                    child: const SettingMusicBeatsScreen(),
+                  ),
             ),
           ],
         ),

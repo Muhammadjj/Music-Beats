@@ -43,7 +43,7 @@ class _SettingMusicBeatsScreenState
             end: Alignment.bottomRight,
             colors: [
               Theme.of(context).scaffoldBackgroundColor,
-              Theme.of(context).scaffoldBackgroundColor.withOpacity(0.8),
+              Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.8),
             ],
           ),
         ),
@@ -109,10 +109,10 @@ class _SettingMusicBeatsScreenState
   ) {
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor.withOpacity(0.5),
+        color: Theme.of(context).cardColor.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color: Theme.of(context).primaryColor.withOpacity(0.3),
+          color: Theme.of(context).primaryColor.withValues(alpha: 0.3),
         ),
       ),
       padding: EdgeInsets.all(16.w),
@@ -125,7 +125,7 @@ class _SettingMusicBeatsScreenState
                 width: 40.w,
                 height: 40.w,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor.withOpacity(0.2),
+                  color: Theme.of(context).primaryColor.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Icon(
@@ -210,13 +210,15 @@ class _SettingMusicBeatsScreenState
         child: Container(
           decoration: BoxDecoration(
             color: isSelected
-                ? Theme.of(context).primaryColor.withOpacity(0.2)
-                : Theme.of(context).cardColor.withOpacity(0.3),
+                ? Theme.of(context).primaryColor.withValues(alpha: 0.2)
+                : Theme.of(context).cardColor.withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(10.r),
             border: Border.all(
               color: isSelected
                   ? Theme.of(context).primaryColor.withValues(alpha: 0.5)
-                  : Theme.of(context).colorScheme.outline.withOpacity(0.2),
+                  : Theme.of(
+                      context,
+                    ).colorScheme.outline.withValues(alpha: 0.2),
               width: 1.5,
             ),
           ),
@@ -252,10 +254,10 @@ class _SettingMusicBeatsScreenState
 
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor.withOpacity(0.5),
+        color: Theme.of(context).cardColor.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.3),
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
         ),
       ),
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
@@ -268,7 +270,7 @@ class _SettingMusicBeatsScreenState
                 width: 40.w,
                 height: 40.w,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor.withOpacity(0.2),
+                  color: Theme.of(context).primaryColor.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Icon(
@@ -301,7 +303,9 @@ class _SettingMusicBeatsScreenState
           // Toggle Switch
           Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.outline.withOpacity(0.3),
+              color: Theme.of(
+                context,
+              ).colorScheme.outline.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(20.r),
             ),
             padding: EdgeInsets.all(3.w),
@@ -489,13 +493,13 @@ class _SettingMusicBeatsScreenState
       child: Container(
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.kPrimaryColor.withOpacity(0.2)
-              : AppColors.nightBorderPrimary.withOpacity(0.3),
+              ? AppColors.kPrimaryColor.withValues(alpha: 0.2)
+              : AppColors.nightBorderPrimary.withValues(alpha: 0.3),
           borderRadius: BorderRadius.circular(10.r),
           border: Border.all(
             color: isSelected
                 ? AppColors.kPrimaryColor
-                : AppColors.nightBorderPrimary.withOpacity(0.2),
+                : AppColors.nightBorderPrimary.withValues(alpha: 0.2),
             width: 2,
           ),
         ),
@@ -553,10 +557,10 @@ class _SettingMusicBeatsScreenState
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.nightBorderPrimary.withOpacity(0.5),
+          color: AppColors.nightBorderPrimary.withValues(alpha: 0.5),
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
-            color: AppColors.nightBorderPrimary.withOpacity(0.3),
+            color: AppColors.nightBorderPrimary.withValues(alpha: 0.3),
           ),
         ),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
@@ -572,7 +576,9 @@ class _SettingMusicBeatsScreenState
                     color: color,
                     borderRadius: BorderRadius.circular(10.r),
                     border: Border.all(
-                      color: AppColors.nightBorderPrimary.withOpacity(0.5),
+                      color: AppColors.nightBorderPrimary.withValues(
+                        alpha: 0.5,
+                      ),
                       width: 1.5,
                     ),
                   ),
@@ -598,7 +604,7 @@ class _SettingMusicBeatsScreenState
                       style: AppTypography.medium12(
                         color: Theme.of(
                           context,
-                        ).textTheme.bodyMedium?.color?.withOpacity(0.6),
+                        ).textTheme.bodyMedium?.color?.withValues(alpha: 0.6),
                       ),
                     ),
                   ],
@@ -607,7 +613,7 @@ class _SettingMusicBeatsScreenState
             ),
             Icon(
               LucideIcons.chevronRight,
-              color: AppColors.secondary.withOpacity(0.5),
+              color: AppColors.secondary.withValues(alpha: 0.5),
               size: 18.sp,
             ),
           ],
@@ -638,10 +644,10 @@ class _SettingMusicBeatsScreenState
       },
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.kPrimaryColor.withOpacity(0.2),
+          color: AppColors.kPrimaryColor.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
-            color: AppColors.kPrimaryColor.withOpacity(0.5),
+            color: AppColors.kPrimaryColor.withValues(alpha: 0.5),
           ),
         ),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),

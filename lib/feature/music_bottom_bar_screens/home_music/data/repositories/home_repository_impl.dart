@@ -1,25 +1,19 @@
 import 'package:dartz/dartz.dart';
+import 'package:jiosaavn/jiosaavn.dart';
 import 'package:music_beats/core/network/export.dart';
 import 'package:music_beats/core/utils/type_def.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/datasources/jiosaavn_remote_data_source.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/playlist_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
-
-abstract class HomeRepository {
-  ResultFuture<List<PlaylistModel>> getTrendingPlaylists();
-  ResultFuture<List<TrackModel>> getTopCharts(int limit);
-  ResultFuture<List<TrackModel>> getDailyTrending();
-}
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/repo/home_repository.dart';
 
 class HomeRepositoryImpl implements HomeRepository {
+  HomeRepositoryImpl({required this.remoteDataSource});
   final JioSaavnRemoteDataSource remoteDataSource;
 
-  HomeRepositoryImpl({required this.remoteDataSource});
-
   @override
-  ResultFuture<List<PlaylistModel>> getTrendingPlaylists() async {
+  ResultFuture<List<AlbumResponse>> getTopCharts() async {
     try {
-      final result = await remoteDataSource.getTrendingPlaylists();
+      final result = await remoteDataSource.getTopCharts();
       return Right(result);
     } on Exception catch (e) {
       return Left(
@@ -32,22 +26,7 @@ class HomeRepositoryImpl implements HomeRepository {
   }
 
   @override
-  ResultFuture<List<TrackModel>> getTopCharts(int limit) async {
-    try {
-      final result = await remoteDataSource.getTopCharts(limit);
-      return Right(result);
-    } on Exception catch (e) {
-      return Left(
-        Failure(
-          code: 500,
-          message: e.toString(),
-        ),
-      );
-    }
-  }
-
-  @override
-  ResultFuture<List<TrackModel>> getDailyTrending() async {
+  ResultFuture<List<HomeMusicTrackModel>> getDailyTrending() async {
     try {
       final result = await remoteDataSource.getDailyTrending();
       return Right(result);

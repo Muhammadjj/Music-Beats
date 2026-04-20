@@ -40,7 +40,7 @@ class SignUpNotifier extends Notifier<SignUpState> {
       // Access the use case through ref using signUpUseCaseProvider
       final useCase = ref.watch(signUpUseCaseProvider);
 
-      final signUpRequest = SignUpRequestModel(
+      final signUpRequest = AuthSignUpRequestModel(
         name: name,
         email: email,
         password: password,

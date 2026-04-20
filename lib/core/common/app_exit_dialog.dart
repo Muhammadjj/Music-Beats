@@ -1,4 +1,4 @@
-import 'package:music_beats/export/export.dart';
+part of 'common.dart';
 
 class AppExitDialog {
   static Future<bool> showCloseDialog(BuildContext context) async {

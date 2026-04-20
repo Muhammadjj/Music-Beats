@@ -1,10 +1,10 @@
-import 'package:music_beats/feature/music_player/data/services/audio_player_service.dart';
+import 'package:music_beats/core/network/export.dart';
+import 'package:music_beats/core/service/audio_player_provider/audio_player_service.dart';
+import 'package:music_beats/core/service/audio_player_provider/audio_service_provider.dart';
+import 'package:music_beats/feature/music_player/domain/models/music_player_song_model.dart';
 import 'package:music_beats/feature/music_player/domain/models/player_state_model.dart';
-import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
-import 'package:music_beats/feature/music_player/presentation/providers/audio_service_provider.dart';
 import 'package:riverpod/riverpod.dart';
 
-/// Initial player state - Start with empty playlist
 const MusicPlayerState initialPlayerState = MusicPlayerState(
   playbackState: PlaybackState.idle,
   currentSong: null,
@@ -22,7 +22,7 @@ const MusicPlayerState initialPlayerState = MusicPlayerState(
   showQueue: false,
 );
 
-/// Music Player Notifier with Audio Playback Integration
+///! Music Player Notifier with Audio Playback Integration
 class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
   late AudioPlayerService _audioPlayerService;
 
@@ -32,8 +32,8 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
     return initialPlayerState;
   }
 
-  /// Load and play a song
-  Future<void> loadAndPlaySong(Song song) async {
+  ///! Load and play a song
+  Future<void> loadAndPlaySong(MusicPlayerSongModel song) async {
     try {
       // Update state with loading
       state = state.copyWith(errorMessage: null);
@@ -60,7 +60,7 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
     }
   }
 
-  /// Play music
+  ///! Play music
   Future<void> play() async {
     try {
       if (state.currentSong != null) {
@@ -73,22 +73,22 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
           state = state.copyWith(playbackState: PlaybackState.playing);
         }
       }
-    } catch (e) {
+    } on Failure catch (e) {
       state = state.copyWith(errorMessage: 'Failed to play: $e');
     }
   }
 
-  /// Pause music
+  ///! Pause music
   Future<void> pause() async {
     try {
       await _audioPlayerService.pause();
       state = state.copyWith(playbackState: PlaybackState.paused);
-    } catch (e) {
+    } on Failure catch (e) {
       state = state.copyWith(errorMessage: 'Failed to pause: $e');
     }
   }
 
-  /// Stop music
+  ///! Stop music
   Future<void> stop() async {
     try {
       await _audioPlayerService.stop();
@@ -96,12 +96,12 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
         playbackState: PlaybackState.stopped,
         currentPosition: Duration.zero,
       );
-    } catch (e) {
+    } on Failure catch (e) {
       state = state.copyWith(errorMessage: 'Failed to stop: $e');
     }
   }
 
-  /// Play next song
+  ///! Play next song
   Future<void> playNext() async {
     if (state.currentIndex < state.playlist.length - 1) {
       final nextIndex = state.currentIndex + 1;
@@ -111,7 +111,7 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
     }
   }
 
-  /// Play previous song
+  ///! Play previous song
   Future<void> playPrevious() async {
     if (state.currentIndex > 0) {
       await _changeSongAndPlay(state.currentIndex - 1);
@@ -120,7 +120,7 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
     }
   }
 
-  /// Change song and play it
+  ///! Change song and play it
   Future<void> _changeSongAndPlay(int newIndex) async {
     if (newIndex >= 0 && newIndex < state.playlist.length) {
       final song = state.playlist[newIndex];
@@ -136,11 +136,11 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
     }
   }
 
-  /// Initialize player with a playlist and current song
-  /// Used when navigating from home screen with track selection
+  ///! Initialize player with a playlist and current song
+  ///! Used when navigating from home screen with track selection
   Future<void> initializeWithPlaylist(
-    List<Song> playlist,
-    Song currentSong,
+    List<MusicPlayerSongModel> playlist,
+    MusicPlayerSongModel currentSong,
   ) async {
     if (playlist.isEmpty) return;
 
@@ -248,7 +248,7 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
   }
 
   /// Add song to playlist
-  void addToPlaylist(Song song) {
+  void addToPlaylist(MusicPlayerSongModel song) {
     final updatedPlaylist = [...state.playlist, song];
     state = state.copyWith(playlist: updatedPlaylist);
   }
@@ -269,38 +269,3 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
     }
   }
 }
-
-///! Riverpod Provider
-final musicPlayerProvider =
-    NotifierProvider<MusicPlayerNotifier, MusicPlayerState>(() {
-      return MusicPlayerNotifier();
-    });
-
-/// Provider to get current song
-final currentSongProvider = Provider<Song?>((ref) {
-  return ref.watch(musicPlayerProvider).currentSong;
-});
-
-/// Provider to get playlist
-final playlistProvider = Provider<List<Song>>((ref) {
-  return ref.watch(musicPlayerProvider).playlist;
-});
-
-/// Provider to get playback state
-final playbackStateProvider = Provider<PlaybackState>((ref) {
-  return ref.watch(musicPlayerProvider).playbackState;
-});
-
-/// Provider to get current position
-final currentPositionProvider = Provider<Duration>((ref) {
-  return ref.watch(musicPlayerProvider).currentPosition;
-});
-
-/// Provider to get progress percentage
-final progressProvider = Provider<double>((ref) {
-  final playerState = ref.watch(musicPlayerProvider);
-  if (playerState.totalDuration.inMilliseconds == 0) return 0;
-  return (playerState.currentPosition.inMilliseconds /
-          playerState.totalDuration.inMilliseconds)
-      .clamp(0, 1);
-});

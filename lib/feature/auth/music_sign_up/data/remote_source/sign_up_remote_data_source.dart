@@ -6,7 +6,7 @@ import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_reque
 
 // ignore: one_member_abstracts
 abstract class SignUpRemoteDataSource {
-  Future<User> signUp(SignUpRequestModel signUpRequest);
+  Future<User> signUp(AuthSignUpRequestModel signUpRequest);
 }
 
 class SignUpRemoteDataSourceImpl extends SignUpRemoteDataSource {
@@ -18,7 +18,7 @@ class SignUpRemoteDataSourceImpl extends SignUpRemoteDataSource {
   final FirebaseFirestore firebaseFirestore;
 
   @override
-  Future<User> signUp(SignUpRequestModel signUpRequest) async {
+  Future<User> signUp(AuthSignUpRequestModel signUpRequest) async {
     try {
       //* Create user in Firebase Authentication
       final userCredential = await firebaseAuth.createUserWithEmailAndPassword(

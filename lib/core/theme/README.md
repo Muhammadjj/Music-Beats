@@ -125,7 +125,7 @@ class AppShell extends ConsumerWidget {
               color: theme.colorScheme.surface,
               border: Border(
                 bottom: BorderSide(
-                  color: theme.colorScheme.outline.withOpacity(0.2),
+                  color: theme.colorScheme.outline.withValues(alpha:0.2),
                 ),
               ),
             ),
@@ -295,7 +295,7 @@ class AdminThemeVariant {
   static ThemeData getAdminTheme(ThemeData baseTheme) {
     return baseTheme.copyWith(
       appBarTheme: baseTheme.appBarTheme.copyWith(
-        backgroundColor: AppThemeConfig.primaryBrand.withOpacity(0.9),
+        backgroundColor: AppThemeConfig.primaryBrand.withValues(alpha:0.9),
       ),
       bottomNavigationBarTheme: baseTheme.bottomNavigationBarTheme.copyWith(
         selectedItemColor: AppThemeConfig.accentBrand,

@@ -1,13 +1,15 @@
 import 'dart:ui' as ui;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:music_beats/core/service/audio_player_provider/audio_service_provider.dart';
 import 'package:music_beats/export/export.dart';
+import 'package:music_beats/feature/music_player/domain/models/music_player_song_model.dart';
 import 'package:music_beats/feature/music_player/domain/models/player_state_model.dart';
-import 'package:music_beats/feature/music_player/presentation/providers/audio_service_provider.dart';
-import 'package:music_beats/feature/music_player/presentation/providers/music_player_provider.dart';
+import 'package:music_beats/feature/music_player/domain/music_player_provider.dart';
 import 'package:music_beats/feature/music_player/presentation/widgets/widgets.dart';
+import 'package:share_plus/share_plus.dart';
 
 class MusicPlayerScreen extends ConsumerStatefulWidget {
   const MusicPlayerScreen({super.key});
@@ -84,15 +86,11 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
                   title: 'Music Player',
                   backgroundColor: Colors.transparent,
                   onBackPressed: () => context.pop(),
+                  leadingIcon: Icon(LucideIcons.chevronDown, size: 24.sp),
                   actions: [
                     IconButton(
                       icon: Icon(LucideIcons.share2, size: 20.sp),
-                      onPressed: () {
-                        CustomSnackbarWidget.showInfoSnackbar(
-                          context: context,
-                          message: 'Share feature coming soon!',
-                        );
-                      },
+                      onPressed: () => _shareSong(song),
                     ),
                     IconButton(
                       icon: Icon(LucideIcons.moreVertical, size: 20.sp),
@@ -226,6 +224,26 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
         ],
       ),
     );
+  }
+
+  //! Share the current song
+  Future<void> _shareSong(MusicPlayerSongModel song) async {
+    try {
+      final message =
+          'Check out "${song.title}" by ${song.artist} on Music Beats! and link ${song.albumArtUrl}🎵';
+
+      await Share.share(
+        message,
+        subject: 'Listen to ${song.title}',
+      );
+    } catch (e) {
+      if (mounted) {
+        CustomSnackbarWidget.showErrorSnackbar(
+          context: context,
+          message: 'Failed to share song',
+        );
+      }
+    }
   }
 
   Future<void> _showMoreOptions(BuildContext context) async {

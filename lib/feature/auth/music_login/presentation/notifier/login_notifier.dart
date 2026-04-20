@@ -17,7 +17,7 @@ class LoginLoading extends LoginState {
 
 class LoginSuccess extends LoginState {
   LoginSuccess({this.googleAuthData});
-  final SignUpRequestModel? googleAuthData;
+  final AuthSignUpRequestModel? googleAuthData;
 }
 
 class LoginError extends LoginState {
@@ -36,12 +36,12 @@ class LoginNotifier extends Notifier<LoginState> {
     required String email,
     required String password,
   }) async {
-    state = LoginLoading(actionType: 'email');
+    state = LoginLoading();
 
     try {
       final useCase = ref.watch(loginUseCaseProvider);
 
-      final loginRequest = LoginRequestModel(
+      final loginRequest = AuthLoginRequestModel(
         email: email,
         password: password,
       );

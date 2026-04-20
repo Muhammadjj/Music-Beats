@@ -5,26 +5,26 @@ import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/domai
 
 //! Get User Profile Use Case
 class GetUserProfileUseCase
-    extends UseCaseWithParams<SignUpRequestModel, String> {
+    extends UseCaseWithParams<AuthSignUpRequestModel, String> {
   GetUserProfileUseCase({required this.repository});
 
   final ProfileRepository repository;
 
   @override
-  ResultFuture<SignUpRequestModel> call(String uid) async {
+  ResultFuture<AuthSignUpRequestModel> call(String uid) async {
     return repository.getUserProfile(uid);
   }
 }
 
 //! Update User Profile Use Case
 class UpdateUserProfileUseCase
-    extends UseCaseWithParams<void, SignUpRequestModel> {
+    extends UseCaseWithParams<void, AuthSignUpRequestModel> {
   UpdateUserProfileUseCase({required this.repository});
 
   final ProfileRepository repository;
 
   @override
-  ResultFuture<void> call(SignUpRequestModel profile) async {
+  ResultFuture<void> call(AuthSignUpRequestModel profile) async {
     return repository.updateUserProfile(profile);
   }
 }

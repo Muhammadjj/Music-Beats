@@ -176,7 +176,7 @@ class DynamicThemeConfig {
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return primaryColor.withOpacity(0.5);
+            return primaryColor.withValues(alpha: 0.5);
           }
           return isDark ? ThemeConstants.grey700 : ThemeConstants.grey300;
         }),

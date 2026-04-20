@@ -1,5 +1,5 @@
-class LoginRequestModel {
-  LoginRequestModel({
+class AuthLoginRequestModel {
+  AuthLoginRequestModel({
     required this.email,
     required this.password,
   });

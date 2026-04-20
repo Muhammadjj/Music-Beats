@@ -1,7 +1,7 @@
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/entities/playlist_entity.dart';
 
-class PlaylistModel extends PlaylistEntity {
-  const PlaylistModel({
+class HomeMusicPlaylistModel extends PlaylistEntity {
+  const HomeMusicPlaylistModel({
     required super.id,
     required super.title,
     required super.subtitle,
@@ -9,12 +9,12 @@ class PlaylistModel extends PlaylistEntity {
     required super.url,
   });
 
-  factory PlaylistModel.fromJson(Map<String, dynamic> json) {
+  factory HomeMusicPlaylistModel.fromJson(Map<String, dynamic> json) {
     final data = (json['details'] is Map<String, dynamic>)
         ? json['details'] as Map<String, dynamic>
         : json;
 
-    return PlaylistModel(
+    return HomeMusicPlaylistModel(
       id: _safeString(data['id']),
       title: _safeString(data['title'] ?? data['name'] ?? 'Unknown Playlist'),
       subtitle: _safeString(data['subtitle'] ?? data['description'] ?? ''),
@@ -46,14 +46,14 @@ class PlaylistModel extends PlaylistEntity {
     };
   }
 
-  PlaylistModel copyWith({
+  HomeMusicPlaylistModel copyWith({
     String? id,
     String? title,
     String? subtitle,
     String? imageUrl,
     String? url,
   }) {
-    return PlaylistModel(
+    return HomeMusicPlaylistModel(
       id: id ?? this.id,
       title: title ?? this.title,
       subtitle: subtitle ?? this.subtitle,
@@ -72,7 +72,7 @@ class PlaylistModel extends PlaylistEntity {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is PlaylistModel &&
+      other is HomeMusicPlaylistModel &&
           runtimeType == other.runtimeType &&
           id == other.id;
 

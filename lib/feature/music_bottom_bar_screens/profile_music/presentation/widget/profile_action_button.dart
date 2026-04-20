@@ -51,9 +51,8 @@ class ProfileActionButton extends StatelessWidget {
               SizedBox(
                 width: 16.w,
                 height: 16.h,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.w,
-                  valueColor: AlwaysStoppedAnimation<Color>(bgColor),
+                child: const MusicLoadingWidget(
+                  size: 12,
                 ),
               ),
             if (isLoading) SizedBox(width: 8.w),

@@ -1,4 +1,4 @@
-import 'package:music_beats/feature/music_player/domain/models/song_model.dart';
+import 'package:music_beats/feature/music_player/domain/models/music_player_song_model.dart';
 
 enum PlaybackState { idle, loading, playing, paused, stopped, error }
 
@@ -6,6 +6,7 @@ enum PlayerRepeatMode { off, one, all }
 
 enum ShuffleMode { off, all }
 
+// ! Music Player State Model
 class MusicPlayerState {
   const MusicPlayerState({
     required this.playbackState,
@@ -24,8 +25,8 @@ class MusicPlayerState {
     required this.showQueue,
   });
   final PlaybackState playbackState;
-  final Song? currentSong;
-  final List<Song> playlist;
+  final MusicPlayerSongModel? currentSong;
+  final List<MusicPlayerSongModel> playlist;
   final int currentIndex;
   final Duration currentPosition;
   final Duration totalDuration;
@@ -39,7 +40,7 @@ class MusicPlayerState {
   final bool showQueue;
 
   /// Get next song in playlist
-  Song? get nextSong {
+  MusicPlayerSongModel? get nextSong {
     if (currentIndex + 1 < playlist.length) {
       return playlist[currentIndex + 1];
     }
@@ -47,7 +48,7 @@ class MusicPlayerState {
   }
 
   /// Get previous song in playlist
-  Song? get previousSong {
+  MusicPlayerSongModel? get previousSong {
     if (currentIndex > 0) {
       return playlist[currentIndex - 1];
     }
@@ -70,8 +71,8 @@ class MusicPlayerState {
   /// Create a copy with modified fields
   MusicPlayerState copyWith({
     PlaybackState? playbackState,
-    Song? currentSong,
-    List<Song>? playlist,
+    MusicPlayerSongModel? currentSong,
+    List<MusicPlayerSongModel>? playlist,
     int? currentIndex,
     Duration? currentPosition,
     Duration? totalDuration,

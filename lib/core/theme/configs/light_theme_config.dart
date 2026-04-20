@@ -21,8 +21,8 @@ class LightThemeConfig {
       // ============ PRIMARY SWATCH ============
       primarySwatch: _createMaterialColor(ThemeConstants.lightPrimary),
       primaryColor: ThemeConstants.lightPrimary,
-      primaryColorLight: ThemeConstants.lightPrimary.withOpacity(0.7),
-      primaryColorDark: ThemeConstants.lightPrimary.withOpacity(0.9),
+      primaryColorLight: ThemeConstants.lightPrimary.withValues(alpha: 0.7),
+      primaryColorDark: ThemeConstants.lightPrimary.withValues(alpha: 0.9),
 
       // ============ ACCENT COLORS ============
       focusColor: ThemeConstants.focusColor,
@@ -289,7 +289,7 @@ class LightThemeConfig {
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return ThemeConstants.lightPrimary.withOpacity(0.5);
+            return ThemeConstants.lightPrimary.withValues(alpha: 0.5);
           }
           return ThemeConstants.grey300;
         }),
