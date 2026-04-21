@@ -7,6 +7,10 @@ import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/mod
 abstract class JioSaavnRemoteDataSource {
   Future<List<AlbumResponse>> getTopCharts();
   Future<List<HomeMusicTrackModel>> getDailyTrending();
+  Future<HomeMusicTrackModel?> searchSongByTitleAndArtist(
+    String title,
+    String artist,
+  );
 }
 
 class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
@@ -130,6 +134,45 @@ class JioSaavnRemoteDataSourceImpl implements JioSaavnRemoteDataSource {
     } on Failure catch (e) {
       log('Error fetching daily trending songs: ${e.message}', error: e);
       return [];
+    }
+  }
+
+  //! Search song by title and artist (for enriching Billboard charts)
+  @override
+  Future<HomeMusicTrackModel?> searchSongByTitleAndArtist(
+    String title,
+    String artist,
+  ) async {
+    try {
+      final searchQuery = '$title $artist';
+      final searchResponse = await _jiosaavn.search.songs(searchQuery);
+      final searchResults = (searchResponse.results) as List;
+
+      if (searchResults.isEmpty) {
+        log('No JioSaavn results for: $searchQuery', name: 'JioSaavn');
+        return null;
+      }
+
+      // Get first result ID
+      final firstResult = searchResults.first as dynamic;
+      final id = firstResult.id?.toString() ?? '';
+
+      if (id.isEmpty) return null;
+
+      // Fetch full song details
+      final fullSongs = await _jiosaavn.songs.detailsById([id]);
+
+      if (fullSongs.isEmpty) return null;
+
+      final track = _songResponseToTrack(fullSongs.first);
+      return track;
+    } catch (e) {
+      log(
+        'Error searching song by title/artist: $e',
+        name: 'JioSaavn',
+        error: e,
+      );
+      return null;
     }
   }
 
