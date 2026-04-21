@@ -7,7 +7,7 @@ import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/home_providers.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/extensions/track_to_song_extension.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/providers/async_album_songs_provider.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/notifiers_providers/async_album_songs_provider.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/view/album_songs_screen.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/widget/home_widgets.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/widget/widget.dart';

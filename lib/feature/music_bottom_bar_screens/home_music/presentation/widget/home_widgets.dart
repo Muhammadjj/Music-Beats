@@ -8,7 +8,7 @@ import 'package:music_beats/core/service/audio_player_provider/audio_service_pro
 import 'package:music_beats/core/shared/music_item_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/home_providers.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/notifiers/home_state.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/notifiers_providers/home_state.dart';
 import 'package:music_beats/feature/music_player/domain/models/music_player_song_model.dart';
 import 'package:music_beats/feature/music_player/domain/models/player_state_model.dart';
 import 'package:music_beats/feature/music_player/domain/music_player_provider.dart';
@@ -235,88 +235,114 @@ class DailyTrendingWidget extends ConsumerWidget {
         .map((track) => MusicItemSpecialModel.fromTrackModel(track))
         .toList();
 
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: trackItems.length,
-            itemBuilder: (context, index) {
-              final item = trackItems[index];
-              return GestureDetector(
+    return SizedBox(
+      height: 180.h,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          itemCount: trackItems.length,
+          itemBuilder: (context, index) {
+            final item = trackItems[index];
+            return Padding(
+              padding: EdgeInsets.only(right: 12.w),
+              child: GestureDetector(
                 onTap: () => onTrackTap(index, dailyTrending),
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: 12.h),
-                  child: Row(
+                child: Container(
+                  width: 140.w,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.r),
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? Colors.grey[900]
+                        : Colors.grey[50],
+                    border: Border.all(
+                      color: Colors.grey[300]!,
+                      width: 1,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.08),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Column(
                     children: [
                       // Album Art
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(8.r),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(12.r),
+                          topRight: Radius.circular(12.r),
+                        ),
                         child: Image.network(
                           item.image.isEmpty
-                              ? 'https://via.placeholder.com/50'
+                              ? 'https://via.placeholder.com/140'
                               : item.image,
-                          width: 50.w,
-                          height: 50.w,
+                          width: double.infinity,
+                          height: 100.h,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) {
                             return Container(
-                              width: 50.w,
-                              height: 50.w,
+                              width: double.infinity,
+                              height: 100.h,
                               color: Colors.grey[400],
                               child: const Icon(LucideIcons.music),
                             );
                           },
                         ),
                       ),
-                      SizedBox(width: 12.w),
                       // Song Info
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              item.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 13.sp,
-                                fontWeight: FontWeight.w600,
+                        child: Padding(
+                          padding: EdgeInsets.all(8.w),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    item.title,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 11.sp,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  SizedBox(height: 4.h),
+                                  Text(
+                                    item.subtitle,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 9.sp,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                            SizedBox(height: 4.h),
-                            Text(
-                              item.subtitle,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 11.sp,
-                                color: Colors.grey,
+                              Text(
+                                item.duration ?? '0:00',
+                                style: TextStyle(
+                                  fontSize: 9.sp,
+                                  color: Colors.grey[600],
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: 8.w),
-                      // Duration
-                      Text(
-                        item.duration ?? '0:00',
-                        style: TextStyle(
-                          fontSize: 11.sp,
-                          color: Colors.grey,
+                            ],
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ),
-              );
-            },
-          ),
-        ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
