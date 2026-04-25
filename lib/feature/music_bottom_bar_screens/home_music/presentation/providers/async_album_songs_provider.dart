@@ -32,7 +32,6 @@ class AsyncAlbumSongsNotifier
             songs.add(track);
           }
         } catch (songError) {
-          // Skip songs that can't be converted
           continue;
         }
       }
@@ -102,8 +101,7 @@ class AsyncAlbumSongsNotifier
   }
 }
 
-/// Family provider for fetching album songs with AsyncValue
-/// Usage: asyncAlbumSongsProvider.family('albumId')
+//! Family provider for fetching album songs with AsyncValue
 final StateNotifierProviderFamily<
   AsyncAlbumSongsNotifier,
   AsyncValue<List<HomeMusicTrackModel>>,

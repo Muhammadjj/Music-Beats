@@ -1,18 +1,18 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+part of 'widget.dart';
 
 /// Widget for displaying individual offline song card
 class OfflineSongCard extends StatelessWidget {
   final String title;
   final String artist;
   final String size;
+  final String? badgeText;
   final VoidCallback onTap;
 
   const OfflineSongCard({
     required this.title,
     required this.artist,
     required this.size,
+    this.badgeText,
     required this.onTap,
     super.key,
   });
@@ -107,21 +107,53 @@ class OfflineSongCard extends StatelessWidget {
             ),
             SizedBox(width: 8.w),
 
-            // Download Status Indicator
-            Container(
-              width: 40.w,
-              height: 40.h,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: theme.colorScheme.primary.withValues(alpha: 0.15),
-              ),
-              child: Center(
-                child: Icon(
-                  LucideIcons.checkCircle,
-                  size: 20.sp,
-                  color: theme.colorScheme.primary,
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (badgeText != null) ...[
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 4.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.secondary.withValues(
+                        alpha: 0.15,
+                      ),
+                      borderRadius: BorderRadius.circular(999.r),
+                      border: Border.all(
+                        color: theme.colorScheme.secondary.withValues(
+                          alpha: 0.25,
+                        ),
+                      ),
+                    ),
+                    child: Text(
+                      badgeText!,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.secondary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 8.h),
+                ],
+                // Download Status Indicator
+                Container(
+                  width: 40.w,
+                  height: 40.h,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: theme.colorScheme.primary.withValues(alpha: 0.15),
+                  ),
+                  child: Center(
+                    child: Icon(
+                      LucideIcons.checkCircle,
+                      size: 20.sp,
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
           ],
         ),

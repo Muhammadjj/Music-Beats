@@ -1,3 +1,6 @@
-export 'manage_option_card.dart';
-export 'offline_song_card.dart';
-export 'storage_info_card.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:music_beats/export/export.dart';
+
+part 'manage_option_card.dart';
+part 'offline_song_card.dart';
+part 'storage_info_card.dart';
