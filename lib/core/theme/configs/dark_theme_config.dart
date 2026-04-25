@@ -32,6 +32,28 @@ class DarkThemeConfig {
       canvasColor: ThemeConstants.darkSurface,
       cardColor: ThemeConstants.darkSurface,
       dialogBackgroundColor: ThemeConstants.darkSurface,
+      dialogTheme: const DialogThemeData(
+        backgroundColor: ThemeConstants.darkSurface,
+        elevation: ThemeConstants.elevation12,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(ThemeConstants.radiusLarge),
+          ),
+        ),
+        titleTextStyle: TextStyle(
+          fontFamily: 'Unageo',
+          color: ThemeConstants.darkOnSurface,
+          fontSize: ThemeConstants.fontSizeXLarge,
+          fontWeight: ThemeConstants.fontWeightSemiBold,
+        ),
+        contentTextStyle: TextStyle(
+          fontFamily: 'ReThink-Sans',
+          color: ThemeConstants.darkOnSurface,
+          fontSize: ThemeConstants.fontSizeMedium,
+          fontWeight: ThemeConstants.fontWeightRegular,
+          height: ThemeConstants.lineHeightRelaxed,
+        ),
+      ),
 
       // ============ DIVIDER & DISABLED ============
       dividerColor: ThemeConstants.grey700,

@@ -89,6 +89,7 @@ dependencies:
   # http: ^1.1.0
 # ! Using crypto for generating unique file IDs and hashing
   crypto: ^3.0.7
+  # ! Using connectivity_plus for global internet status monitoring
   connectivity_plus: ^7.1.1
 
 

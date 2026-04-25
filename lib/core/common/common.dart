@@ -13,3 +13,4 @@ part 'custom_snackbar_widget.dart';
 part 'custom_text_field.dart';
 part 'generic_list_screen.dart';
 part 'music_loading_widget.dart';
+part 'offline_internet_connection_dialog_widget.dart';
