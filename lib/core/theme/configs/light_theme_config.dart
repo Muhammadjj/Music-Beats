@@ -35,6 +35,28 @@ class LightThemeConfig {
       canvasColor: ThemeConstants.lightSurface,
       cardColor: ThemeConstants.lightSurface,
       dialogBackgroundColor: ThemeConstants.lightSurface,
+      dialogTheme: const DialogThemeData(
+        backgroundColor: ThemeConstants.lightSurface,
+        elevation: ThemeConstants.elevation12,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(ThemeConstants.radiusLarge),
+          ),
+        ),
+        titleTextStyle: TextStyle(
+          fontFamily: 'Unageo',
+          color: ThemeConstants.lightOnSurface,
+          fontSize: ThemeConstants.fontSizeXLarge,
+          fontWeight: ThemeConstants.fontWeightSemiBold,
+        ),
+        contentTextStyle: TextStyle(
+          fontFamily: 'ReThink-Sans',
+          color: ThemeConstants.lightOnSurface,
+          fontSize: ThemeConstants.fontSizeMedium,
+          fontWeight: ThemeConstants.fontWeightRegular,
+          height: ThemeConstants.lineHeightRelaxed,
+        ),
+      ),
 
       // ============ DIVIDER & DISABLED ============
       dividerColor: ThemeConstants.dividerColor,

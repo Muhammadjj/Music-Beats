@@ -79,6 +79,19 @@ dependencies:
   equatable: ^2.0.5
 # ! Using Cached Network Image for efficient image loading
   cached_network_image: ^3.3.1
+# ! Using File Picker for device audio import
+  file_picker: ^8.1.7
+# ! Using Path helpers for filename parsing
+  path: ^1.9.0
+# ! Using path_provider for accessing device directories (app cache, documents)
+  path_provider: ^2.1.5
+# ! Using http for downloading files with progress tracking
+  # http: ^1.1.0
+# ! Using crypto for generating unique file IDs and hashing
+  crypto: ^3.0.7
+  # ! Using connectivity_plus for global internet status monitoring
+  connectivity_plus: ^7.1.1
+
 
 
 

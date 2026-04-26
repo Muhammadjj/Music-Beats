@@ -69,6 +69,8 @@ class _BottomBarMusicAppState extends ConsumerState<BottomBarMusicApp> {
   @override
   Widget build(BuildContext context) {
     final playlistState = ref.watch(globalPlaylistProvider);
+    final playerState = ref.watch(musicPlayerProvider);
+    final currentSong = playerState.currentSong ?? playlistState.currentSong;
 
     return PopScope(
       canPop: false,
@@ -96,7 +98,7 @@ class _BottomBarMusicAppState extends ConsumerState<BottomBarMusicApp> {
         body: Stack(
           children: [
             widget.navigationShell,
-            if (playlistState.isNotEmpty)
+            if (playlistState.isNotEmpty && currentSong != null)
               Miniplayer(
                 minHeight: 70.h,
                 maxHeight: MediaQuery.sizeOf(context).height,
@@ -111,7 +113,7 @@ class _BottomBarMusicAppState extends ConsumerState<BottomBarMusicApp> {
                     },
 
                     child: CollapsedMiniPlayerWidget(
-                      currentSong: playlistState.currentSong!,
+                      currentSong: currentSong,
                     ),
                   );
                 },

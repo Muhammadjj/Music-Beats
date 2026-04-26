@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:music_beats/core/network/services/connectivity_service.dart';
 import 'package:music_beats/core/theme/export.dart';
 import 'package:music_beats/export/export.dart';
 
@@ -11,6 +12,21 @@ class MusicBeats extends ConsumerStatefulWidget {
 
 class _MusicBeatsState extends ConsumerState<MusicBeats> {
   @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ConnectivityService().start();
+    });
+  }
+
+  @override
+  void dispose() {
+    ConnectivityService().stop();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final themeData = ref.watch(themeProvider);
     return ScreenUtilInit(
@@ -20,6 +36,7 @@ class _MusicBeatsState extends ConsumerState<MusicBeats> {
       builder: (context, child) => child!,
       child: MaterialApp.router(
         routerConfig: appRouter,
+        scaffoldMessengerKey: NavigationHelper.scaffoldState,
         title: 'Music Beats',
         debugShowCheckedModeBanner: false,
         theme: themeData,

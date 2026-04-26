@@ -1,20 +1,27 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Audio Playback Permissions -->
-    <!-- Required for streaming audio over the network -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ==================== INTERNET & NETWORK ==================== -->
+    <!-- Required for streaming audio and downloading songs -->
     <uses-permission android:name="android.permission.INTERNET" />
     
+    <!-- ==================== AUDIO PLAYBACK ==================== -->
     <!-- Required to prevent device from sleeping during audio playback -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     
-    <!-- Required to read audio files from device storage (API 30+) -->
+    <!-- ==================== STORAGE PERMISSIONS (2026 Standards) ==================== -->
+    <!-- For Android 13+ (API 33+): Read specific media types instead of all files -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     
-    <!-- Fallback for devices below API 30 -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <!-- For storing downloaded songs in app-specific directory (scoped storage compliant) -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
     
-    <!-- Optional: Required if you want to modify/write audio files -->
+    <!-- Fallback for devices below Android 6.0 (API < 23) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     
+    <!-- ==================== SHARING & INTENT ==================== -->
     <!-- Required for sharing functionality to query available apps -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 

@@ -1,17 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:jiosaavn/jiosaavn.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-import 'package:music_beats/core/common/common.dart';
-import 'package:music_beats/core/service/audio_player_provider/audio_service_provider.dart';
-import 'package:music_beats/core/shared/music_item_model.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/home_providers.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home_music/presentation/notifiers/home_state.dart';
-import 'package:music_beats/feature/music_player/domain/models/music_player_song_model.dart';
-import 'package:music_beats/feature/music_player/domain/models/player_state_model.dart';
-import 'package:music_beats/feature/music_player/domain/music_player_provider.dart';
+part of 'widget.dart';
 
 class TopChartsCarouselWidget extends ConsumerWidget {
   const TopChartsCarouselWidget({
@@ -87,35 +74,50 @@ class TopChartsCarouselWidget extends ConsumerWidget {
       ),
     );
   }
+}
 
-  Widget _buildErrorWidget({
-    required String error,
-    required void Function() onRetry,
-  }) {
-    return Padding(
-      padding: EdgeInsets.all(24.w),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(LucideIcons.alertCircle, size: 48.sp, color: Colors.red),
-          SizedBox(height: 16.h),
-          const Text('Error'),
-          SizedBox(height: 8.h),
-          Text(
-            error,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12.sp, color: Colors.grey),
-          ),
-          SizedBox(height: 24.h),
-          ElevatedButton.icon(
-            icon: Icon(LucideIcons.refreshCw),
-            label: const Text('Retry'),
-            onPressed: onRetry,
-          ),
-        ],
-      ),
-    );
-  }
+Widget _buildErrorWidget({
+  required String error,
+  required void Function() onRetry,
+}) {
+  return Consumer(
+    builder: (context, ref, child) {
+      final theme = Theme.of(context);
+      return Padding(
+        padding: EdgeInsets.all(24.w),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              LucideIcons.alertCircle,
+              size: 48.sp,
+              color: theme.colorScheme.error,
+            ),
+            SizedBox(height: 16.h),
+            Text(
+              'Error',
+              style: theme.textTheme.titleMedium,
+            ),
+            SizedBox(height: 8.h),
+            Text(
+              error,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 12.sp,
+                color: theme.textTheme.bodyMedium?.color,
+              ),
+            ),
+            SizedBox(height: 24.h),
+            ElevatedButton.icon(
+              icon: Icon(LucideIcons.refreshCw),
+              label: const Text('Retry'),
+              onPressed: onRetry,
+            ),
+          ],
+        ),
+      );
+    },
+  );
 }
 
 /// Top Charts Card using unified HomeMusicItemModel
@@ -126,8 +128,8 @@ class _TopChartsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.hardEdge,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20.r),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -203,9 +205,9 @@ class DailyTrendingWidget extends ConsumerWidget {
 
   final HomeState homeState;
   final void Function(int, List<HomeMusicTrackModel>) onTrackTap;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
     if (homeState.isLoadingDailyTrending) {
       return Padding(
         padding: EdgeInsets.all(16.w),
@@ -235,88 +237,123 @@ class DailyTrendingWidget extends ConsumerWidget {
         .map((track) => MusicItemSpecialModel.fromTrackModel(track))
         .toList();
 
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: trackItems.length,
-            itemBuilder: (context, index) {
-              final item = trackItems[index];
-              return GestureDetector(
+    return SizedBox(
+      height: 180.h,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          itemCount: trackItems.length,
+          itemBuilder: (context, index) {
+            final item = trackItems[index];
+            return Padding(
+              padding: EdgeInsets.only(right: 12.w),
+              child: GestureDetector(
                 onTap: () => onTrackTap(index, dailyTrending),
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: 12.h),
-                  child: Row(
+                child: Container(
+                  width: 140.w,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.r),
+                    color: theme.cardColor,
+                    border: Border.all(
+                      color: theme.dividerColor.withValues(alpha: 0.1),
+                      width: 1,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: theme.shadowColor.withValues(alpha: 0.05),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Column(
                     children: [
                       // Album Art
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(8.r),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(12.r),
+                          topRight: Radius.circular(12.r),
+                        ),
                         child: Image.network(
                           item.image.isEmpty
-                              ? 'https://via.placeholder.com/50'
+                              ? 'https://via.placeholder.com/140'
                               : item.image,
-                          width: 50.w,
-                          height: 50.w,
+                          width: double.infinity,
+                          height: 100.h,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) {
                             return Container(
-                              width: 50.w,
-                              height: 50.w,
+                              width: double.infinity,
+                              height: 100.h,
                               color: Colors.grey[400],
                               child: const Icon(LucideIcons.music),
                             );
                           },
                         ),
                       ),
-                      SizedBox(width: 12.w),
                       // Song Info
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              item.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 13.sp,
-                                fontWeight: FontWeight.w600,
+                        child: Padding(
+                          padding: EdgeInsets.all(8.w),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    item.title,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 11.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: Theme.of(
+                                        context,
+                                      ).textTheme.bodyLarge?.color,
+                                    ),
+                                  ),
+                                  SizedBox(height: 4.h),
+                                  Text(
+                                    item.subtitle,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 9.sp,
+                                      color: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.color
+                                          ?.withValues(alpha: 0.6),
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                            SizedBox(height: 4.h),
-                            Text(
-                              item.subtitle,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 11.sp,
-                                color: Colors.grey,
+                              Text(
+                                item.duration ?? '0:00',
+                                style: TextStyle(
+                                  fontSize: 9.sp,
+                                  color: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.color
+                                      ?.withValues(alpha: 0.7),
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: 8.w),
-                      // Duration
-                      Text(
-                        item.duration ?? '0:00',
-                        style: TextStyle(
-                          fontSize: 11.sp,
-                          color: Colors.grey,
+                            ],
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ),
-              );
-            },
-          ),
-        ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -325,28 +362,43 @@ class DailyTrendingWidget extends ConsumerWidget {
     required String error,
     required void Function() onRetry,
   }) {
-    return Padding(
-      padding: EdgeInsets.all(24.w),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(LucideIcons.alertCircle, size: 48.sp, color: Colors.red),
-          SizedBox(height: 16.h),
-          const Text('Error'),
-          SizedBox(height: 8.h),
-          Text(
-            error,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12.sp, color: Colors.grey),
+    return Consumer(
+      builder: (context, ref, child) {
+        final theme = Theme.of(context);
+        return Padding(
+          padding: EdgeInsets.all(24.w),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                LucideIcons.alertCircle,
+                size: 48.sp,
+                color: theme.colorScheme.error,
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                'Error',
+                style: theme.textTheme.titleMedium,
+              ),
+              SizedBox(height: 8.h),
+              Text(
+                error,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: theme.textTheme.bodyMedium?.color,
+                ),
+              ),
+              SizedBox(height: 24.h),
+              ElevatedButton.icon(
+                icon: Icon(LucideIcons.refreshCw),
+                label: const Text('Retry'),
+                onPressed: onRetry,
+              ),
+            ],
           ),
-          SizedBox(height: 24.h),
-          ElevatedButton.icon(
-            icon: Icon(LucideIcons.refreshCw),
-            label: const Text('Retry'),
-            onPressed: onRetry,
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
@@ -364,45 +416,71 @@ class CollapsedMiniPlayerWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final playerState = ref.watch(musicPlayerProvider);
     final isPlaying = playerState.playbackState == PlaybackState.playing;
-
+    final theme = Theme.of(context);
+    final audioPlayer = ref.read(audioPlayerServiceProvider);
     return Container(
+      // margin: EdgeInsets.only(bottom: 8.h, left: 16.w, right: 16.w),
+      // padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: Theme.of(context).brightness == Brightness.dark
-            ? Colors.grey[900]
-            : Colors.grey[200],
+        color: theme.cardColor,
+        borderRadius: BorderRadius.circular(18.r),
+        border: Border.all(
+          color: theme.dividerColor.withValues(alpha: 0.35),
+          width: 1,
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
-            blurRadius: 10,
-            offset: const Offset(0, -2),
+            color: theme.shadowColor.withValues(alpha: 0.22),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
           ),
         ],
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            theme.cardColor,
+            theme.cardColor.withValues(alpha: 0.94),
+          ],
+        ),
       ),
       child: Row(
         children: [
-          Padding(
-            padding: EdgeInsets.all(8.w),
+          Container(
+            padding: EdgeInsets.all(2.w),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: theme.dividerColor.withValues(alpha: 0.45),
+                width: 1,
+              ),
+            ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(8.r),
+              borderRadius: BorderRadius.circular(999.r),
               child: Image.network(
                 currentSong.albumArtUrl,
-                width: 50.w,
-                height: 50.h,
+                width: 48.w,
+                height: 48.h,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   return Container(
-                    width: 50.w,
-                    height: 50.h,
+                    width: 48.w,
+                    height: 48.h,
                     decoration: BoxDecoration(
-                      color: Colors.grey[400],
-                      borderRadius: BorderRadius.circular(8.r),
+                      color: theme.dividerColor.withValues(alpha: 0.18),
+                      shape: BoxShape.circle,
                     ),
-                    child: const Icon(LucideIcons.music),
+                    child: Icon(
+                      LucideIcons.music,
+                      color: theme.textTheme.bodyMedium?.color,
+                      size: 20.sp,
+                    ),
                   );
                 },
               ),
             ),
           ),
+          SizedBox(width: 12.w),
           Expanded(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -412,39 +490,112 @@ class CollapsedMiniPlayerWidget extends ConsumerWidget {
                   currentSong.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.bold,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: theme.textTheme.bodyLarge?.color,
                   ),
                 ),
+                SizedBox(height: 3.h),
                 Text(
                   currentSong.artist,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 10.sp,
-                    color: Colors.grey,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.textTheme.bodyMedium?.color?.withValues(
+                      alpha: 0.72,
+                    ),
                   ),
+                ),
+                SizedBox(height: 8.h),
+                StreamBuilder<Duration>(
+                  stream: audioPlayer.positionStream,
+                  initialData: playerState.currentPosition,
+                  builder: (context, snapshot) {
+                    final currentPosition = snapshot.data ?? Duration.zero;
+                    final totalDuration = playerState.totalDuration;
+                    final progress = totalDuration.inMilliseconds <= 0
+                        ? 0.0
+                        : (currentPosition.inMilliseconds /
+                                  totalDuration.inMilliseconds)
+                              .clamp(0.0, 1.0);
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(999.r),
+                          child: LinearProgressIndicator(
+                            minHeight: 3.h,
+                            value: progress,
+                            backgroundColor: theme.dividerColor.withValues(
+                              alpha: 0.18,
+                            ),
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              theme.colorScheme.primary.withValues(alpha: 0.85),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 4.h),
+                        Text(
+                          '${_formatDuration(currentPosition)} / ${_formatDuration(totalDuration)}',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            fontSize: 9.sp,
+                            color: theme.textTheme.bodyMedium?.color
+                                ?.withValues(
+                                  alpha: 0.55,
+                                ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ],
             ),
           ),
-          IconButton(
-            icon: Icon(
-              isPlaying ? LucideIcons.pause : LucideIcons.play,
-              size: 20.sp,
+          SizedBox(width: 10.w),
+          Container(
+            width: 42.w,
+            height: 42.w,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: theme.colorScheme.primary,
+              boxShadow: [
+                BoxShadow(
+                  color: theme.colorScheme.primary.withValues(alpha: 0.28),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
-            onPressed: () async {
-              if (isPlaying) {
-                await ref.read(audioPlayerServiceProvider).pause();
-              } else {
-                await ref.read(audioPlayerServiceProvider).play();
-              }
-            },
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () async {
+                  if (isPlaying) {
+                    await ref.read(audioPlayerServiceProvider).pause();
+                  } else {
+                    await ref.read(audioPlayerServiceProvider).play();
+                  }
+                },
+                child: Icon(
+                  isPlaying ? LucideIcons.pause : LucideIcons.play,
+                  size: 20.sp,
+                  color: theme.colorScheme.onPrimary,
+                ),
+              ),
+            ),
           ),
         ],
       ),
     );
+  }
+
+  String _formatDuration(Duration duration) {
+    final minutes = duration.inMinutes;
+    final seconds = duration.inSeconds.remainder(60);
+    return '$minutes:${seconds.toString().padLeft(2, '0')}';
   }
 }
 

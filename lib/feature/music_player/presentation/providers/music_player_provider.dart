@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:music_beats/core/network/export.dart';
 import 'package:music_beats/core/service/audio_player_provider/audio_player_service.dart';
 import 'package:music_beats/core/service/audio_player_provider/audio_service_provider.dart';
@@ -25,10 +27,37 @@ const MusicPlayerState initialPlayerState = MusicPlayerState(
 ///! Music Player Notifier with Audio Playback Integration
 class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
   late AudioPlayerService _audioPlayerService;
+  StreamSubscription<Duration>? _positionSubscription;
+  StreamSubscription<Duration?>? _durationSubscription;
 
   @override
   MusicPlayerState build() {
     _audioPlayerService = ref.read(audioPlayerServiceProvider);
+
+    _positionSubscription?.cancel();
+    _durationSubscription?.cancel();
+
+    _positionSubscription = _audioPlayerService.positionStream.listen((
+      position,
+    ) {
+      state = state.copyWith(currentPosition: position);
+    });
+
+    _durationSubscription = _audioPlayerService.durationStream.listen((
+      duration,
+    ) {
+      if (duration == null || duration.inMilliseconds <= 0) {
+        return;
+      }
+
+      state = state.copyWith(totalDuration: duration);
+    });
+
+    ref.onDispose(() {
+      _positionSubscription?.cancel();
+      _durationSubscription?.cancel();
+    });
+
     return initialPlayerState;
   }
 
@@ -36,7 +65,12 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
   Future<void> loadAndPlaySong(MusicPlayerSongModel song) async {
     try {
       // Update state with loading
-      state = state.copyWith(errorMessage: null);
+      state = state.copyWith(
+        errorMessage: null,
+        currentSong: song,
+        currentPosition: Duration.zero,
+        totalDuration: song.duration,
+      );
 
       // Load the song into audio player
       await _audioPlayerService.loadSong(song);
@@ -46,6 +80,11 @@ class MusicPlayerNotifier extends Notifier<MusicPlayerState> {
 
       // Set current volume
       await _audioPlayerService.setVolume(state.volume);
+
+      final resolvedDuration = _audioPlayerService.duration;
+      if (resolvedDuration != null && resolvedDuration.inMilliseconds > 0) {
+        state = state.copyWith(totalDuration: resolvedDuration);
+      }
 
       // Play the audio
       await _audioPlayerService.play();

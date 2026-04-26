@@ -1,12 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+part of 'widget.dart';
 
 /// Widget for displaying offline storage information
 class StorageInfoCard extends StatelessWidget {
-  final String storageSizeUsed;
-  final String totalStorageCapacity;
-  final double progressPercentage; // 0.0 to 1.0
+  // 0.0 to 1.0
 
   const StorageInfoCard({
     required this.storageSizeUsed,
@@ -14,6 +10,9 @@ class StorageInfoCard extends StatelessWidget {
     required this.progressPercentage,
     super.key,
   });
+  final String storageSizeUsed;
+  final String totalStorageCapacity;
+  final double progressPercentage;
 
   @override
   Widget build(BuildContext context) {

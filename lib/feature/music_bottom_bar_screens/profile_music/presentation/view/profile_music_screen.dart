@@ -8,6 +8,7 @@ import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/domain/profile_provider_injection.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/presentation/notifier/profile_state.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/presentation/widget/widget.dart';
+import 'package:music_beats/feature/skelton/providers/global_playlist_provider.dart';
 
 class ProfileMusicScreen extends ConsumerStatefulWidget {
   const ProfileMusicScreen({super.key});
@@ -269,7 +270,16 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
                     onPressed: () => _handleLogout(context),
                     backgroundColor: theme.colorScheme.error,
                   ),
-                  SizedBox(height: 20.h),
+                  Consumer(
+                    builder: (context, myType, child) {
+                      final globalPlaylistSpace = ref.watch(
+                        globalPlaylistProvider,
+                      );
+                      return SizedBox(
+                        height: globalPlaylistSpace.isNotEmpty ? 80.h : 10.h,
+                      );
+                    },
+                  ),
                 ],
               ),
             ),
@@ -278,8 +288,8 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
       );
     }
 
-    return SizedBox.expand(
-      child: const CenterMusicLoading(size: 50),
+    return const SizedBox.expand(
+      child: CenterMusicLoading(size: 50),
     );
   }
 }
