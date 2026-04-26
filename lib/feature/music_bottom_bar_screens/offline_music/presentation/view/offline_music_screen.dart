@@ -10,6 +10,7 @@ import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/prese
 import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/presentation/providers/offline_music_notifier.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/presentation/widget/widget.dart';
 import 'package:music_beats/feature/music_player/domain/music_player_provider.dart';
+import 'package:music_beats/feature/skelton/providers/global_playlist_provider.dart';
 import 'package:path/path.dart' as p;
 
 enum OfflineMusicSortMode {
@@ -170,7 +171,12 @@ class _OfflineMusicScreenState extends ConsumerState<OfflineMusicScreen> {
                               badgeText: song.isDuplicate
                                   ? 'Already imported'
                                   : null,
-                              onTap: () => _playSong(context, song),
+                              onTap: () => _playSong(
+                                context,
+                                song,
+                                playlistSource: sortedOfflineSongs,
+                                tappedIndex: index,
+                              ),
                             ),
                           ),
                         );
@@ -178,7 +184,18 @@ class _OfflineMusicScreenState extends ConsumerState<OfflineMusicScreen> {
                       childCount: sortedOfflineSongs.length,
                     ),
                   ),
-                SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+                Consumer(
+                  builder: (context, ref, child) {
+                    final globalPlaylistSpace = ref.watch(
+                      globalPlaylistProvider,
+                    );
+                    return SliverToBoxAdapter(
+                      child: SizedBox(
+                        height: globalPlaylistSpace.isNotEmpty ? 80.h : 0,
+                      ),
+                    );
+                  },
+                ),
               ],
             );
           },
@@ -385,14 +402,46 @@ class _OfflineMusicScreenState extends ConsumerState<OfflineMusicScreen> {
     );
   }
 
-  void _playSong(BuildContext context, OfflineSongEntity offlineSong) {
+  Future<void> _playSong(
+    BuildContext context,
+    OfflineSongEntity offlineSong, {
+    List<OfflineSongEntity>? playlistSource,
+    int? tappedIndex,
+  }) async {
     try {
-      final musicPlayerSong = offlineSong.toMusicPlayerSong();
-      ref.read(musicPlayerProvider.notifier).loadAndPlaySong(musicPlayerSong);
+      final sourceSongs =
+          playlistSource ??
+          _sortOfflineSongs(
+            ref.read(offlineSongsProvider).asData?.value ??
+                const <OfflineSongEntity>[],
+          );
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Now playing: ${offlineSong.title}')),
-      );
+      final playlistSongs = sourceSongs
+          .map((song) => song.toMusicPlayerSong())
+          .toList();
+
+      if (playlistSongs.isEmpty) {
+        throw Exception('No songs available in offline playlist');
+      }
+
+      final resolvedIndex =
+          tappedIndex ??
+          sourceSongs.indexWhere((song) => song.id == offlineSong.id);
+      final safeIndex =
+          resolvedIndex >= 0 && resolvedIndex < playlistSongs.length
+          ? resolvedIndex
+          : 0;
+
+      final selectedSong = playlistSongs[safeIndex];
+
+      // Keep global mini player playlist in sync with currently opened list.
+      ref
+          .read(globalPlaylistProvider.notifier)
+          .setPlaylist(playlistSongs, safeIndex);
+
+      await ref
+          .read(musicPlayerProvider.notifier)
+          .initializeWithPlaylist(playlistSongs, selectedSong);
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

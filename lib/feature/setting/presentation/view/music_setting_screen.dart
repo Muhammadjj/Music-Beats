@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/core/theme/export.dart';
 import 'package:music_beats/export/export.dart';
+import 'package:music_beats/feature/skelton/providers/global_playlist_provider.dart';
 
 class SettingMusicBeatsScreen extends ConsumerStatefulWidget {
   const SettingMusicBeatsScreen({super.key});
@@ -79,7 +79,16 @@ class _SettingMusicBeatsScreenState
                     _buildSectionHeader('Predefine Theme'),
                     SizedBox(height: 12.h),
                     _buildColorCustomizationSection(),
-                    SizedBox(height: 32.h),
+                    Consumer(
+                      builder: (context, myType, child) {
+                        final globalPlaylistSpace = ref.watch(
+                          globalPlaylistProvider,
+                        );
+                        return SizedBox(
+                          height: globalPlaylistSpace.isNotEmpty ? 80.h : 0,
+                        );
+                      },
+                    ),
                   ]),
                 ),
               ),
