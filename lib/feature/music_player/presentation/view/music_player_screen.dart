@@ -10,6 +10,8 @@ import 'package:music_beats/feature/music_player/domain/models/player_state_mode
 import 'package:music_beats/feature/music_player/domain/music_player_provider.dart';
 import 'package:music_beats/feature/music_player/presentation/widgets/widgets.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/library_music/presentation/providers/library_providers.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/library_music/domain/entities/favorite_song_entity.dart';
 
 class MusicPlayerScreen extends ConsumerStatefulWidget {
   const MusicPlayerScreen({super.key});
@@ -192,6 +194,7 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
                       isShuffled: playerState.isShuffled,
                       repeatMode: playerState.repeatMode.name,
                       isFavorite: playerState.isFavorite,
+
                       onShufflePressed: () {
                         ref.read(musicPlayerProvider.notifier).toggleShuffle();
                       },
@@ -200,8 +203,13 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
                             .read(musicPlayerProvider.notifier)
                             .changeRepeatMode();
                       },
-                      onFavoritePressed: () {
+                      onFavoritePressed: () async {
                         ref.read(musicPlayerProvider.notifier).toggleFavorite();
+                        await _syncFavoriteToLibrary(
+                          ref,
+                          song,
+                          playerState.isFavorite,
+                        );
                       },
                       onLyricsPressed: () async {
                         ref.read(musicPlayerProvider.notifier).toggleLyrics();
@@ -243,6 +251,28 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
           message: 'Failed to share song',
         );
       }
+    }
+  }
+
+  Future<void> _syncFavoriteToLibrary(
+    WidgetRef ref,
+    MusicPlayerSongModel song,
+    bool wasFavorite,
+  ) async {
+    final favoriteEntity = FavoriteSongEntity(
+      songId: song.id,
+      songTitle: song.title,
+      artistName: song.artist,
+      imageUrl: song.albumArtUrl,
+      addedDate: song.dateAdded,
+      duration: song.duration,
+      songUrl: song.songUrl,
+    );
+
+    if (wasFavorite) {
+      await ref.read(libraryProvider.notifier).removeFavorite(song.id);
+    } else {
+      await ref.read(libraryProvider.notifier).addFavorite(favoriteEntity);
     }
   }
 
