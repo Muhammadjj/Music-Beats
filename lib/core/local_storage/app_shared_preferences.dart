@@ -615,7 +615,7 @@ class AppSharedPreferences {
     }
   }
 
-  // ============ ON-BOARDING METHODS ============
+  //! ============ ON-BOARDING METHODS ============
 
   /// Mark on-boarding as completed
   static Future<void> setOnBoardingCompleted() async {

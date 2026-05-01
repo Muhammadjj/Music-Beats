@@ -84,10 +84,10 @@ class BillboardRemoteDataSourceImpl implements BillboardRemoteDataSource {
       }
 
       if (response.statusCode != 200) {
-        log(
-          'Billboard API Error: Status ${response.statusCode}',
-          name: 'Billboard',
-        );
+        // log(
+        //   'Billboard API Error: Status ${response.statusCode}',
+        //   name: 'Billboard',
+        // );
         return left(
           ServerFailure(
             code: response.statusCode ?? 500,
@@ -160,7 +160,7 @@ class BillboardRemoteDataSourceImpl implements BillboardRemoteDataSource {
       }
 
       if (chartItems.isEmpty) {
-        log('No songs found in $chartName', name: 'Billboard');
+        // log('No songs found in $chartName', name: 'Billboard');
         return left(
           ServerFailure(
             code: 204,
@@ -169,10 +169,10 @@ class BillboardRemoteDataSourceImpl implements BillboardRemoteDataSource {
         );
       }
 
-      log(
-        '✅ Successfully fetched $chartName: ${chartItems.length} songs',
-        name: 'Billboard',
-      );
+      // log(
+      //   '✅ Successfully fetched $chartName: ${chartItems.length} songs',
+      //   name: 'Billboard',
+      // );
       return right(chartItems);
     } on DioException catch (e) {
       log('❌ Dio Error: ${e.message}', name: 'Billboard', error: e);
@@ -229,14 +229,7 @@ class BillboardRemoteDataSourceImpl implements BillboardRemoteDataSource {
 
 //! Billboard Chart Item Model
 class BillboardChartItem {
-  final int rank;
-  final String title;
-  final String artist;
-  final String imageUrl;
-  final String status; // UP, DOWN, NEW, etc
-  final String chartName;
-  String? songUrl; // Will be filled by YouTube/JioSaavn
-  String source = 'Not Available'; // JioSaavn, YouTube, or Not Available
+  // JioSaavn, YouTube, or Not Available
 
   BillboardChartItem({
     required this.rank,
@@ -246,6 +239,14 @@ class BillboardChartItem {
     required this.status,
     required this.chartName,
   });
+  final int rank;
+  final String title;
+  final String artist;
+  final String imageUrl;
+  final String status; // UP, DOWN, NEW, etc
+  final String chartName;
+  String? songUrl; // Will be filled by YouTube/JioSaavn
+  String source = 'Not Available';
 
   //! Convert to HomeMusicTrackModel for playback
   HomeMusicTrackModel toTrackModel() {

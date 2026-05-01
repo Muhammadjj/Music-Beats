@@ -1,30 +1,16 @@
 import 'package:music_beats/feature/music_bottom_bar_screens/library_music/data/models/favorite_song_model.dart';
 
-/// Abstract local data source for library/favorites
-/// All operations are synchronous (Hive is fast for local storage)
 abstract class LibraryLocalDataSource {
-  /// Get all favorite songs from Hive box
-  /// Throws HiveError if box not initialized
+  // ! Fetch all favorite songs from local storage
   List<FavoriteSongModel> getFavoriteSongs();
-
-  /// Add song to favorites box
-  /// If songId already exists, updates the existing entry
-  /// Throws HiveError if operation fails
+  // ! Add a song to favorites in local storage
   Future<void> addFavoriteSong(FavoriteSongModel model);
-
-  /// Remove song from favorites by ID
-  /// If songId not found, does nothing
-  /// Throws HiveError if operation fails
+  // ! Remove a song from favorites in local storage by song ID
   Future<void> removeFavoriteSong(String songId);
-
-  /// Check if song exists in favorites
-  /// Returns bool immediately
+  // ! Check if a song is already favorited by song ID
   bool isSongFavorited(String songId);
 
-  /// Get count of favorited songs
   int getFavoritesCount();
 
-  /// Clear all songs from favorites
-  /// Throws HiveError if operation fails
   Future<void> clearAllFavorites();
 }

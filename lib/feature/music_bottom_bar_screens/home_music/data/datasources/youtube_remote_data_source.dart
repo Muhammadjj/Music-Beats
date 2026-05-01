@@ -23,7 +23,7 @@ class YouTubeDataSourceImpl implements YouTubeDataSource {
       final encodedQuery = Uri.encodeComponent(searchQuery);
       final searchUrl = '$_baseUrl$encodedQuery';
 
-      log('Searching YouTube for: $searchQuery', name: 'YouTube');
+      // log('Searching YouTube for: $searchQuery', name: 'YouTube');
 
       final result = await _apiService.get<Response<dynamic>>(
         searchUrl,
@@ -39,7 +39,7 @@ class YouTubeDataSourceImpl implements YouTubeDataSource {
 
       final response = result.fold((failure) => null, (res) => res);
       if (response == null) {
-        log('YouTube request failed', name: 'YouTube');
+        // log('YouTube request failed', name: 'YouTube');
         return null;
       }
 
@@ -48,12 +48,12 @@ class YouTubeDataSourceImpl implements YouTubeDataSource {
         final videoId = _extractVideoId((response.data ?? '').toString());
         if (videoId != null && videoId.isNotEmpty) {
           final url = 'https://www.youtube.com/watch?v=$videoId';
-          log('Found YouTube URL: $url', name: 'YouTube');
+          // log('Found YouTube URL: $url', name: 'YouTube');
           return url;
         }
       }
 
-      log('No YouTube URL found for: $searchQuery', name: 'YouTube');
+      // log('No YouTube URL found for: $searchQuery', name: 'YouTube');
       return null;
     } catch (e) {
       log('Error searching YouTube: $e', name: 'YouTube');

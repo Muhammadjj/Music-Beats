@@ -144,7 +144,7 @@ class PageTransitions {
     required BuildContext context,
     required GoRouterState state,
     required Widget child,
-    Duration duration = const Duration(milliseconds: 600),
+    Duration duration = const Duration(milliseconds: 300),
   }) {
     return CustomTransitionPage<dynamic>(
       key: state.pageKey,
