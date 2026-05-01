@@ -3,7 +3,8 @@ import 'dart:developer' as developer;
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart';
+import 'package:music_beats/core/network/export.dart';
 import 'package:music_beats/core/shared/file_manager/offline_music_file_manager.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/data/models/offline_song_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/domain/usecases/download_offline_song_usecase.dart';
@@ -41,7 +42,9 @@ abstract class OfflineMusicLocalDataSource {
 }
 
 class OfflineMusicLocalDataSourceImpl implements OfflineMusicLocalDataSource {
-  OfflineMusicLocalDataSourceImpl();
+  OfflineMusicLocalDataSourceImpl(this._apiService);
+
+  final ApiService _apiService;
 
   @override
   Future<List<OfflineSongModel>> fetchAllOfflineSongs() async {
@@ -255,29 +258,39 @@ class OfflineMusicLocalDataSourceImpl implements OfflineMusicLocalDataSource {
         }
       }
 
-      final response = await http.get(Uri.parse(normalizedSourceUrl));
+      final result = await _apiService.get<Response<dynamic>>(
+        normalizedSourceUrl,
+        options: Options(responseType: ResponseType.bytes),
+      );
+
+      final response = result.fold((failure) => null, (res) => res);
+      if (response == null) {
+        throw Exception('Download failed');
+      }
       developer.log(
-        'HTTP download status: ${response.statusCode} | bytes=${response.bodyBytes.length}',
+        'HTTP download status: ${response.statusCode} | bytes=${response.data?.length ?? 0}',
         name: 'OfflineMusicDataSource',
       );
 
-      if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw Exception(
-          'Download failed with status ${response.statusCode}',
-        );
+      if (response.statusCode == null ||
+          response.statusCode! < 200 ||
+          response.statusCode! >= 300) {
+        throw Exception('Download failed with status ${response.statusCode}');
       }
 
-      final audioFile = await OfflineMusicFileManager.saveAudioFile(
-        fileId,
-        response.bodyBytes,
-      );
+      final dynamic rawData = response.data;
+      final List<int> bytes = rawData is List<int>
+          ? rawData
+          : (rawData is List ? rawData.cast<int>() : <int>[]);
+
+      final audioFile = await OfflineMusicFileManager.saveAudioFile(fileId, bytes);
 
       if (audioFile == null) {
         throw Exception('Audio file save returned null');
       }
 
-      final fileSize =
-          '${(response.bodyBytes.length / (1024 * 1024)).toStringAsFixed(1)} MB';
+      final int _bytesLen = bytes.length;
+      final fileSize = '${(_bytesLen / (1024 * 1024)).toStringAsFixed(1)} MB';
 
       final song = OfflineSongModel(
         id: fileId,

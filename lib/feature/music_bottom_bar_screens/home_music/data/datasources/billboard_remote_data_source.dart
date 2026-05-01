@@ -29,6 +29,10 @@ abstract class BillboardRemoteDataSource {
 
 //! Implementation
 class BillboardRemoteDataSourceImpl implements BillboardRemoteDataSource {
+  BillboardRemoteDataSourceImpl(this._apiService);
+
+  final ApiService _apiService;
+
   static const String _userAgent =
       'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.3';
 
@@ -59,13 +63,8 @@ class BillboardRemoteDataSourceImpl implements BillboardRemoteDataSource {
     String chartName,
   ) async {
     try {
-      //! Create configured Dio instance via NetworkHelper
-      final dio = NetworkHelper.createConfiguredDio(
-        'https://www.billboard.com',
-      );
-
-      final response = await dio.get<String>(
-        Uri.parse(chartUrl).path,
+      final result = await _apiService.get<Response<dynamic>>(
+        chartUrl,
         options: Options(
           headers: {
             'User-Agent': _userAgent,
@@ -73,8 +72,16 @@ class BillboardRemoteDataSourceImpl implements BillboardRemoteDataSource {
             'Accept-Language': 'en-US,en;q=0.9',
           },
           receiveTimeout: const Duration(seconds: 15),
+          responseType: ResponseType.plain,
         ),
       );
+
+      final response = result.fold((failure) => null, (res) => res);
+      if (response == null) {
+        return left(
+          ServerFailure(code: 500, message: 'Failed to fetch $chartName'),
+        );
+      }
 
       if (response.statusCode != 200) {
         log(
@@ -89,7 +96,7 @@ class BillboardRemoteDataSourceImpl implements BillboardRemoteDataSource {
         );
       }
 
-      final document = parse(response.data ?? '');
+      final document = parse((response.data ?? '').toString());
       final chartItems = <BillboardChartItem>[];
 
       //! Parse chart rows

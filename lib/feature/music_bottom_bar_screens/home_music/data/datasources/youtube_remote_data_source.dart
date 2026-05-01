@@ -1,6 +1,7 @@
 import 'dart:developer';
 
-import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart';
+import 'package:music_beats/core/network/export.dart';
 
 //! YouTube Data Source for fetching song URLs
 abstract class YouTubeDataSource {
@@ -8,6 +9,9 @@ abstract class YouTubeDataSource {
 }
 
 class YouTubeDataSourceImpl implements YouTubeDataSource {
+  YouTubeDataSourceImpl(this._apiService);
+
+  final ApiService _apiService;
   static const String _baseUrl =
       'https://www.youtube.com/results?search_query=';
 
@@ -21,18 +25,27 @@ class YouTubeDataSourceImpl implements YouTubeDataSource {
 
       log('Searching YouTube for: $searchQuery', name: 'YouTube');
 
-      final response = await http.get(
-        Uri.parse(searchUrl),
-        headers: {
-          'User-Agent':
-              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-          'Accept': 'text/html,application/xhtml+xml',
-        },
-      ).timeout(const Duration(seconds: 10));
+      final result = await _apiService.get<Response<dynamic>>(
+        searchUrl,
+        options: Options(
+          headers: {
+            'User-Agent':
+                'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+            'Accept': 'text/html,application/xhtml+xml',
+          },
+          responseType: ResponseType.plain,
+        ),
+      );
+
+      final response = result.fold((failure) => null, (res) => res);
+      if (response == null) {
+        log('YouTube request failed', name: 'YouTube');
+        return null;
+      }
 
       if (response.statusCode == 200) {
         //! Parse response to find first video ID
-        final videoId = _extractVideoId(response.body);
+        final videoId = _extractVideoId((response.data ?? '').toString());
         if (videoId != null && videoId.isNotEmpty) {
           final url = 'https://www.youtube.com/watch?v=$videoId';
           log('Found YouTube URL: $url', name: 'YouTube');

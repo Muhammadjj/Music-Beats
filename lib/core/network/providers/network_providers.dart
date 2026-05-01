@@ -101,7 +101,3 @@ final apiServiceProvider = Provider<ApiService>((ref) {
   return ApiService.create(dio, tokenInterceptor: tokenInterceptor);
 });
 
-/// Network helper provider
-final networkHelperProvider = Provider<NetworkHelper>((ref) {
-  return NetworkHelper(baseUrl: NetworkConfig.baseUrl);
-});

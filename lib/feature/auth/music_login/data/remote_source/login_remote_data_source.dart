@@ -7,6 +7,7 @@ import 'package:music_beats/core/config/google_auth_config.dart';
 import 'package:music_beats/core/extension/extension.dart';
 import 'package:music_beats/feature/auth/music_login/data/models/login_request_model.dart';
 import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_request_model.dart';
+import 'package:music_beats/core/network/services/firebase_auth_service.dart';
 
 // ignore: one_member_abstracts
 abstract class LoginRemoteDataSource {
@@ -16,30 +17,29 @@ abstract class LoginRemoteDataSource {
 
 class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
   LoginRemoteDataSourceImpl({
-    required this.firebaseAuth,
+    required this.firebaseAuthService,
     required this.firebaseFirestore,
   });
-  final FirebaseAuth firebaseAuth;
+  final FirebaseAuthService firebaseAuthService;
   final FirebaseFirestore firebaseFirestore;
   // ! Login method implementation
   @override
   Future<User> login(AuthLoginRequestModel loginRequest) async {
     try {
-      //* Sign in user with Firebase Authentication
-      final userCredential = await firebaseAuth.signInWithEmailAndPassword(
+      final res = await firebaseAuthService.signInWithEmailAndPassword(
         email: loginRequest.email,
         password: loginRequest.password,
       );
 
-      final user = userCredential.user;
-      if (user == null) {
-        throw Exception('Failed to login user');
-      }
-
-      log('User logged in successfully: ${user.uid}');
-      return user;
-    } on FirebaseAuthException catch (e) {
-      throw Exception(e.getLoginErrorMessage());
+      return res.fold(
+        (failure) {
+          throw Exception(failure.message);
+        },
+        (user) {
+          log('User logged in successfully: ${user.uid}');
+          return user;
+        },
+      );
     } catch (e) {
       throw Exception('Login failed: $e');
     }
@@ -73,12 +73,10 @@ class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
         idToken: googleAuth.idToken,
       );
 
-      // Sign in with Firebase
-      final userCredential = await firebaseAuth.signInWithCredential(
-        credential,
-      );
+      // Sign in via FirebaseAuthService
+      final res = await firebaseAuthService.signInWithCredential(credential);
 
-      final user = userCredential.user;
+      final user = res.fold((failure) => null, (u) => u);
       if (user == null) {
         throw Exception('Failed to get user from Firebase');
       }
