@@ -4,9 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_request_model.dart';
 
-/// Profile info card showing email, phone, and member since
 class ProfileInfoCard extends StatelessWidget {
-  final SignUpRequestModel profile;
+  final AuthSignUpRequestModel profile;
 
   const ProfileInfoCard({
     required this.profile,
@@ -40,9 +39,9 @@ class ProfileInfoCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16.r),
-        color: theme.cardColor.withOpacity(0.6),
+        color: theme.cardColor.withValues(alpha: 0.6),
         border: Border.all(
-          color: theme.colorScheme.outline.withOpacity(0.2),
+          color: theme.colorScheme.outline.withValues(alpha: 0.2),
         ),
       ),
       padding: EdgeInsets.all(16.w),
@@ -100,7 +99,7 @@ class ProfileInfoCard extends StatelessWidget {
           height: 40.h,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: theme.colorScheme.primary.withOpacity(0.15),
+            color: theme.colorScheme.primary.withValues(alpha: 0.15),
           ),
           child: Center(
             child: Icon(
@@ -120,7 +119,9 @@ class ProfileInfoCard extends StatelessWidget {
               Text(
                 label,
                 style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.textTheme.bodySmall?.color?.withOpacity(0.6),
+                  color: theme.textTheme.bodySmall?.color?.withValues(
+                    alpha: 0.6,
+                  ),
                 ),
               ),
               SizedBox(height: 4.h),

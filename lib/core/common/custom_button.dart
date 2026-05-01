@@ -1,4 +1,3 @@
-//! Main mostly complete app uses button.
 part of 'common.dart';
 
 class CustomButton extends ConsumerWidget {

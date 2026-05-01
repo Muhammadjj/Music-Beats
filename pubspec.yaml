@@ -60,6 +60,8 @@ dependencies:
   pretty_dio_logger: ^1.4.0
 # ! Using YouTube Explode for extracting audio URLs from YouTube
   youtube_explode_dart: ^3.0.5
+# ! Using html package for parsing Billboard HTML
+  html: ^0.15.6
 # ! Using Flutter Secure Storage for encrypted token storage
   flutter_secure_storage: ^10.0.0
 # ! Using UUID for generating unique identifiers
@@ -69,14 +71,49 @@ dependencies:
   miniplayer: ^1.0.1
 # ! Using JioSaavn package for decrypted song URLs
   jiosaavn: ^0.1.1
+# ! Using Share Plus for sharing functionality
+  share_plus: ^10.0.0
+# ! Using Loading Animation Widget for animated loading indicators
+  loading_animation_widget: ^1.3.0
+# ! Using Equatable for value equality comparison
+  equatable: ^2.0.5
+# ! Using Cached Network Image for efficient image loading
+  cached_network_image: ^3.3.1
+# ! Using File Picker for device audio import
+  file_picker: ^8.1.7
+# ! Using Path helpers for filename parsing
+  path: ^1.9.0
+# ! Using path_provider for accessing device directories (app cache, documents)
+  path_provider: ^2.1.5
+# ! Using http for downloading files with progress tracking
+  # http: ^1.1.0
+# ! Using crypto for generating unique file IDs and hashing
+  crypto: ^3.0.7
+  # ! Using connectivity_plus for global internet status monitoring
+  connectivity_plus: ^7.1.1
 
 
+  # ! ========== HIVE_CE LOCAL DATABASE ==========
+  # ! Using hive_ce for local data persistence
+  hive_ce: ^2.19.3
+  # ! Using hive_ce_flutter for Flutter-specific Hive functionality
+  hive_ce_flutter: ^2.3.4
+
+
+
+
+
+# ********************** Dart Analysis Options **********************
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   # ! Using Better code 
   very_good_analysis: ^10.2.0
+  # ! Using hive_ce_generator for generating Hive adapters
+  hive_ce_generator: ^1.11.1
+  # ! Using build_runner for code generation
+  build_runner: ^2.4.6
 
   # rules and activating additional ones.
 

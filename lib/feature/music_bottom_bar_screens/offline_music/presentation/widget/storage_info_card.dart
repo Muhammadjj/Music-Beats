@@ -1,12 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+part of 'widget.dart';
 
 /// Widget for displaying offline storage information
 class StorageInfoCard extends StatelessWidget {
-  final String storageSizeUsed;
-  final String totalStorageCapacity;
-  final double progressPercentage; // 0.0 to 1.0
+  // 0.0 to 1.0
 
   const StorageInfoCard({
     required this.storageSizeUsed,
@@ -14,6 +10,9 @@ class StorageInfoCard extends StatelessWidget {
     required this.progressPercentage,
     super.key,
   });
+  final String storageSizeUsed;
+  final String totalStorageCapacity;
+  final double progressPercentage;
 
   @override
   Widget build(BuildContext context) {
@@ -26,12 +25,12 @@ class StorageInfoCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            theme.colorScheme.primary.withOpacity(0.15),
-            theme.colorScheme.secondary.withOpacity(0.1),
+            theme.colorScheme.primary.withValues(alpha: 0.15),
+            theme.colorScheme.secondary.withValues(alpha: 0.1),
           ],
         ),
         border: Border.all(
-          color: theme.colorScheme.outline.withOpacity(0.2),
+          color: theme.colorScheme.outline.withValues(alpha: 0.2),
         ),
       ),
       padding: EdgeInsets.all(16.w),
@@ -46,7 +45,7 @@ class StorageInfoCard extends StatelessWidget {
                 height: 48.h,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: theme.colorScheme.primary.withOpacity(0.2),
+                  color: theme.colorScheme.primary.withValues(alpha: 0.2),
                 ),
                 child: Center(
                   child: Icon(
@@ -68,7 +67,9 @@ class StorageInfoCard extends StatelessWidget {
                   Text(
                     'Your offline music storage',
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.textTheme.bodySmall?.color?.withOpacity(0.6),
+                      color: theme.textTheme.bodySmall?.color?.withValues(
+                        alpha: 0.6,
+                      ),
                     ),
                   ),
                 ],
@@ -84,7 +85,9 @@ class StorageInfoCard extends StatelessWidget {
               Text(
                 'Storage Used',
                 style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
+                  color: theme.textTheme.bodySmall?.color?.withValues(
+                    alpha: 0.7,
+                  ),
                 ),
               ),
               Text(
@@ -103,7 +106,7 @@ class StorageInfoCard extends StatelessWidget {
             child: LinearProgressIndicator(
               value: progressPercentage,
               minHeight: 8.h,
-              backgroundColor: theme.colorScheme.outline.withOpacity(0.2),
+              backgroundColor: theme.colorScheme.outline.withValues(alpha: 0.2),
               valueColor: AlwaysStoppedAnimation<Color>(
                 theme.colorScheme.primary,
               ),
@@ -125,7 +128,9 @@ class StorageInfoCard extends StatelessWidget {
               Text(
                 'Max: $totalStorageCapacity',
                 style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.textTheme.bodySmall?.color?.withOpacity(0.6),
+                  color: theme.textTheme.bodySmall?.color?.withValues(
+                    alpha: 0.6,
+                  ),
                 ),
               ),
             ],

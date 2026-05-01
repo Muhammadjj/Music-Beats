@@ -6,7 +6,7 @@ class AlbumArtworkDisplay extends StatelessWidget {
     this.showBackgroundBlur = true,
     super.key,
   });
-  final Song song;
+  final MusicPlayerSongModel song;
   final bool showBackgroundBlur;
 
   @override

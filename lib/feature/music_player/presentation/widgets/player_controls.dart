@@ -32,7 +32,7 @@ class CustomProgressBar extends StatelessWidget {
 
     return Column(
       children: [
-        /// Progress Slider
+        //! Progress Slider
         SliderTheme(
           data: SliderThemeData(
             trackHeight: 4.h,
@@ -57,7 +57,7 @@ class CustomProgressBar extends StatelessWidget {
         ),
         SizedBox(height: 8.h),
 
-        /// Time Display
+        //! Time Display
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Row(
@@ -113,7 +113,7 @@ class PlaybackControls extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        /// Previous Button
+        //!  Previous Button
         IconButton(
           icon: Icon(
             LucideIcons.skipBack,
@@ -124,7 +124,7 @@ class PlaybackControls extends StatelessWidget {
         ),
         SizedBox(width: 24.w),
 
-        /// Play/Pause Button (Large)
+        //! Play/Pause Button (Large)
         Container(
           width: 60.w,
           height: 60.w,

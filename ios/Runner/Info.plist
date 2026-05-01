@@ -87,5 +87,22 @@
 	<array>
 		<string>audio</string>
 	</array>
+	
+	<!-- ==================== OFFLINE MUSIC DOWNLOAD PERMISSIONS (2026 Standards) ==================== -->
+	<!-- Required for storing downloaded songs in app documents directory (iOS privacy compliant) -->
+	<key>NSDocumentUsageDescription</key>
+	<string>Music Beats needs access to store downloaded songs for offline playback.</string>
+	
+	<!-- Required for reading files from application cache/documents -->
+	<key>NSFileProviderDomainUsageDescription</key>
+	<string>Music Beats stores music files for offline listening.</string>
+	
+	<!-- Supports opening downloaded audio files from Files app -->
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	
+	<!-- Allow external files access (optional, for better file management) -->
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
 </dict>
 </plist>

@@ -57,6 +57,28 @@ class DynamicThemeConfig {
       scaffoldBackgroundColor: finalBackground,
       canvasColor: finalSurface,
       cardColor: finalSurface,
+      dialogTheme: DialogThemeData(
+        backgroundColor: finalSurface,
+        elevation: ThemeConstants.elevation12,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(ThemeConstants.radiusLarge),
+          ),
+        ),
+        titleTextStyle: TextStyle(
+          fontFamily: 'Unageo',
+          color: onSurface,
+          fontSize: ThemeConstants.fontSizeXLarge,
+          fontWeight: ThemeConstants.fontWeightSemiBold,
+        ),
+        contentTextStyle: TextStyle(
+          fontFamily: 'ReThink-Sans',
+          color: onSurface,
+          fontSize: ThemeConstants.fontSizeMedium,
+          fontWeight: ThemeConstants.fontWeightRegular,
+          height: ThemeConstants.lineHeightRelaxed,
+        ),
+      ),
 
       appBarTheme: AppBarTheme(
         // backgroundColor: primaryColor,
@@ -176,7 +198,7 @@ class DynamicThemeConfig {
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return primaryColor.withOpacity(0.5);
+            return primaryColor.withValues(alpha: 0.5);
           }
           return isDark ? ThemeConstants.grey700 : ThemeConstants.grey300;
         }),

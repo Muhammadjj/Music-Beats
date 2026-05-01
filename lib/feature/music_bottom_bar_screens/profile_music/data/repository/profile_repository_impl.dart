@@ -11,7 +11,7 @@ class ProfileRepositoryImpl extends ProfileRepository {
   final ProfileRemoteDataSource remoteDataSource;
 
   @override
-  ResultFuture<SignUpRequestModel> getUserProfile(String uid) async {
+  ResultFuture<AuthSignUpRequestModel> getUserProfile(String uid) async {
     try {
       final profile = await remoteDataSource.getUserProfile(uid);
       return right(profile);
@@ -23,7 +23,7 @@ class ProfileRepositoryImpl extends ProfileRepository {
   }
 
   @override
-  ResultFuture<void> updateUserProfile(SignUpRequestModel profile) async {
+  ResultFuture<void> updateUserProfile(AuthSignUpRequestModel profile) async {
     try {
       await remoteDataSource.updateUserProfile(profile);
       return right(null);

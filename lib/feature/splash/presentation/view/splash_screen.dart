@@ -1,7 +1,6 @@
-import 'dart:math' as Math;
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:music_beats/core/local_storage/app_shared_preferences.dart';
 import 'package:music_beats/export/export.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -27,30 +26,47 @@ class _SplashScreenState extends State<SplashScreen>
       vsync: this,
     );
 
-    // App Name Fade & Scale Animation
+    //! App Name Fade & Scale Animation
     _nameController = AnimationController(
       duration: const Duration(milliseconds: 1800),
       vsync: this,
     );
 
-    // Waveform Animation
+    //! Waveform Animation
     _waveController = AnimationController(
       duration: const Duration(milliseconds: 2000),
       vsync: this,
     )..repeat();
 
-    // Start animations in sequence
+    //! Start animations in sequence
     _logoController.forward();
     Future.delayed(const Duration(milliseconds: 300), () {
       if (mounted) _nameController.forward();
     });
 
-    // Navigate after splash duration
+    //! Navigate after splash duration based on auth state
     Future.delayed(const Duration(seconds: 4), () {
       if (mounted) {
-        context.goNamed(AppRoute.onBoarding);
+        _navigateBasedOnAuthState();
       }
     });
+  }
+
+  ///! Navigate based on authentication state
+  void _navigateBasedOnAuthState() {
+    final isLoggedIn = AppSharedPreferences.isLoggedIn();
+    final isOnBoardingCompleted = AppSharedPreferences.isOnBoardingCompleted();
+
+    if (isLoggedIn) {
+      //* User already logged (in → Go) to Library
+      context.goNamed(AppRoute.library);
+    } else if (isOnBoardingCompleted) {
+      //* Onboarding done, but not logged (in → Go) to Login
+      context.goNamed(AppRoute.login);
+    } else {
+      //* First time (user → Go) to Onboarding
+      context.goNamed(AppRoute.onBoarding);
+    }
   }
 
   @override
@@ -287,62 +303,14 @@ class _SplashScreenState extends State<SplashScreen>
   }
 }
 
-/// Custom Painter for Animated Waveform
+//! Custom Painter for Animated Waveform
 class WaveformPainter extends CustomPainter {
   WaveformPainter({required this.animation}) : super(repaint: animation);
   final Animation<double> animation;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = const Color(0xFF6366f1).withValues(alpha: 0.08)
-      ..strokeWidth = 2.5
-      ..style = PaintingStyle.stroke;
-
-    final centerY = size.height * 0.35;
-    final waveWidth = size.width;
-    const waveAmplitude = 15.0;
-    const waveFreq = 0.02;
-
-    final path = Path();
-    final startX = -waveWidth;
-
-    path.moveTo(startX, centerY);
-
-    for (var x = startX; x < waveWidth * 2; x += 2) {
-      final progress = (animation.value * 2) % 1.0;
-      final xOffset = (x + progress * waveWidth) % (waveWidth * 2);
-
-      final y =
-          centerY +
-          waveAmplitude * Math.sin(xOffset * waveFreq + progress * 6.28);
-      path.lineTo(xOffset, y);
-    }
-
-    canvas.drawPath(path, paint);
-
-    // Draw second wave with offset
-    final paint2 = Paint()
-      ..color = const Color(0xFF8b5cf6).withValues(alpha: 0.05)
-      ..strokeWidth = 2.5
-      ..style = PaintingStyle.stroke;
-
-    final path2 = Path();
-    path2.moveTo(startX, centerY);
-
-    for (var x = startX; x < waveWidth * 2; x += 2) {
-      final progress = (animation.value * 2) % 1.0;
-      final xOffset = (x + progress * waveWidth) % (waveWidth * 2);
-
-      final y =
-          centerY +
-          waveAmplitude *
-              0.6 *
-              Math.sin(xOffset * waveFreq + progress * 6.28 + 1.57);
-      path2.lineTo(xOffset, y);
-    }
-
-    canvas.drawPath(path2, paint2);
+    canvas.drawAnimatedWaveform(animation: animation, size: size);
   }
 
   @override

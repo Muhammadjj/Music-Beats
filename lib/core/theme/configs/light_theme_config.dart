@@ -21,8 +21,8 @@ class LightThemeConfig {
       // ============ PRIMARY SWATCH ============
       primarySwatch: _createMaterialColor(ThemeConstants.lightPrimary),
       primaryColor: ThemeConstants.lightPrimary,
-      primaryColorLight: ThemeConstants.lightPrimary.withOpacity(0.7),
-      primaryColorDark: ThemeConstants.lightPrimary.withOpacity(0.9),
+      primaryColorLight: ThemeConstants.lightPrimary.withValues(alpha: 0.7),
+      primaryColorDark: ThemeConstants.lightPrimary.withValues(alpha: 0.9),
 
       // ============ ACCENT COLORS ============
       focusColor: ThemeConstants.focusColor,
@@ -35,6 +35,28 @@ class LightThemeConfig {
       canvasColor: ThemeConstants.lightSurface,
       cardColor: ThemeConstants.lightSurface,
       dialogBackgroundColor: ThemeConstants.lightSurface,
+      dialogTheme: const DialogThemeData(
+        backgroundColor: ThemeConstants.lightSurface,
+        elevation: ThemeConstants.elevation12,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(
+            Radius.circular(ThemeConstants.radiusLarge),
+          ),
+        ),
+        titleTextStyle: TextStyle(
+          fontFamily: 'Unageo',
+          color: ThemeConstants.lightOnSurface,
+          fontSize: ThemeConstants.fontSizeXLarge,
+          fontWeight: ThemeConstants.fontWeightSemiBold,
+        ),
+        contentTextStyle: TextStyle(
+          fontFamily: 'ReThink-Sans',
+          color: ThemeConstants.lightOnSurface,
+          fontSize: ThemeConstants.fontSizeMedium,
+          fontWeight: ThemeConstants.fontWeightRegular,
+          height: ThemeConstants.lineHeightRelaxed,
+        ),
+      ),
 
       // ============ DIVIDER & DISABLED ============
       dividerColor: ThemeConstants.dividerColor,
@@ -289,7 +311,7 @@ class LightThemeConfig {
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return ThemeConstants.lightPrimary.withOpacity(0.5);
+            return ThemeConstants.lightPrimary.withValues(alpha: 0.5);
           }
           return ThemeConstants.grey300;
         }),

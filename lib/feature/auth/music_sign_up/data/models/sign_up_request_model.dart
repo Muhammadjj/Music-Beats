@@ -1,8 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:music_beats/core/network/export.dart';
 
-class SignUpRequestModel {
-  SignUpRequestModel({
+class AuthSignUpRequestModel {
+  AuthSignUpRequestModel({
     required this.name,
     required this.email,
     required this.password,
@@ -19,9 +19,8 @@ class SignUpRequestModel {
   });
 
   ///! Create model from Firestore document
-  factory SignUpRequestModel.fromJson(Map<String, dynamic> json) {
-    // Helper to convert createdAt/updatedAt to Timestamp
-    Timestamp? _parseTimestamp(dynamic value) {
+  factory AuthSignUpRequestModel.fromJson(Map<String, dynamic> json) {
+    Timestamp? parseTimestamp(dynamic value) {
       if (value == null) return null;
       if (value is Timestamp) return value;
       if (value is String) {
@@ -35,7 +34,7 @@ class SignUpRequestModel {
       return null;
     }
 
-    return SignUpRequestModel(
+    return AuthSignUpRequestModel(
       uid: json['uid'] as String? ?? '',
       name: json['name'] as String? ?? '',
       email: json['email'] as String? ?? '',
@@ -47,8 +46,8 @@ class SignUpRequestModel {
       favoriteArtist: json['favoriteArtist'] as String? ?? '',
       totalSongsLiked: json['totalSongsLiked'] as int? ?? 0,
       isPrivateProfile: json['isPrivateProfile'] as bool? ?? false,
-      createdAt: _parseTimestamp(json['createdAt']),
-      updatedAt: _parseTimestamp(json['updatedAt']),
+      createdAt: parseTimestamp(json['createdAt']),
+      updatedAt: parseTimestamp(json['updatedAt']),
     );
   }
 
@@ -84,8 +83,7 @@ class SignUpRequestModel {
     };
   }
 
-  /// Create a copy with modified fields
-  SignUpRequestModel copyWith({
+  AuthSignUpRequestModel copyWith({
     String? uid,
     String? name,
     String? email,
@@ -100,7 +98,7 @@ class SignUpRequestModel {
     Timestamp? createdAt,
     Timestamp? updatedAt,
   }) {
-    return SignUpRequestModel(
+    return AuthSignUpRequestModel(
       uid: uid ?? this.uid,
       name: name ?? this.name,
       email: email ?? this.email,
@@ -122,7 +120,7 @@ class SignUpRequestModel {
       'SignUpRequestModel(uid: $uid, name: $name, email: $email, phone: $phone, bio: $bio, favoriteGenre: $favoriteGenre, favoriteArtist: $favoriteArtist)';
 
   @override
-  bool operator ==(covariant SignUpRequestModel other) {
+  bool operator ==(covariant AuthSignUpRequestModel other) {
     if (identical(this, other)) return true;
 
     return other.uid == uid &&

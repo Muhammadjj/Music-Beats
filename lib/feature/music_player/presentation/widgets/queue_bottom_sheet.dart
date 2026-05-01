@@ -1,5 +1,8 @@
 part of 'widgets.dart';
 
+/// Queue Bottom Sheet Widget
+/// Location: lib/feature/music_player/presentation/widgets/
+/// Displays current playlist queue
 class QueueBottomSheet extends StatelessWidget {
   const QueueBottomSheet({
     required this.playlist,
@@ -8,7 +11,9 @@ class QueueBottomSheet extends StatelessWidget {
     required this.onClose,
     super.key,
   });
-  final List<Song> playlist;
+
+  /// Playlist queue: List<MusicPlayerSongModel> from lib/feature/music_player/domain/models/
+  final List<MusicPlayerSongModel> playlist;
   final int currentIndex;
   final ValueChanged<int> onSongTap;
   final VoidCallback onClose;

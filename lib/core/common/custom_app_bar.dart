@@ -167,6 +167,7 @@ class CustomSliverExpandableScreenAppBar extends StatelessWidget {
     this.actions,
     this.pinned = true,
     this.scrolledUnderElevation = 0,
+    this.leadingIcon = const Icon(LucideIcons.chevronLeft),
     super.key,
   });
   final String title;
@@ -178,6 +179,7 @@ class CustomSliverExpandableScreenAppBar extends StatelessWidget {
   final List<Widget>? actions;
   final bool pinned;
   final double scrolledUnderElevation;
+  final Widget leadingIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -196,7 +198,7 @@ class CustomSliverExpandableScreenAppBar extends StatelessWidget {
       leading:
           leading ??
           IconButton(
-            icon: const Icon(LucideIcons.chevronLeft),
+            icon: leadingIcon,
             onPressed: onBackPressed,
           ),
       actions: actions,

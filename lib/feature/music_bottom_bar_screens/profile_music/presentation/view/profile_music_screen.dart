@@ -1,13 +1,16 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:music_beats/core/local_storage/app_shared_preferences.dart';
 import 'package:music_beats/core/network/export.dart';
 import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/domain/profile_provider_injection.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/presentation/notifier/profile_state.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/presentation/widget/widget.dart';
+import 'package:music_beats/feature/music_player/domain/music_player_provider.dart';
+import 'package:music_beats/feature/skelton/providers/global_playlist_provider.dart';
 
 class ProfileMusicScreen extends ConsumerStatefulWidget {
   const ProfileMusicScreen({super.key});
@@ -34,6 +37,24 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
             .fetchUserProfile(user.uid);
       });
     }
+  }
+
+  Future<void> _clearSessionAndState() async {
+    // Stop audio and clear in-memory player state.
+    await ref.read(musicPlayerProvider.notifier).stop();
+    ref.read(globalPlaylistProvider.notifier).clear();
+
+    // Clear persisted auth/session and cached API payloads.
+    await AppSharedPreferences.clearUserData();
+    await AppSharedPreferences.clearCachedServingAreas();
+    await AppSharedPreferences.clearAllCachedServingUnits();
+    await AppSharedPreferences.clearCachedProductCategories();
+
+    // Reset Riverpod providers to initial state for next login session.
+    ref.invalidate(profileNotifierProvider);
+    ref.invalidate(globalPlaylistProvider);
+    ref.invalidate(musicPlayerProvider);
+    ref.invalidate(tokenProvider);
   }
 
   Future<void> _handleLogout(BuildContext context) async {
@@ -85,14 +106,21 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
     if (shouldLogout == true && context.mounted) {
       try {
         await FirebaseAuth.instance.signOut();
-        if (context.mounted) {
-          context.pushReplacementNamed(AppRoute.login);
+        try {
+          await GoogleSignIn.instance.signOut();
+        } catch (_) {
+          // Ignore Google session cleanup failure and continue app logout.
         }
-      } on Failure catch (e) {
+        await _clearSessionAndState();
+
+        if (context.mounted) {
+          context.goNamed(AppRoute.login);
+        }
+      } catch (e) {
         if (context.mounted) {
           CustomSnackbarWidget.showErrorSnackbar(
             context: context,
-            message: 'Logout failed: ${e.message}',
+            message: 'Logout failed: $e',
           );
         }
       }
@@ -173,7 +201,7 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
             AutoSizeText(
               profileState.message,
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.textTheme.bodySmall?.color?.withOpacity(0.7),
+                color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.7),
               ),
               textAlign: TextAlign.center,
             ),
@@ -269,7 +297,16 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
                     onPressed: () => _handleLogout(context),
                     backgroundColor: theme.colorScheme.error,
                   ),
-                  SizedBox(height: 20.h),
+                  Consumer(
+                    builder: (context, myType, child) {
+                      final globalPlaylistSpace = ref.watch(
+                        globalPlaylistProvider,
+                      );
+                      return SizedBox(
+                        height: globalPlaylistSpace.isNotEmpty ? 80.h : 10.h,
+                      );
+                    },
+                  ),
                 ],
               ),
             ),
@@ -278,14 +315,8 @@ class _ProfileMusicScreenState extends ConsumerState<ProfileMusicScreen> {
       );
     }
 
-    return SizedBox.expand(
-      child: Center(
-        child: CircularProgressIndicator.adaptive(
-          valueColor: AlwaysStoppedAnimation<Color>(
-            theme.colorScheme.primary,
-          ),
-        ),
-      ),
+    return const SizedBox.expand(
+      child: CenterMusicLoading(size: 50),
     );
   }
 }

@@ -1,13 +1,4 @@
 class TrackEntity {
-  final String id;
-  final String title;
-  final String artist;
-  final String album;
-  final String imageUrl;
-  final int duration;
-  final String songId;
-  final String downloadUrl;
-
   const TrackEntity({
     required this.id,
     required this.title,
@@ -18,4 +9,12 @@ class TrackEntity {
     required this.songId,
     required this.downloadUrl,
   });
+  final String id;
+  final String title;
+  final String artist;
+  final String album;
+  final String imageUrl;
+  final int duration;
+  final String songId;
+  final String downloadUrl;
 }

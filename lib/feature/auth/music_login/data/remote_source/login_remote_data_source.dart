@@ -7,39 +7,39 @@ import 'package:music_beats/core/config/google_auth_config.dart';
 import 'package:music_beats/core/extension/extension.dart';
 import 'package:music_beats/feature/auth/music_login/data/models/login_request_model.dart';
 import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_request_model.dart';
+import 'package:music_beats/core/network/services/firebase_auth_service.dart';
 
 // ignore: one_member_abstracts
 abstract class LoginRemoteDataSource {
-  Future<User> login(LoginRequestModel loginRequest);
-  Future<SignUpRequestModel> googleSignIn();
+  Future<User> login(AuthLoginRequestModel loginRequest);
+  Future<AuthSignUpRequestModel> googleSignIn();
 }
 
 class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
   LoginRemoteDataSourceImpl({
-    required this.firebaseAuth,
+    required this.firebaseAuthService,
     required this.firebaseFirestore,
   });
-  final FirebaseAuth firebaseAuth;
+  final FirebaseAuthService firebaseAuthService;
   final FirebaseFirestore firebaseFirestore;
   // ! Login method implementation
   @override
-  Future<User> login(LoginRequestModel loginRequest) async {
+  Future<User> login(AuthLoginRequestModel loginRequest) async {
     try {
-      //* Sign in user with Firebase Authentication
-      final userCredential = await firebaseAuth.signInWithEmailAndPassword(
+      final res = await firebaseAuthService.signInWithEmailAndPassword(
         email: loginRequest.email,
         password: loginRequest.password,
       );
 
-      final user = userCredential.user;
-      if (user == null) {
-        throw Exception('Failed to login user');
-      }
-
-      log('User logged in successfully: ${user.uid}');
-      return user;
-    } on FirebaseAuthException catch (e) {
-      throw Exception(e.getLoginErrorMessage());
+      return res.fold(
+        (failure) {
+          throw Exception(failure.message);
+        },
+        (user) {
+          log('User logged in successfully: ${user.uid}');
+          return user;
+        },
+      );
     } catch (e) {
       throw Exception('Login failed: $e');
     }
@@ -47,7 +47,7 @@ class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
 
   // ! Google Sign-In method implementation
   @override
-  Future<SignUpRequestModel> googleSignIn() async {
+  Future<AuthSignUpRequestModel> googleSignIn() async {
     try {
       // Initialize Google Sign-In
       final googleSignIn = GoogleSignIn.instance;
@@ -73,12 +73,10 @@ class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
         idToken: googleAuth.idToken,
       );
 
-      // Sign in with Firebase
-      final userCredential = await firebaseAuth.signInWithCredential(
-        credential,
-      );
+      // Sign in via FirebaseAuthService
+      final res = await firebaseAuthService.signInWithCredential(credential);
 
-      final user = userCredential.user;
+      final user = res.fold((failure) => null, (u) => u);
       if (user == null) {
         throw Exception('Failed to get user from Firebase');
       }
@@ -91,8 +89,8 @@ class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
       log('✅ Google Sign-In successful: ${user.uid}');
       log('📋 User Data - Name: $name, Email: $email, Photo: $photoUrl');
 
-      // Create SignUpRequestModel with extracted data
-      final signUpModel = SignUpRequestModel(
+      // Create AuthSignUpRequestModel with extracted data
+      final signUpModel = AuthSignUpRequestModel(
         name: name,
         email: email,
         imageUrl: photoUrl,
@@ -116,7 +114,7 @@ class LoginRemoteDataSourceImpl extends LoginRemoteDataSource {
   //! Helper method to save user data to Firestore
   Future<void> _saveUserToFirestore(
     String uid,
-    SignUpRequestModel signUpModel,
+    AuthSignUpRequestModel signUpModel,
   ) async {
     try {
       await firebaseFirestore.collection('users').doc(uid).set(

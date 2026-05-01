@@ -1,5 +1,6 @@
 // ignore_for_file: depend_on_referenced_packages
 
+import 'package:music_beats/core/local_storage/app_shared_preferences.dart';
 import 'package:music_beats/core/network/export.dart';
 import 'package:music_beats/feature/auth/music_login/data/models/login_request_model.dart';
 import 'package:music_beats/feature/auth/music_login/domain/login_provider.dart';
@@ -17,7 +18,7 @@ class LoginLoading extends LoginState {
 
 class LoginSuccess extends LoginState {
   LoginSuccess({this.googleAuthData});
-  final SignUpRequestModel? googleAuthData;
+  final AuthSignUpRequestModel? googleAuthData;
 }
 
 class LoginError extends LoginState {
@@ -36,24 +37,33 @@ class LoginNotifier extends Notifier<LoginState> {
     required String email,
     required String password,
   }) async {
-    state = LoginLoading(actionType: 'email');
+    state = LoginLoading();
 
     try {
       final useCase = ref.watch(loginUseCaseProvider);
 
-      final loginRequest = LoginRequestModel(
+      final loginRequest = AuthLoginRequestModel(
         email: email,
         password: password,
       );
 
       final result = await useCase.call(loginRequest);
-      result.fold(
+      await result.fold(
         //Error case
-        (failure) {
+        (failure) async {
           state = LoginError(message: failure.message);
         },
         //Success case
-        (user) {
+        (user) async {
+          await AppSharedPreferences.saveUserData({
+            'uid': user.uid,
+            'email': user.email ?? email,
+            'displayName': user.displayName ?? '',
+          });
+          final token = await user.getIdToken();
+          if (token != null && token.isNotEmpty) {
+            await AppSharedPreferences.saveAuthToken(token);
+          }
           state = LoginSuccess();
         },
       );
@@ -70,13 +80,18 @@ class LoginNotifier extends Notifier<LoginState> {
       final useCase = ref.watch(googleAuthUseCaseProvider);
 
       final result = await useCase.call();
-      result.fold(
+      await result.fold(
         //Error case
-        (failure) {
+        (failure) async {
           state = LoginError(message: failure.message);
         },
         //Success case
-        (googleAuthData) {
+        (googleAuthData) async {
+          await AppSharedPreferences.saveUserData({
+            'name': googleAuthData.name,
+            'email': googleAuthData.email,
+            'imageUrl': googleAuthData.imageUrl ?? '',
+          });
           // Store Google auth data in the state
           state = LoginSuccess(googleAuthData: googleAuthData);
         },

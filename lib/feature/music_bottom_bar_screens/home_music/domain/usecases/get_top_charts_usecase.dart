@@ -1,21 +1,15 @@
+import 'package:jiosaavn/jiosaavn.dart';
 import 'package:music_beats/core/usecases/usecases.dart';
 import 'package:music_beats/core/utils/type_def.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/models/track_model.dart';
-import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/repositories/home_repository_impl.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/home_music/domain/repo/home_repository.dart';
 
-class GetTopChartsParams {
-  GetTopChartsParams({required this.limit});
-  final int limit;
-}
-
-class GetTopChartsUseCase
-    extends UseCaseWithParams<List<TrackModel>, GetTopChartsParams> {
+class GetTopChartsUseCase extends UseCaseWithOutParams<List<AlbumResponse>> {
   const GetTopChartsUseCase({required HomeRepository repository})
     : _repository = repository;
   final HomeRepository _repository;
 
   @override
-  ResultFuture<List<TrackModel>> call(GetTopChartsParams params) {
-    return _repository.getTopCharts(params.limit);
+  ResultFuture<List<AlbumResponse>> call() {
+    return _repository.getTopCharts();
   }
 }

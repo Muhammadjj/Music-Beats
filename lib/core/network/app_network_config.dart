@@ -8,15 +8,21 @@ import 'package:music_beats/core/local_storage/app_shared_preferences.dart';
 
 class AppNetworkConfig {
   // ============ BASE URLs ============
-  /// Development environment URL
+  /// Development API base URL.
   static const String developmentBaseUrl = 'http://192.168.7.9:499';
 
-  // http://192.168.7.7:86
-  /// Staging environment URL
+  /// Staging API base URL.
   static const String stagingBaseUrl = 'http://192.168.7.9:133';
 
-  /// Production environment URL
+  /// Production API base URL.
   static const String productionBaseUrl = 'http://192.168.7.60:90';
+
+  /// Base URLs grouped by environment for quick lookup.
+  static const Map<String, String> baseUrls = {
+    'development': developmentBaseUrl,
+    'staging': stagingBaseUrl,
+    'production': productionBaseUrl,
+  };
 
   /// Get current base URL from SharedPreferences or return default
   static String get currentBaseUrl {

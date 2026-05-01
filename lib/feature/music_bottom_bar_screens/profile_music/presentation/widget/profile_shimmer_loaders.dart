@@ -11,8 +11,8 @@ class ProfileHeaderShimmer extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Shimmer.fromColors(
-      baseColor: theme.cardColor.withOpacity(0.3),
-      highlightColor: theme.cardColor.withOpacity(0.1),
+      baseColor: theme.cardColor.withValues(alpha: 0.3),
+      highlightColor: theme.cardColor.withValues(alpha: 0.1),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20.r),
@@ -79,8 +79,8 @@ class ProfileInfoShimmer extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Shimmer.fromColors(
-      baseColor: theme.cardColor.withOpacity(0.3),
-      highlightColor: theme.cardColor.withOpacity(0.1),
+      baseColor: theme.cardColor.withValues(alpha: 0.3),
+      highlightColor: theme.cardColor.withValues(alpha: 0.1),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.r),
@@ -153,8 +153,8 @@ class ProfileBioShimmer extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Shimmer.fromColors(
-      baseColor: theme.cardColor.withOpacity(0.3),
-      highlightColor: theme.cardColor.withOpacity(0.1),
+      baseColor: theme.cardColor.withValues(alpha: 0.3),
+      highlightColor: theme.cardColor.withValues(alpha: 0.1),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.r),
@@ -218,8 +218,8 @@ class ProfileMusicPreferencesShimmer extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Shimmer.fromColors(
-      baseColor: theme.cardColor.withOpacity(0.3),
-      highlightColor: theme.cardColor.withOpacity(0.1),
+      baseColor: theme.cardColor.withValues(alpha: 0.3),
+      highlightColor: theme.cardColor.withValues(alpha: 0.1),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.r),

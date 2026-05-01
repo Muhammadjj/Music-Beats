@@ -1,9 +1,5 @@
 part of 'common.dart';
 
-/// ============================================================================
-/// ! Custom Generic Text Field Widget - Reusable across the app
-/// ============================================================================
-
 class CustomTextField extends StatefulWidget {
   const CustomTextField({
     required this.controller,
@@ -74,7 +70,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
     return InputDecoration(
       hintText: widget.hint,
       hintStyle: AppTypography.medium14(
-        color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.6),
+        color: Theme.of(
+          context,
+        ).textTheme.bodyMedium?.color?.withValues(alpha: 0.6),
       ),
       prefixIcon: Icon(
         widget.icon,
@@ -91,23 +89,23 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 isVisible ? LucideIcons.eye : LucideIcons.eyeOff,
                 color: Theme.of(
                   context,
-                ).textTheme.bodyMedium?.color?.withOpacity(0.6),
+                ).textTheme.bodyMedium?.color?.withValues(alpha: 0.6),
                 size: 20.sp,
               ),
             )
           : widget.suffixIcon,
       filled: true,
-      fillColor: Theme.of(context).cardColor.withOpacity(0.3),
+      fillColor: Theme.of(context).cardColor.withValues(alpha: 0.3),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12.r),
         borderSide: BorderSide(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.2),
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
         ),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12.r),
         borderSide: BorderSide(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.2),
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
         ),
       ),
       focusedBorder: OutlineInputBorder(
