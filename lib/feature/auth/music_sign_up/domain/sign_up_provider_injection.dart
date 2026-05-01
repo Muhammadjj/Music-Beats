@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:music_beats/core/network/services/firebase_auth_service.dart';
 import 'package:music_beats/feature/auth/music_sign_up/data/remote_source/sign_up_remote_data_source.dart';
 import 'package:music_beats/feature/auth/music_sign_up/data/repository/sign_up_repository_impl.dart';
 import 'package:music_beats/feature/auth/music_sign_up/domain/repo/sign_up_repo.dart';
@@ -12,6 +13,11 @@ final Provider<FirebaseAuth> firebaseAuthProvider = Provider(
   (ref) => FirebaseAuth.instance,
 );
 
+final Provider<FirebaseAuthService> firebaseAuthServiceProvider =
+    Provider<FirebaseAuthService>(
+      (ref) => FirebaseAuthService(auth: ref.watch(firebaseAuthProvider)),
+    );
+
 final Provider<FirebaseFirestore> firebaseFirestoreProvider = Provider(
   (ref) => FirebaseFirestore.instance,
 );
@@ -19,7 +25,7 @@ final Provider<FirebaseFirestore> firebaseFirestoreProvider = Provider(
 //! Remote Data Source
 final signUpRemoteDataSourceProvider = Provider<SignUpRemoteDataSource>((ref) {
   return SignUpRemoteDataSourceImpl(
-    firebaseAuth: ref.watch(firebaseAuthProvider),
+    firebaseAuthService: ref.watch(firebaseAuthServiceProvider),
     firebaseFirestore: ref.watch(firebaseFirestoreProvider),
   );
 });

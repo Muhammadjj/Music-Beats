@@ -1,7 +1,7 @@
-//! ==================== REPOSITORIES ====================
 import 'dart:developer' as developer;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:music_beats/core/network/export.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/data/datasources/offline_music_local_data_source.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/data/repositories/offline_music_repository_impl.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/domain/repositories/offline_music_repository.dart';
@@ -12,17 +12,18 @@ import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/domai
 import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/domain/usecases/import_offline_songs_usecase.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/offline_music/domain/usecases/repair_offline_library_usecase.dart';
 
-//! ==================== REPOSITORIES ====================
+//! REPOSITORIES
 final offlineMusicRepositoryProvider = Provider<OfflineMusicRepository>((ref) {
   developer.log(
     'Providing OfflineMusicRepository',
     name: 'OfflineMusicProvider',
   );
-  final localDataSource = OfflineMusicLocalDataSourceImpl();
+  final apiService = ref.watch(apiServiceProvider);
+  final localDataSource = OfflineMusicLocalDataSourceImpl(apiService);
   return OfflineMusicRepositoryImpl(localDataSource);
 });
 
-//! ==================== USE CASES ====================
+//! USE CASES
 final fetchAllOfflineSongsUseCaseProvider =
     Provider<FetchAllOfflineSongsUseCase>((ref) {
       final repository = ref.watch(offlineMusicRepositoryProvider);

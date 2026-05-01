@@ -1,3 +1,5 @@
+// ignore_for_file: unused_element
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -399,52 +401,52 @@ class _SettingMusicBeatsScreenState
         SizedBox(height: 24.h),
 
         // Custom Color Picker Section
-        Text(
-          'Custom Colors',
-          style: AppTypography.bold14(
-            color: Theme.of(context).textTheme.bodyMedium?.color,
-          ),
-        ),
-        SizedBox(height: 12.h),
+        // Text(
+        //   'Custom Colors',
+        //   style: AppTypography.bold14(
+        //     color: Theme.of(context).textTheme.bodyMedium?.color,
+        //   ),
+        // ),
+        // SizedBox(height: 12.h),
 
-        // Primary Color
-        _buildColorCard(
-          title: 'Primary Color',
-          subtitle: 'Main app color',
-          icon: LucideIcons.palette,
-          color: AppColors.kPrimaryColor,
-          onTap: () => _showColorPickerDialog('Primary Color', (color) {
-            themeManager.useDynamicColors(primary: color);
-            setState(() {});
-          }),
-        ),
-        SizedBox(height: 12.h),
+        // // Primary Color
+        // _buildColorCard(
+        //   title: 'Primary Color',
+        //   subtitle: 'Main app color',
+        //   icon: LucideIcons.palette,
+        //   color: AppColors.kPrimaryColor,
+        //   onTap: () => _showColorPickerDialog('Primary Color', (color) {
+        //     themeManager.useDynamicColors(primary: color);
+        //     setState(() {});
+        //   }),
+        // ),
+        // SizedBox(height: 12.h),
 
-        // Secondary Color
-        _buildColorCard(
-          title: 'Secondary Color',
-          subtitle: 'Accent color',
-          icon: LucideIcons.droplets,
-          color: AppColors.secondary,
-          onTap: () => _showColorPickerDialog('Secondary Color', (color) {
-            themeManager.useDynamicColors(secondary: color);
-            setState(() {});
-          }),
-        ),
-        SizedBox(height: 12.h),
+        // // Secondary Color
+        // _buildColorCard(
+        //   title: 'Secondary Color',
+        //   subtitle: 'Accent color',
+        //   icon: LucideIcons.droplets,
+        //   color: AppColors.secondary,
+        //   onTap: () => _showColorPickerDialog('Secondary Color', (color) {
+        //     themeManager.useDynamicColors(secondary: color);
+        //     setState(() {});
+        //   }),
+        // ),
+        // SizedBox(height: 12.h),
 
-        // Accent Color
-        _buildColorCard(
-          title: 'Accent Color',
-          subtitle: 'Highlight color',
-          icon: LucideIcons.sparkles,
-          color: AppColors.rain,
-          onTap: () => _showColorPickerDialog('Accent Color', (color) {
-            themeManager.useDynamicColors(accent: color);
-            setState(() {});
-          }),
-        ),
-        SizedBox(height: 16.h),
+        // // Accent Color
+        // _buildColorCard(
+        //   title: 'Accent Color',
+        //   subtitle: 'Highlight color',
+        //   icon: LucideIcons.sparkles,
+        //   color: AppColors.rain,
+        //   onTap: () => _showColorPickerDialog('Accent Color', (color) {
+        //     themeManager.useDynamicColors(accent: color);
+        //     setState(() {});
+        //   }),
+        // ),
+        // SizedBox(height: 16.h),
 
         // Reset Button
         _buildResetButton(),

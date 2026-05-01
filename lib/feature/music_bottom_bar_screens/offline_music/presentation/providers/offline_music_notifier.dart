@@ -123,9 +123,7 @@ class OfflineMusicNotifier extends StateNotifier<OfflineMusicState> {
   }
 }
 
-//! ==================== STATE PROVIDERS ====================
-
-/// Single combined provider for offline music state
+//! STATE PROVIDERS
 final offlineMusicProvider =
     StateNotifierProvider<OfflineMusicNotifier, OfflineMusicState>(
       OfflineMusicNotifier.new,

@@ -2,17 +2,20 @@ import 'dart:developer';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
+import 'package:music_beats/core/network/export.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/datasources/billboard_remote_data_source.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/datasources/jiosaavn_remote_data_source.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/home_music/data/datasources/youtube_remote_data_source.dart';
 
 //! Providers for data sources
 final billboardDataSourceProvider = Provider<BillboardRemoteDataSource>((ref) {
-  return BillboardRemoteDataSourceImpl();
+  final apiService = ref.watch(apiServiceProvider);
+  return BillboardRemoteDataSourceImpl(apiService);
 });
 
 final youtubeDataSourceProvider = Provider<YouTubeDataSource>((ref) {
-  return YouTubeDataSourceImpl();
+  final apiService = ref.watch(apiServiceProvider);
+  return YouTubeDataSourceImpl(apiService);
 });
 
 //! Billboard Charts Notifier

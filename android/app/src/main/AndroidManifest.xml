@@ -26,7 +26,7 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 
     <application
-        android:label="music_beats"
+        android:label="Music Beats"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
