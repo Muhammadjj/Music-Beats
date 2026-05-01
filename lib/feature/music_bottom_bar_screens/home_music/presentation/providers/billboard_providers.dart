@@ -32,7 +32,7 @@ class BillboardChartsNotifier
       final jioSaavnDataSource = _ref.watch(jioSaavnDataSourceProvider);
       final youtubeDataSource = _ref.watch(youtubeDataSourceProvider);
 
-      log('Fetching Billboard chart: $chartId', name: 'Billboard');
+      // log('Fetching Billboard chart: $chartId', name: 'Billboard');
 
       //! Step 1: Fetch from Billboard
       final billboardResult = await billboardDataSource.getHot100();
@@ -52,10 +52,10 @@ class BillboardChartsNotifier
         return;
       }
 
-      log(
-        'Fetched ${chartItems.length} songs from Billboard',
-        name: 'Billboard',
-      );
+      // log(
+      //   'Fetched ${chartItems.length} songs from Billboard',
+      //   name: 'Billboard',
+      // );
 
       //! Step 2: Enrich each song with URL (JioSaavn first, then YouTube)
       final enrichedItems = <BillboardChartItem>[];
@@ -76,7 +76,7 @@ class BillboardChartsNotifier
                 source: 'JioSaavn',
               ),
             );
-            log('Found on JioSaavn: ${item.title}', name: 'Billboard');
+            // log('Found on JioSaavn: ${item.title}', name: 'Billboard');
             continue;
           }
 
@@ -99,7 +99,7 @@ class BillboardChartsNotifier
 
           //! If both fail, add without URL
           enrichedItems.add(item);
-          log('Not found: ${item.title}', name: 'Billboard');
+          // log('Not found: ${item.title}', name: 'Billboard');
         } catch (e) {
           log('Error enriching ${item.title}: $e', name: 'Billboard', error: e);
           enrichedItems.add(item);

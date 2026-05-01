@@ -103,8 +103,17 @@ class _LibraryMusicBeatsScreenState
         if (selectedTab == 2) _buildOfflineTab(theme),
 
         // ====================== BOTTOM SPACING ======================
-        SliverToBoxAdapter(
-          child: SizedBox(height: 20.h),
+        Consumer(
+          builder: (context, myType, child) {
+            final globalBottomMiniPlayer = ref.watch(
+              globalPlaylistProvider,
+            );
+            return SliverToBoxAdapter(
+              child: SizedBox(
+                height: globalBottomMiniPlayer.isNotEmpty ? 60.h : 5.h,
+              ),
+            );
+          },
         ),
       ],
     );

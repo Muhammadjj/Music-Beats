@@ -1,6 +1,5 @@
 import 'dart:ui' as ui;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:music_beats/export/export.dart';
@@ -48,9 +47,18 @@ class _OnBoardingMusicScreenState extends ConsumerState<OnBoardingMusicScreen>
 
   Future<void> _completeOnBoarding() async {
     await ref.read(onBoardingNotifierProvider.notifier).completeOnBoarding();
+    final isCompleted = ref.read(onBoardingNotifierProvider).isCompleted;
 
-    if (mounted) {
+    if (mounted && isCompleted) {
       context.goNamed(AppRoute.login);
+      return;
+    }
+
+    if (mounted && !isCompleted) {
+      CustomSnackbarWidget.showErrorSnackbar(
+        context: context,
+        message: 'Unable to save onboarding status. Please try again.',
+      );
     }
   }
 

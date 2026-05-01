@@ -1,6 +1,3 @@
-/// Dio API Service
-/// Concrete implementation of ApiService using Dio
-
 part of '../export.dart';
 
 class DioApiService implements ApiService {
@@ -26,8 +23,8 @@ class DioApiService implements ApiService {
           maxWidth: 90,
           enabled: true,
           filter: (options, args) {
-            // Filter to avoid logging local storage and other non-API calls
-            return true;
+            // Disable heavy HTML logs for Billboard scraping endpoints.
+            return _shouldLogRequest(options);
           },
         ),
       );
@@ -36,6 +33,18 @@ class DioApiService implements ApiService {
 
   final Dio _dio;
   final Interceptor? tokenInterceptor;
+
+  bool _shouldLogRequest(RequestOptions options) {
+    final host = options.uri.host.toLowerCase();
+    final path = options.path.toLowerCase();
+
+    // Keep logs for all APIs except Billboard pages.
+    if (host.contains('billboard.com') || path.contains('billboard.com')) {
+      return false;
+    }
+
+    return true;
+  }
 
   @override
   Future<Either<Failure, T>> get<T>(

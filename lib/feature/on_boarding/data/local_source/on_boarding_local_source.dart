@@ -29,7 +29,7 @@ class OnBoardingLocalSourceImpl implements OnBoardingLocalSource {
   Future<void> completeOnBoarding() async {
     try {
       log(
-        'Completing on-boarding: ${AppSharedPreferences.onBoardingCompletedKey}}',
+        'Completing on-boarding: ${AppSharedPreferences.onBoardingCompletedKey}',
       );
       return AppSharedPreferences.setOnBoardingCompleted();
     } catch (error) {
