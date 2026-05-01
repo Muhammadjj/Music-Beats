@@ -58,7 +58,7 @@ class _SplashScreenState extends State<SplashScreen>
     final isOnBoardingCompleted = AppSharedPreferences.isOnBoardingCompleted();
 
     if (isLoggedIn) {
-      //* User already logged (in → Go) to Home
+      //* User already logged (in → Go) to Library
       context.goNamed(AppRoute.library);
     } else if (isOnBoardingCompleted) {
       //* Onboarding done, but not logged (in → Go) to Login
