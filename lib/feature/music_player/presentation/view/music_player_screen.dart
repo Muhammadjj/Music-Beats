@@ -12,6 +12,7 @@ import 'package:music_beats/feature/music_player/presentation/widgets/widgets.da
 import 'package:share_plus/share_plus.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/library_music/presentation/providers/library_providers.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/library_music/domain/entities/favorite_song_entity.dart';
+import 'package:music_beats/feature/music_bottom_bar_screens/library_music/presentation/providers/library_state.dart';
 
 class MusicPlayerScreen extends ConsumerStatefulWidget {
   const MusicPlayerScreen({super.key});
@@ -24,6 +25,7 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
   @override
   Widget build(BuildContext context) {
     final playerState = ref.watch(musicPlayerProvider);
+    final libraryState = ref.watch(libraryProvider);
 
     if (playerState.currentSong == null) {
       return Scaffold(
@@ -58,6 +60,7 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
 
     final song = playerState.currentSong!;
     final isPlaying = playerState.playbackState == PlaybackState.playing;
+    final isFavorited = _isSongFavoritedInLibrary(libraryState, song);
 
     return Scaffold(
       body: Stack(
@@ -193,7 +196,7 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
                     child: SecondaryControls(
                       isShuffled: playerState.isShuffled,
                       repeatMode: playerState.repeatMode.name,
-                      isFavorite: playerState.isFavorite,
+                      isFavorite: isFavorited,
 
                       onShufflePressed: () {
                         ref.read(musicPlayerProvider.notifier).toggleShuffle();
@@ -204,12 +207,12 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
                             .changeRepeatMode();
                       },
                       onFavoritePressed: () async {
-                        ref.read(musicPlayerProvider.notifier).toggleFavorite();
                         await _syncFavoriteToLibrary(
                           ref,
                           song,
-                          playerState.isFavorite,
+                          isFavorited,
                         );
+                        ref.read(musicPlayerProvider.notifier).toggleFavorite();
                       },
                       onLyricsPressed: () async {
                         ref.read(musicPlayerProvider.notifier).toggleLyrics();
@@ -259,8 +262,22 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
     MusicPlayerSongModel song,
     bool wasFavorite,
   ) async {
+    final libraryState = ref.read(libraryProvider);
+    final songKey = _favoriteKeyForSong(song);
+
+    final matchingFavorites = libraryState.favorites.where((fav) {
+      final favKey = _favoriteKeyForFavorite(fav);
+      final isSameTitleArtist =
+          fav.songTitle.trim().toLowerCase() ==
+              song.title.trim().toLowerCase() &&
+          fav.artistName.trim().toLowerCase() ==
+              song.artist.trim().toLowerCase();
+      return favKey == songKey || isSameTitleArtist;
+    }).toList();
+
     final favoriteEntity = FavoriteSongEntity(
-      songId: song.id,
+      // Prefer URL-based stable key to avoid duplicates when source IDs vary.
+      songId: songKey,
       songTitle: song.title,
       artistName: song.artist,
       imageUrl: song.albumArtUrl,
@@ -270,10 +287,46 @@ class _MusicPlayerScreenState extends ConsumerState<MusicPlayerScreen> {
     );
 
     if (wasFavorite) {
-      await ref.read(libraryProvider.notifier).removeFavorite(song.id);
+      for (final favorite in matchingFavorites) {
+        await ref
+            .read(libraryProvider.notifier)
+            .removeFavorite(favorite.songId);
+      }
     } else {
       await ref.read(libraryProvider.notifier).addFavorite(favoriteEntity);
     }
+  }
+
+  bool _isSongFavoritedInLibrary(
+    LibraryState libraryState,
+    MusicPlayerSongModel song,
+  ) {
+    final songKey = _favoriteKeyForSong(song);
+    return libraryState.favorites.any((FavoriteSongEntity fav) {
+      final favKey = _favoriteKeyForFavorite(fav);
+      final isSameTitleArtist =
+          fav.songTitle.trim().toLowerCase() ==
+              song.title.trim().toLowerCase() &&
+          fav.artistName.trim().toLowerCase() ==
+              song.artist.trim().toLowerCase();
+      return favKey == songKey || isSameTitleArtist;
+    });
+  }
+
+  String _favoriteKeyForSong(MusicPlayerSongModel song) {
+    final normalizedUrl = song.songUrl.trim().toLowerCase();
+    if (normalizedUrl.isNotEmpty) {
+      return 'url:$normalizedUrl';
+    }
+    return 'id:${song.id.trim().toLowerCase()}';
+  }
+
+  String _favoriteKeyForFavorite(FavoriteSongEntity favorite) {
+    final normalizedUrl = (favorite.songUrl ?? '').trim().toLowerCase();
+    if (normalizedUrl.isNotEmpty) {
+      return 'url:$normalizedUrl';
+    }
+    return 'id:${favorite.songId.trim().toLowerCase()}';
   }
 
   Future<void> _showMoreOptions(BuildContext context) async {
