@@ -311,7 +311,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                           globalPlaylistProvider,
                         );
                         return SizedBox(
-                          height: globalMusicState.isNotEmpty ? 70.h : 10,
+                          height: globalMusicState.isNotEmpty ? 70.h : 0,
                         );
                       },
                     ),
