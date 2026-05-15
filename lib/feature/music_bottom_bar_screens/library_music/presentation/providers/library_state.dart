@@ -1,8 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/library_music/domain/entities/favorite_song_entity.dart';
 
-/// State model for library/favorites management
-/// Follows immutable pattern with Equatable
+//! Follows immutable pattern with Equatable
 class LibraryState extends Equatable {
   const LibraryState({
     required this.favorites,
@@ -11,7 +10,7 @@ class LibraryState extends Equatable {
     required this.selectedTabIndex,
   });
 
-  /// Initial state (empty favorites, not loading)
+  //! Initial state (empty favorites, not loading)
   factory LibraryState.initial() {
     return const LibraryState(
       favorites: [],
