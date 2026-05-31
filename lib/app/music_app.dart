@@ -45,16 +45,15 @@ class _MusicBeatsState extends ConsumerState<MusicBeats> {
         themeAnimationStyle: const AnimationStyle(
           reverseCurve: Curves.easeInBack,
         ),
-        // builder: (context, child) {
-        //   return ScreenUtilInit(
-        //     designSize: Size(context.width, context.height),
-        //     minTextAdapt: true,
-        //     splitScreenMode: true,
-        //     builder: (context, child) => child!,
-        //     child: child,
-        //   );
-        // },
-        // home: const BottomBarMusicApp(),
+        builder: (context, child) {
+          return ScreenUtilInit(
+            designSize: Size(context.width, context.height),
+            minTextAdapt: true,
+            splitScreenMode: true,
+            builder: (context, child) => child!,
+            child: child,
+          );
+        },
       ),
     );
   }

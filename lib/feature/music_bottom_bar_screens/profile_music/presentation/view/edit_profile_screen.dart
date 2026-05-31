@@ -3,7 +3,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:music_beats/core/network/export.dart';
 import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_request_model.dart';
