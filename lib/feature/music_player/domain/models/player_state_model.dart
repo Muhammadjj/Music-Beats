@@ -39,7 +39,7 @@ class MusicPlayerState {
   final bool showLyrics;
   final bool showQueue;
 
-  /// Get next song in playlist
+  // Get next song in playlist
   MusicPlayerSongModel? get nextSong {
     if (currentIndex + 1 < playlist.length) {
       return playlist[currentIndex + 1];
@@ -47,7 +47,7 @@ class MusicPlayerState {
     return null;
   }
 
-  /// Get previous song in playlist
+  // Get previous song in playlist
   MusicPlayerSongModel? get previousSong {
     if (currentIndex > 0) {
       return playlist[currentIndex - 1];
@@ -55,20 +55,20 @@ class MusicPlayerState {
     return null;
   }
 
-  /// Check if current song is last in playlist
+  // Check if current song is last in playlist
   bool get isLastSong => currentIndex == playlist.length - 1;
 
-  /// Check if current song is first in playlist
+  // Check if current song is first in playlist
   bool get isFirstSong => currentIndex == 0;
 
-  /// Get progress percentage
+  // Get progress percentage
   double get progressPercentage {
     if (totalDuration.inMilliseconds == 0) return 0;
     return (currentPosition.inMilliseconds / totalDuration.inMilliseconds)
         .clamp(0, 1);
   }
 
-  /// Create a copy with modified fields
+  // Create a copy with modified fields
   MusicPlayerState copyWith({
     PlaybackState? playbackState,
     MusicPlayerSongModel? currentSong,

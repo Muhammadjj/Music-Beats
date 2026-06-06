@@ -3,12 +3,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:music_beats/core/network/export.dart';
 import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/auth/music_sign_up/data/models/sign_up_request_model.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/domain/profile_provider_injection.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/profile_music/presentation/notifier/profile_state.dart';
+import 'package:music_beats/feature/skelton/providers/global_playlist_provider.dart';
 
 class EditProfileScreen extends ConsumerStatefulWidget {
   const EditProfileScreen({
@@ -303,7 +304,17 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                         ),
                       ],
                     ),
-                    SizedBox(height: 24.h),
+
+                    Consumer(
+                      builder: (context, ref, child) {
+                        final globalMusicState = ref.watch(
+                          globalPlaylistProvider,
+                        );
+                        return SizedBox(
+                          height: globalMusicState.isNotEmpty ? 70.h : 0,
+                        );
+                      },
+                    ),
                   ],
                 ),
               ),
