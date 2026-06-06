@@ -43,7 +43,7 @@ dependencies:
 # ! Using Google Fonts for custom typography.
   google_fonts: ^8.0.2
 # ! Using Lucide Icons for a wide range of customizable icons.
-  lucide_icons: ^0.257.0
+  lucide_icons_flutter: ^3.1.14+2
 # ! Using Go Router for declarative routing and navigation
   go_router: ^17.1.0
 # ! Using Flutter Dotenv for loading environment variables from a .env file.

@@ -185,7 +185,7 @@ The player respects your app's theme system:
 ```yaml
 flutter_riverpod: ^3.3.0      # State management
 flutter_screenutil: ^5.9.3    # Responsive design
-lucide_icons: ^0.257.0        # Icon library
+lucide_icons_flutter: ^3.1.14+2        # Icon library
 shimmer: ^3.0.0               # Loading states
 go_router: ^17.1.0            # Navigation
 ```

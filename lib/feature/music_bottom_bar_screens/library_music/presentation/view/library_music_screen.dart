@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/music_bottom_bar_screens/library_music/domain/entities/favorite_song_entity.dart';
@@ -54,7 +54,7 @@ class _LibraryMusicBeatsScreenState
           ],
         ),
 
-        // ====================== TABS SECTION ======================
+        //! TABS SECTION
         SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
@@ -97,12 +97,12 @@ class _LibraryMusicBeatsScreenState
           ),
         ),
 
-        // ====================== TAB CONTENT ======================
+        //! TAB CONTENT
         if (selectedTab == 0) _buildFavoritesTab(libraryState, theme),
         if (selectedTab == 1) _buildPlaylistsTab(theme),
         if (selectedTab == 2) _buildOfflineTab(theme),
 
-        // ====================== BOTTOM SPACING ======================
+        //! BOTTOM SPACING
         Consumer(
           builder: (context, myType, child) {
             final globalBottomMiniPlayer = ref.watch(
@@ -119,7 +119,7 @@ class _LibraryMusicBeatsScreenState
     );
   }
 
-  /// Build Favorites Tab - shows all favorited songs
+  //! Build Favorites Tab - shows all favorited songs
   Widget _buildFavoritesTab(LibraryState state, ThemeData theme) {
     if (state.isLoading) {
       return SliverFillRemaining(
@@ -203,7 +203,7 @@ class _LibraryMusicBeatsScreenState
     );
   }
 
-  /// Build Offline/Downloaded Tab
+  //! Build Offline/Downloaded Tab
   Widget _buildOfflineTab(ThemeData theme) {
     return SliverFillRemaining(
       child: Center(
@@ -228,7 +228,7 @@ class _LibraryMusicBeatsScreenState
     );
   }
 
-  /// Build individual favorite song tile
+  //! Build individual favorite song tile
   Widget _buildFavoriteSongTile(
     BuildContext context,
     FavoriteSongEntity song,
@@ -364,9 +364,9 @@ class _LibraryMusicBeatsScreenState
     );
   }
 
-  /// Play a favorite song
+  //! Play a favorite song
   Future<void> _playSong(FavoriteSongEntity favorite) async {
-    // Convert FavoriteSongEntity to MusicPlayerSongModel
+    //! Convert FavoriteSongEntity to MusicPlayerSongModel
     final song = MusicPlayerSongModel(
       id: favorite.songId,
       title: favorite.songTitle,

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jiosaavn/jiosaavn.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:music_beats/core/service/audio_player_provider/audio_service_provider.dart';
 import 'package:music_beats/core/shared/music_item_model.dart';
 import 'package:music_beats/export/export.dart';
