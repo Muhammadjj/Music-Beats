@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:music_beats/core/network/services/connectivity_service.dart';
 import 'package:music_beats/core/theme/export.dart';
 import 'package:music_beats/export/export.dart';
@@ -40,6 +41,9 @@ class _MusicBeatsState extends ConsumerState<MusicBeats> {
         title: 'Music Beats',
         debugShowCheckedModeBanner: false,
         theme: themeData,
+        locale: context.locale,
+        supportedLocales: context.supportedLocales,
+        localizationsDelegates: context.localizationDelegates,
         themeAnimationCurve: Curves.fastLinearToSlowEaseIn,
         themeAnimationDuration: const Duration(milliseconds: 300),
         themeAnimationStyle: const AnimationStyle(
