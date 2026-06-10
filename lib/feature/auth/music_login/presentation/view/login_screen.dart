@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -6,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:music_beats/export/export.dart';
 import 'package:music_beats/feature/auth/music_login/domain/login_provider.dart';
 import 'package:music_beats/feature/auth/music_login/presentation/notifier/login_notifier.dart';
+import 'package:music_beats/generated/locale_keys.g.dart';
 
 class LoginMusicBeatsScreen extends ConsumerStatefulWidget {
   const LoginMusicBeatsScreen({super.key});
@@ -71,8 +73,8 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
       if (next is LoginSuccess) {
         CustomSnackbarWidget.showSuccessSnackbar(
           context: context,
-          message: 'Login Successful!',
-          title: 'Welcome',
+          message: LocaleKeys.auth_flow_login_success.tr(),
+          title: LocaleKeys.messages_success.tr(),
         );
         // Navigate to home screen on successful login
         context.pushReplacementNamed(AppRoute.library);
@@ -110,14 +112,14 @@ class _LoginMusicBeatsScreenState extends ConsumerState<LoginMusicBeatsScreen> {
               children: [
                 // Header
                 Text(
-                  'Welcome Back',
+                  LocaleKeys.auth_flow_welcome_back.tr(),
                   style: AppTypography.bold48(
                     color: Theme.of(context).textTheme.bodyMedium?.color,
                   ),
                 ),
                 SizedBox(height: 12.h),
                 Text(
-                  'Login to your Music Beats account',
+                  LocaleKeys.auth_flow_login_to_account.tr(),
                   style: AppTypography.medium14(
                     color: Theme.of(
                       context,
