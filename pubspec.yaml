@@ -12,6 +12,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # flutter_localizations:
+  #   sdk: flutter
 
 
   # Use with the CupertinoIcons class for iOS style icons.
@@ -91,13 +93,14 @@ dependencies:
   crypto: ^3.0.7
   # ! Using connectivity_plus for global internet status monitoring
   connectivity_plus: ^7.1.1
-
-
-  # ! ========== HIVE_CE LOCAL DATABASE ==========
   # ! Using hive_ce for local data persistence
   hive_ce: ^2.19.3
   # ! Using hive_ce_flutter for Flutter-specific Hive functionality
   hive_ce_flutter: ^2.3.4
+  # ! Using intl for localization/date formatting support.
+  intl: ^0.20.2
+  # ! Using easy_localization for app localization management.
+  easy_localization: ^3.0.7+1
 
 
 
@@ -110,8 +113,10 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   # ! Using Better code 
   very_good_analysis: ^10.2.0
+# ! Using easy_localization_generator for generated locale keys and loaders.
+  easy_localization_generator: ^0.3.5
   # ! Using hive_ce_generator for generating Hive adapters
-  hive_ce_generator: ^1.11.1
+  hive_ce_generator: ^1.10.0
   # ! Using build_runner for code generation
   build_runner: ^2.4.6
 
